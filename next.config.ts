@@ -19,11 +19,6 @@ const nextConfig: NextConfig = {
       { source: '/blog', destination: '/', permanent: true },
     ];
   },
-  // Browsers and crawlers always request /favicon.ico; serve the brand icon
-  // (src/app/icon.png) there instead of returning a 404.
-  async rewrites() {
-    return [{ source: '/favicon.ico', destination: '/icon.png' }];
-  },
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
     // inlineCss was measured and rejected: it embeds the CSS twice (style tag +
