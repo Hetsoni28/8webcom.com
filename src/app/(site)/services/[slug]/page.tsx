@@ -83,8 +83,10 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
       {/* Overview */}
       <section className="py-24 lg:py-32">
         <div className="container-site">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-            <Reveal variants={fadeLeft} className="reveal-media">
+          {/* items-start + sticky image: the image is wide and short (its own shape), the text
+              column is tall — centring left big empty gaps above and below the image */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+            <Reveal variants={fadeLeft} className="reveal-media lg:sticky lg:top-32">
               {/* The image keeps its own shape (its title is designed into it), so the
                   Sanity image card sits below it instead of over it. */}
               <div className="group rounded-2xl overflow-hidden bg-[#12161C]">
