@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+
 // ─── Centralised SEO metadata — 8webcom.com ──────────────────
 // Crafted for ranking on: web development, digital marketing,
 // CRM solutions, web portal development — Ahmedabad & India-wide.
@@ -135,3 +137,17 @@ export function absoluteUrl(path = '/'): string {
   const normalized = isFile || pathname.endsWith('/') ? pathname : `${pathname}/`;
   return `${SEO.siteUrl}${normalized}${hash ? `#${hash}` : ''}`;
 }
+
+/**
+ * Head tags for every 404 (app/not-found.tsx and unknown /services/[slug]).
+ * Clears what the root layout would otherwise pass down — the homepage's canonical,
+ * Open Graph tags and "index, follow" — so a dead URL never claims to be the homepage.
+ */
+export const NOT_FOUND_METADATA: Metadata = {
+  title: 'Page Not Found | 8webcom.com',
+  description: 'The page you are looking for does not exist or has moved. Browse our services or get in touch with 8webcom.com.',
+  robots: { index: false, follow: true },
+  alternates: { canonical: null, languages: {} },
+  openGraph: null,
+  twitter: null,
+};

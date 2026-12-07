@@ -8,26 +8,7 @@
 import { SEO, absoluteUrl } from './seo';
 
 const BASE = SEO.siteUrl;
-const LOGO = SEO.ogImage;
 const ORG_ID = absoluteUrl('/#organization');
-
-const SOCIAL_PROFILES = [
-  'https://www.facebook.com/8webcom',
-  'https://www.instagram.com/8webcom/',
-  'https://www.linkedin.com/company/8webcom',
-  'https://www.youtube.com/@8webcom',
-  'https://x.com/coo8webcom',
-  'https://in.pinterest.com/8webcom/',
-];
-
-const ADDRESS = {
-  '@type': 'PostalAddress',
-  streetAddress: '503, Sun Gravitas, Near Shyamal Cross Rd, Satellite',
-  addressLocality: 'Ahmedabad',
-  addressRegion: 'Gujarat',
-  postalCode: '380015',
-  addressCountry: 'IN',
-};
 
 // ─── Breadcrumb ───────────────────────────────────────────────
 export function breadcrumbSchema(
@@ -69,7 +50,8 @@ export function webPageSchema({
     inLanguage: 'en-IN',
     isPartOf: { '@id': absoluteUrl('/#website') },
     about: { '@id': ORG_ID },
-    dateModified: dateModified ?? new Date().toISOString().split('T')[0],
+    // Real last-edit date only (src/sanity/page-dates.ts); never the build/request time
+    ...(dateModified && { dateModified }),
     publisher: {
       '@id': ORG_ID,
     },
@@ -205,58 +187,28 @@ export function faqSchema(
   };
 }
 
-// ─── Contact Page schema ──────────────────────────────────────
+// ─── Contact / About page schemas ─────────────────────────────
+// The business itself (phone, email, address, socials, hours) is described once, in
+// the root layout graph built from Sanity → Site Settings. These pages only point at
+// it by @id, so a contact change in Sanity reaches every page's structured data.
 export function contactPageSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
+    '@id': `${absoluteUrl('/contacts')}#contactpage`,
     name: 'Contact 8webcom.com',
     url: absoluteUrl('/contacts'),
-    description:
-      'Contact 8webcom.com at 503, Sun Gravitas, Satellite, Ahmedabad. Call +91 97277 00459 or email info@8webcom.com for a free project consultation.',
-    mainEntity: {
-      '@type': 'ProfessionalService',
-      '@id': ORG_ID,
-      name: '8webcom.com',
-      telephone: '+919727700459',
-      email: 'info@8webcom.com',
-      url: BASE,
-      sameAs: SOCIAL_PROFILES,
-      address: ADDRESS,
-    },
+    mainEntity: { '@id': ORG_ID },
   };
 }
 
-// ─── About/Organization schema ────────────────────────────────
 export function aboutPageSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
+    '@id': `${absoluteUrl('/about-us')}#aboutpage`,
     name: 'About 8webcom.com',
     url: absoluteUrl('/about-us'),
-    description:
-      'Learn about 8webcom.com — a web development and digital marketing agency in Ahmedabad, India, serving businesses since 2011.',
-    mainEntity: {
-      '@type': 'ProfessionalService',
-      '@id': ORG_ID,
-      name: '8webcom.com',
-      url: BASE,
-      logo: { '@type': 'ImageObject', url: LOGO },
-      foundingDate: '2011',
-      address: ADDRESS,
-      sameAs: SOCIAL_PROFILES,
-      knowsAbout: [
-        'Web Development',
-        'Web Design',
-        'Digital Marketing',
-        'Search Engine Optimization',
-        'CRM Software',
-        'Web Portal Development',
-        'E-commerce Development',
-        'WordPress',
-        'React JS',
-        'Next.js',
-      ],
-    },
+    mainEntity: { '@id': ORG_ID },
   };
 }

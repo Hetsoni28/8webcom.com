@@ -1,3 +1,4 @@
+import { getPageModified } from '@/sanity/page-dates';
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/atoms/JsonLd';
 import { PageHero } from '@/components/organisms/sections/PageHero';
@@ -20,7 +21,7 @@ export async function PolicyPageTemplate({ slug }: { slug: PolicySlug }) {
     <div className="bg-white selection:bg-[#0799B3] selection:text-white">
       <JsonLd
         schema={[
-          webPageSchema({ name: policy.seo.metaTitle ?? name, description: policy.seo.metaDescription ?? '', url: `/${slug}` }),
+          webPageSchema({ name: policy.seo.metaTitle ?? name, description: policy.seo.metaDescription ?? '', url: `/${slug}`, dateModified: await getPageModified(`/${slug}`) }),
           breadcrumbSchema([
             { name: 'Home', href: '/' },
             { name, href: `/${slug}` },

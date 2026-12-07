@@ -1,3 +1,4 @@
+import { getPageModified } from "@/sanity/page-dates";
 import { Metadata } from "next";
 import { PageHero } from "@/components/organisms/sections/PageHero";
 import { CareersMainSection } from "@/components/organisms/sections/CareersMainSection";
@@ -26,7 +27,7 @@ export default async function CareersPage() {
     <div className="bg-white selection:bg-[#0799B3] selection:text-white">
       <JsonLd
         schema={[
-          webPageSchema({ name: seo.metaTitle ?? "Careers — 8webcom.com", description: seo.metaDescription ?? "", url: "/careers" }),
+          webPageSchema({ name: seo.metaTitle ?? "Careers — 8webcom.com", description: seo.metaDescription ?? "", url: "/careers", dateModified: await getPageModified("/careers") }),
           breadcrumbSchema([
             { name: "Home", href: "/" },
             { name: "Careers", href: "/careers" },

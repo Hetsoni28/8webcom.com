@@ -1,3 +1,4 @@
+import { getPageModified } from "@/sanity/page-dates";
 import { Metadata } from "next";
 import { PageHero } from "@/components/organisms/sections/PageHero";
 import { ContactInfoCards } from "@/components/organisms/sections/ContactInfoCards";
@@ -28,7 +29,7 @@ export default async function ContactPage() {
       <JsonLd
         schema={[
           contactPageSchema(),
-          webPageSchema({ name: seo.metaTitle ?? "Contact Us — 8webcom.com", description: seo.metaDescription ?? "", url: "/contacts" }),
+          webPageSchema({ name: seo.metaTitle ?? "Contact Us — 8webcom.com", description: seo.metaDescription ?? "", url: "/contacts", dateModified: await getPageModified("/contacts") }),
           breadcrumbSchema([
             { name: "Home", href: "/" },
             { name: "Contact Us", href: "/contacts" },

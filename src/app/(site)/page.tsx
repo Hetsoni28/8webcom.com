@@ -1,3 +1,4 @@
+import { getPageModified } from "@/sanity/page-dates";
 import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import {
@@ -127,7 +128,7 @@ export default async function Home() {
       <FaqSection subTitle={faq.subTitle} heading={faq.heading} description={faq.description} items={faq.items} />
       <JsonLd
         schema={[
-          webPageSchema({ name: home.seo.metaTitle ?? '8webcom.com', description: home.seo.metaDescription ?? '', url: '/' }),
+          webPageSchema({ name: home.seo.metaTitle ?? '8webcom.com', description: home.seo.metaDescription ?? '', url: '/', dateModified: await getPageModified('/') }),
           faqSchema(faq.items),
         ]}
       />

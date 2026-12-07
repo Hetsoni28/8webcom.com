@@ -1,3 +1,4 @@
+import { getPageModified } from "@/sanity/page-dates";
 import { Metadata } from "next";
 import { PageHero } from "@/components/organisms/sections/PageHero";
 import { TechSlider } from "@/components/organisms/sections/TechSlider";
@@ -45,7 +46,7 @@ export default async function ServicesPage() {
     <div className="bg-white selection:bg-[#0799B3] selection:text-white">
       <JsonLd
         schema={[
-          webPageSchema({ name: page.seo.metaTitle ?? "Our Services — 8webcom.com", description: page.seo.metaDescription ?? "", url: "/services" }),
+          webPageSchema({ name: page.seo.metaTitle ?? "Our Services — 8webcom.com", description: page.seo.metaDescription ?? "", url: "/services", dateModified: await getPageModified("/services") }),
           breadcrumbSchema([
             { name: "Home", href: "/" },
             { name: "Services", href: "/services" },
