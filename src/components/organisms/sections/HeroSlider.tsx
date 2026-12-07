@@ -177,9 +177,8 @@ export function HeroSlider({ slides, h1, trustMetrics }: HeroSliderProps) {
           {/* Page H1 (primary keyword). In the same column as the slide text, so
               the two can never overlap on short screens. */}
           <h1
-            className="flex items-center gap-2.5 text-white/80 text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.16em] leading-snug lg:max-w-[calc(100%-22rem)]"
+            className="text-white/80 text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.16em] leading-snug lg:max-w-[calc(100%-22rem)]"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F58220] shrink-0" aria-hidden="true" />
             {h1}
           </h1>
 
