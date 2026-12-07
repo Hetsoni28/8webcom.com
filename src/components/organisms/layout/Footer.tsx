@@ -56,8 +56,12 @@ export function Footer({ settings }: { settings: ResolvedSiteSettings }) {
       {/* ── Top: brand + stats ── */}
       <div className="container-site pt-20 pb-14 border-b border-white/10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
-          <div className="max-w-sm space-y-6">
+          <div className="max-w-md space-y-6">
             <Logo width={180} className="h-14 sm:h-14 lg:h-16" />
+            {/* Sanity → Site Settings → Footer → Text under the logo */}
+            {footer.aboutText && (
+              <p className="text-gray-400 text-[15px] leading-relaxed">{footer.aboutText}</p>
+            )}
             <div className="flex items-center gap-2 flex-wrap">
               {socialLinks.map((s) => (
                 <SocialLink

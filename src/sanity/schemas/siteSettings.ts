@@ -100,6 +100,7 @@ export default defineType({
       type: 'object',
       group: 'footer',
       fields: [
+        defineField({ name: 'aboutText', title: 'Text under the logo', type: 'text', rows: 3, initialValue: 'Give us a call or drop by anytime, we endeavour to answer all enquiries within 24 hours on business days. We will be happy to answer your questions.' }),
         defineField({ name: 'usefulTitle', title: 'Column 1 title', type: 'string', initialValue: 'Useful Link' }),
         defineField({ name: 'usefulLinks', title: 'Column 1 links', type: 'array', of: [defineArrayMember({ type: 'link' })] }),
         defineField({ name: 'servicesTitle', title: 'Column 2 title', type: 'string', initialValue: 'Our Service' }),

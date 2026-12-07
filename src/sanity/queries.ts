@@ -12,7 +12,7 @@ export const siteSettingsQuery = `
     contact,
     socialLinks[] { platform, url, showInSidebar },
     header { navLinks[] { label, href, children[] { label, href } }, ctaLabel, ctaHref, sideMenuText },
-    footer { usefulTitle, usefulLinks[] { label, href }, servicesTitle, serviceLinks[] { label, href }, contactTitle, legalLinks[] { label, href } },
+    footer { aboutText, usefulTitle, usefulLinks[] { label, href }, servicesTitle, serviceLinks[] { label, href }, contactTitle, legalLinks[] { label, href } },
     stats[] { value, suffix, label }
   }
 `;

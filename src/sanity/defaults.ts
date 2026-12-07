@@ -66,6 +66,8 @@ export const SITE_DEFAULTS = {
       'Welcome to 8webcom.com. Established in 2011, we are an Ahmedabad-based digital agency delivering end-to-end IT solutions across Web Portals, Enterprise Software, Digital Marketing, and CRM for 2000+ businesses globally.',
   },
   footer: {
+    aboutText:
+      'Give us a call or drop by anytime, we endeavour to answer all enquiries within 24 hours on business days. We will be happy to answer your questions.',
     usefulTitle: 'Useful Link',
     usefulLinks: FOOTER_USEFUL_LINKS as Link[],
     servicesTitle: 'Our Service',
