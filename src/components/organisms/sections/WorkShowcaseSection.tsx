@@ -6,7 +6,7 @@ import { motion, animate, useMotionValue, useReducedMotion, PanInfo } from 'fram
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { EASE_OUT } from '@/lib/animations';
-import { DETAIL_QUALITY } from '@/lib/images';
+import { DETAIL_QUALITY, imageAspect } from '@/lib/images';
 
 export interface CaseStudyItem {
   id: string | number;
@@ -194,7 +194,8 @@ export function WorkShowcaseSection({
                   }}
                   className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-4 rounded-2xl"
                 >
-                  <div className="relative aspect-4/5 rounded-2xl overflow-hidden bg-[#F1F4F6] border border-gray-200/80">
+                  {/* Wider-than-4:5 screenshots get their own shape (no side crop); taller ones keep 4:5 and scroll on hover */}
+                    <div className="relative aspect-4/5 rounded-2xl overflow-hidden bg-[#F1F4F6] border border-gray-200/80" style={{ aspectRatio: Math.max(imageAspect(item.image) ?? 0.8, 0.8) }}>
                     <Image
                       src={item.image}
                       alt={`${item.title} website designed and developed by 8webcom.com`}

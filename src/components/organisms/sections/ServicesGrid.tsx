@@ -11,7 +11,7 @@ import { CtaLink } from '@/components/atoms/CtaLink';
 import { EASE_OUT, VIEWPORT } from '@/lib/animations';
 import { cn } from '@/lib/utils';
 import { Service } from '@/types';
-import { DETAIL_QUALITY } from '@/lib/images';
+import { DETAIL_QUALITY, imageAspect } from '@/lib/images';
 
 export interface ServicesGridProps {
   heading: string;
@@ -54,7 +54,7 @@ export function ServicesGrid({
 
         {/* ── Desktop: interactive index + live preview ── */}
         <div className="hidden lg:grid grid-cols-12 gap-12 xl:gap-20 items-center">
-          <ul className="col-span-7">
+          <ul className="col-span-6">
             {services.map((service, i) => {
               const isActive = i === active;
               return (
@@ -129,9 +129,10 @@ export function ServicesGrid({
             })}
           </ul>
 
-          {/* Preview frame */}
+          {/* Preview frame — takes the images' own shape so their designed-in titles aren't cut */}
           <motion.div
-            className="col-span-5 relative aspect-4/5 rounded-2xl overflow-hidden bg-[#1F2429]"
+            className="col-span-6 relative aspect-4/5 rounded-2xl overflow-hidden bg-[#1F2429]"
+            style={{ aspectRatio: imageAspect(services[active]?.image ?? services[0]?.image) }}
             initial={{ clipPath: 'inset(12% 12% 12% 12% round 16px)', opacity: 0 }}
             whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1 }}
             viewport={{ once: true, margin: '-80px' }}
@@ -151,13 +152,13 @@ export function ServicesGrid({
                   src={service.image}
                   alt={`${service.title} by 8webcom.com, Ahmedabad`}
                   fill
-                  sizes="(max-width: 1280px) 40vw, 520px"
+                  sizes="(max-width: 1280px) 50vw, 620px"
                   quality={DETAIL_QUALITY}
                   className="object-cover"
                 />
               </div>
             ))}
-            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/70 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/70 to-transparent pointer-events-none" />
             <div className="absolute left-6 right-6 bottom-6 flex items-end justify-between text-white pointer-events-none">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span

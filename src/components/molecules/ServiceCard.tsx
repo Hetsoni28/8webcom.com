@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ImageWithSkeleton } from "@/components/atoms/ImageWithSkeleton";
-import { DETAIL_QUALITY } from '@/lib/images';
+import { DETAIL_QUALITY, imageAspect } from '@/lib/images';
 
 interface ServiceCardProps {
   number: string;
@@ -32,7 +32,8 @@ export function ServiceCard({
         className
       )}
     >
-      <div className="relative aspect-16/10 rounded-xl overflow-hidden bg-gray-100">
+      {/* Frame takes the image's own shape so its designed-in title isn't cut */}
+      <div className="relative aspect-16/10 rounded-xl overflow-hidden bg-gray-100" style={{ aspectRatio: imageAspect(image) }}>
         <ImageWithSkeleton
           src={image}
           alt={`${title} by 8webcom.com, Ahmedabad`}

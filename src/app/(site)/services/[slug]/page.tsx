@@ -1,3 +1,4 @@
+import { getPageModified } from '@/sanity/page-dates';
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -17,7 +18,8 @@ import {
   getServiceSlugs,
   getServicesPageContent,
 } from "@/sanity/content";
-import { DETAIL_QUALITY } from '@/lib/images';
+import { DETAIL_QUALITY, imageAspect } from '@/lib/images';
+import { NOT_FOUND_METADATA } from '@/lib/seo';
 
 const WHY_ICONS = {
   shield: { Icon: Shield, color: "text-[#0799B3]", border: "hover:border-[#0799B3]/50" },
@@ -32,7 +34,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const service = await getServiceDetail(slug);
-  if (!service) return { title: "Service Not Found | 8webcom.com" };
+  if (!service) return NOT_FOUND_METADATA;
 
   const seo = {
     metaTitle: service.seo.metaTitle || `${service.title} | 8webcom.com`,
@@ -67,7 +69,7 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
             serviceType: SERVICE_SCHEMAS[slug]?.serviceType ?? service.title,
             keywords: service.keywords,
           }),
-          webPageSchema({ name: `${headline} — 8webcom.com`, description, url: `/services/${slug}` }),
+          webPageSchema({ name: `${headline} — 8webcom.com`, description, url: `/services/${slug}`, dateModified: await getPageModified(`/services/${slug}`) }),
           breadcrumbSchema([
             { name: "Home", href: "/" },
             { name: "Services", href: "/services" },
@@ -83,24 +85,32 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
         <div className="container-site">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             <Reveal variants={fadeLeft} className="reveal-media">
-              <div className="relative aspect-4/5 lg:aspect-auto lg:h-150 rounded-2xl overflow-hidden group bg-gray-100">
-                <Image
-                  src={service.image}
-                  alt={`${service.title} services in Ahmedabad – 8webcom.com`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  quality={DETAIL_QUALITY}
-                  className="object-cover transition-transform duration-1200 ease-out-expo group-hover:scale-[1.04]"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-[#12161C]/90 via-[#12161C]/30 to-transparent" />
+              {/* The image keeps its own shape (its title is designed into it), so the
+                  Sanity image card sits below it instead of over it. */}
+              <div className="group rounded-2xl overflow-hidden bg-[#12161C]">
+                <div className="relative aspect-4/5 overflow-hidden bg-gray-100" style={{ aspectRatio: imageAspect(service.image) }}>
+                  <Image
+                    src={service.image}
+                    alt={`${service.title} services in Ahmedabad – 8webcom.com`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    quality={DETAIL_QUALITY}
+                    // Now shown whole, this is the page's largest image (LCP) — the dimmed banner
+                    // behind the title doesn't count — and it's near the top on phones: load it at once
+                    loading="eager"
+                    className="object-cover"
+                  />
+                </div>
 
                 {(detail.imageCardTitle || detail.imageCardText) && (
-                  <div className="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 sm:right-8 bg-white/10 backdrop-blur-md border border-white/15 p-6 sm:p-7 rounded-2xl transition-transform duration-700 ease-out-expo group-hover:-translate-y-1">
-                    <div className="w-12 h-12 rounded-xl bg-[#0799B3] flex items-center justify-center mb-5">
+                  <div className="flex items-center gap-5 p-6 sm:p-7">
+                    <div className="shrink-0 w-12 h-12 rounded-xl bg-[#0799B3] flex items-center justify-center transition-transform duration-700 ease-out-expo group-hover:-translate-y-1">
                       <Zap className="w-6 h-6 text-white" aria-hidden="true" />
                     </div>
-                    <p className="text-2xl font-bold text-white tracking-tight leading-tight mb-1.5">{detail.imageCardTitle}</p>
-                    <p className="text-white/80 font-medium">{detail.imageCardText}</p>
+                    <div>
+                      <p className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight mb-1">{detail.imageCardTitle}</p>
+                      <p className="text-white/75 font-medium">{detail.imageCardText}</p>
+                    </div>
                   </div>
                 )}
               </div>

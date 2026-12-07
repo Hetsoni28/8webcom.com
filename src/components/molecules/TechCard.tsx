@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ImageWithSkeleton } from '@/components/atoms/ImageWithSkeleton';
 import { cn } from '@/lib/utils';
-import { DETAIL_QUALITY } from '@/lib/images';
+import { DETAIL_QUALITY, imageAspect } from '@/lib/images';
 
 export interface TechCardProps {
   name: string;
@@ -24,7 +24,8 @@ export function TechCard({ name, image, icon, description, className }: TechCard
       )}
     >
       {/* Cover */}
-      <div className="relative aspect-16/10 w-full rounded-xl overflow-hidden bg-gray-200">
+      {/* Frame takes the image's own shape: its text ("SEO", "MAGENTO …") reaches the edges */}
+      <div className="relative aspect-16/10 w-full rounded-xl overflow-hidden bg-gray-200" style={{ aspectRatio: imageAspect(image) }}>
         <ImageWithSkeleton
           src={image}
           alt={`${name} services – 8webcom.com`}

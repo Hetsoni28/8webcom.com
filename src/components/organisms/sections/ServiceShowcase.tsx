@@ -1,14 +1,13 @@
 'use client';
 
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ImageWithSkeleton } from '@/components/atoms/ImageWithSkeleton';
 import { CtaLink } from '@/components/atoms/CtaLink';
 import { CheckCircle2 } from 'lucide-react';
 import { EASE_OUT, VIEWPORT } from '@/lib/animations';
 import { cn } from '@/lib/utils';
 import { Service } from '@/types';
-import { DETAIL_QUALITY } from '@/lib/images';
+import { DETAIL_QUALITY, imageAspect } from '@/lib/images';
 
 interface ServiceShowcaseProps {
   service: Service;
@@ -20,23 +19,22 @@ interface ServiceShowcaseProps {
 }
 
 export function ServiceShowcase({ service, index, highlights, buttonLabel }: ServiceShowcaseProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
-
   const isReversed = index % 2 === 1;
 
   return (
-    <div ref={ref} className={cn('py-20 lg:py-28', index % 2 === 1 && 'bg-[#F6F8F9]')}>
+    <div className={cn('py-20 lg:py-28', index % 2 === 1 && 'bg-[#F6F8F9]')}>
       <div className="container-site">
         <div className={cn('flex flex-col gap-12 lg:gap-20 items-center', isReversed ? 'lg:flex-row-reverse' : 'lg:flex-row')}>
-          {/* Image with gentle parallax + curtain reveal.
+          {/* Image with curtain reveal. No parallax: sliding needs the image larger than
+              its frame, which cut off the title designed into each service image.
+              The frame takes the image's own shape for the same reason.
               The OUTER box is what the browser watches (always fully visible);
               the curtain is on an INNER layer. A fully clipped element has no
               visible area, so browsers never report it "in view" — that left
               the images stuck hidden on phones. */}
           <motion.div
             className="w-full lg:w-1/2 relative aspect-4/3 rounded-2xl overflow-hidden bg-gray-100"
+            style={{ aspectRatio: imageAspect(service.image) }}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
@@ -48,7 +46,7 @@ export function ServiceShowcase({ service, index, highlights, buttonLabel }: Ser
                 visible: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.2, ease: EASE_OUT } },
               }}
             >
-            <motion.div style={{ y }} className="reveal-media absolute inset-y-[-10%] inset-x-0">
+            <div className="absolute inset-0">
               <ImageWithSkeleton
                 src={service.image}
                 alt={`${service.title} services from 8webcom.com`}
@@ -59,7 +57,7 @@ export function ServiceShowcase({ service, index, highlights, buttonLabel }: Ser
                 loading={index === 0 ? "eager" : undefined}
                 className="object-cover"
               />
-            </motion.div>
+            </div>
             </motion.div>
             <span className="absolute top-5 left-5 inline-flex items-center h-9 px-3.5 rounded-full bg-white/95 text-[#1F2429] text-sm font-bold tabular-nums">
               {String(index + 1).padStart(2, '0')}
