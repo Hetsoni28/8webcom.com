@@ -156,7 +156,6 @@ export async function buildDocuments(): Promise<Doc[]> {
       seo: seo(A.seo),
       hero: await hero(A.hero),
       story: { ...A.story, images: await images(A.story.images), features: await features(A.story.features) },
-      ceo: A.ceo,
       visionMission: keyed(A.visionMission),
     },
     {

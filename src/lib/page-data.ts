@@ -210,14 +210,6 @@ export const SERVICES_INTRO = {
   ],
 };
 
-// About page → CEO (original 8webcom.com text)
-export const ABOUT_CEO = {
-  eyebrow: "Our CEO",
-  name: "Bhavin Shah",
-  text:
-    "Bhavin Shah is the visionary CEO of 8webcom, leading the company with innovation, dedication, and a strong commitment to excellence. With over a decade of experience in the IT and digital solutions industry, he has played a key role in transforming 8webcom into a trusted global service provider. His strategic thinking and passion for technology have helped deliver impactful solutions to businesses across various industries.\n\nUnder his leadership, 8webcom has successfully served more than 2000 clients worldwide, offering end-to-end solutions in web development, enterprise software, digital marketing, CRM, and e-commerce. Bhavin Shah believes in building long-term relationships with clients by focusing on quality, transparency, and customer satisfaction, which continues to drive the company’s growth and success.",
-};
-
 // ─── About Page Content ───────────────────────────────────────
 
 export const ABOUT_PAGE = {

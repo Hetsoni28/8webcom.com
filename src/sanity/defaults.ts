@@ -14,7 +14,7 @@ import {
   CLIENT_LOGOS,
   HOME_FAQS,
 } from '@/lib/data';
-import { ABOUT_PAGE, ABOUT_CEO, SERVICES_INTRO, SERVICE_SECTIONS, SERVICE_DETAIL, DISCLAIMER_POLICY, REFUND_POLICY, PRIVACY_POLICY } from '@/lib/page-data';
+import { ABOUT_PAGE, SERVICES_INTRO, SERVICE_SECTIONS, SERVICE_DETAIL, DISCLAIMER_POLICY, REFUND_POLICY, PRIVACY_POLICY } from '@/lib/page-data';
 import { CONTACT, NAV_LINKS, FOOTER_USEFUL_LINKS, FOOTER_SERVICE_LINKS, FOOTER_LEGAL_LINKS, CONTACT_FORM_SERVICES } from '@/lib/constants';
 import { SEO as SEO_TEXT } from '@/lib/seo';
 import { SERVICE_SCHEMAS } from '@/lib/schemas';
@@ -154,7 +154,6 @@ export const ABOUT_DEFAULTS = {
     ctaLabel: 'Contact Us',
     ctaHref: '/contacts',
   },
-  ceo: { ...ABOUT_CEO },
   visionMission: [
     {
       icon: 'vision' as const,

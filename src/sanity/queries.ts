@@ -33,7 +33,6 @@ export const aboutPageQuery = `
     ${SEO},
     ${HERO},
     story { subTitle, heading, text, experienceYears, experienceText, ${IMAGES}, ${FEATURES}, ctaLabel, ctaHref },
-    ceo { eyebrow, name, text },
     visionMission[] { icon, title, description }
   }
 `;

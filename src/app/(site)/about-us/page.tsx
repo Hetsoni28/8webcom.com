@@ -5,7 +5,6 @@ import { AboutSection } from "@/components/organisms/sections/AboutSection";
 import { VisionMissionSection } from "@/components/organisms/sections/VisionMissionSection";
 import { ContactCtaSection } from "@/components/organisms/sections/ContactCtaSection";
 import { StatsSection } from "@/components/organisms/sections/StatsSection";
-import { TextBlocksSection } from "@/components/organisms/sections/TextBlocksSection";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { breadcrumbSchema, webPageSchema, aboutPageSchema } from "@/lib/schemas";
 import { buildMetadata, getAboutContent, getHomeContent, getSiteSettings } from "@/sanity/content";
@@ -58,9 +57,6 @@ export default async function AboutUsPage() {
         ctaHref={story.ctaHref}
         phone={site.contact.phone}
       />
-
-      {/* CEO (Sanity → About Page → CEO): light band like "Our Proven Process", centred text */}
-      <TextBlocksSection subTitle={about.ceo.eyebrow} heading={about.ceo.name} description={about.ceo.text} align="center" className="py-20 lg:py-28 bg-[#F6F8F9]" />
 
       <StatsSection stats={site.stats} />
 

@@ -7,7 +7,6 @@ export default defineType({
   groups: [
     { name: 'hero', title: 'Banner', default: true },
     { name: 'story', title: 'Our story' },
-    { name: 'ceo', title: 'CEO' },
     { name: 'vision', title: 'Vision / Mission' },
     { name: 'seo', title: 'SEO' },
   ],
@@ -77,18 +76,6 @@ export default defineType({
         }),
       ],
       validation: (R) => R.max(3),
-    }),
-
-    defineField({
-      name: 'ceo',
-      title: 'CEO section',
-      type: 'object',
-      group: 'ceo',
-      fields: [
-        defineField({ name: 'eyebrow', title: 'Small label', type: 'string' }),
-        defineField({ name: 'name', title: 'Name', type: 'string' }),
-        defineField({ name: 'text', title: 'Text', type: 'text', rows: 8, description: 'Leave a blank line between paragraphs.' }),
-      ],
     }),
   ],
   preview: { prepare: () => ({ title: 'About Page' }) },
