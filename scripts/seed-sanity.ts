@@ -192,7 +192,6 @@ export async function buildDocuments(): Promise<Doc[]> {
       cards: CONTACT_DEFAULTS.cards,
       intro: { ...CONTACT_DEFAULTS.intro, highlights: keyed(CONTACT_DEFAULTS.intro.highlights, 'titledText') },
       formServices: CONTACT_DEFAULTS.formServices,
-      mapCardTitle: CONTACT_DEFAULTS.mapCardTitle,
     },
   ];
 

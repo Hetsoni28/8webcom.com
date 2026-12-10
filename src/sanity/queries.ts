@@ -63,8 +63,7 @@ export const contactPageQuery = `
     ${HERO},
     cards,
     intro { subTitle, heading, highlight, description, highlights[] { title, description }, channelsTitle },
-    formServices,
-    mapCardTitle
+    formServices
   }
 `;
 

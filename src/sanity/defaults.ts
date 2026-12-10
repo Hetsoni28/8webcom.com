@@ -341,7 +341,6 @@ export const CONTACT_DEFAULTS = {
     channelsTitle: 'Connect on Official Channels',
   },
   formServices: [...CONTACT_FORM_SERVICES],
-  mapCardTitle: '8webcom Corporate HQ',
 };
 export type ContactContent = typeof CONTACT_DEFAULTS;
 

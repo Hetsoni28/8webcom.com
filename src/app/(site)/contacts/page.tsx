@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Content: Sanity → Contact Page (labels, texts, form options) + Site Settings (contact details).
 export default async function ContactPage() {
-  const { seo, hero, cards, intro, formServices, mapCardTitle } = await getContactContent();
+  const { seo, hero, cards, intro, formServices } = await getContactContent();
 
   return (
     <div className="bg-white selection:bg-[#0799B3] selection:text-white">
@@ -39,7 +39,7 @@ export default async function ContactPage() {
       <PageHero title={hero.title} highlight={hero.highlight} subTitle={hero.eyebrow} image={hero.image} />
       <ContactInfoCards labels={cards} />
       <ContactMainSection intro={intro} formServices={formServices} />
-      <ContactMapSection title={mapCardTitle} />
+      <ContactMapSection />
     </div>
   );
 }

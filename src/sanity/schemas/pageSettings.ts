@@ -191,7 +191,6 @@ export const contactPageSettings = defineType({
       type: 'array',
       of: [defineArrayMember({ type: 'string' })],
     }),
-    defineField({ name: 'mapCardTitle', title: 'Map card title', type: 'string' }),
   ],
   preview: { prepare: () => ({ title: 'Contact Page' }) },
 });
