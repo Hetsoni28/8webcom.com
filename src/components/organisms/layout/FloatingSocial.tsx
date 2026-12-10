@@ -32,12 +32,16 @@ export function FloatingSocial() {
   }, []);
 
   if (items.length === 0) return null;
+  const whatsApp = items.find((s) => s.platform === 'WhatsApp');
 
   return (
+    <>
+    {/* Tablet & desktop: the full bar on the right edge. On phones it would cover
+        the text, so phones get only the WhatsApp button (below); all links are in the footer. */}
     <aside
       aria-label="Quick social contacts"
       className={cn(
-        'fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col transition-all duration-300',
+        'hidden md:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 flex-col transition-all duration-300',
         isVisible ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
       )}
     >
@@ -55,5 +59,22 @@ export function FloatingSocial() {
         />
       ))}
     </aside>
+
+    {whatsApp && (
+      <div
+        className={cn(
+          'md:hidden fixed bottom-8 left-5 z-40 transition-all duration-300',
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 pointer-events-none'
+        )}
+      >
+        <SocialLink
+          platform={whatsApp.platform}
+          href={whatsApp.url}
+          variant="floating"
+          className="bg-[#25D366]! border-white! w-12! h-12! rounded-full! shadow-[0_4px_14px_rgba(0,0,0,0.18)] hover:opacity-90!"
+        />
+      </div>
+    )}
+    </>
   );
 }

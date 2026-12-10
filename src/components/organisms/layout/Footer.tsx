@@ -18,7 +18,7 @@ function FooterNavLink({ label, href }: { label: string; href: string }) {
         className="w-4 h-4 text-white shrink-0 transition-transform duration-500 ease-out-expo group-hover:translate-x-0.5"
         aria-hidden="true"
       />
-      <span className="whitespace-nowrap transition-transform duration-500 ease-out-expo group-hover:translate-x-1">{label}</span>
+      <span className="sm:whitespace-nowrap transition-transform duration-500 ease-out-expo group-hover:translate-x-1">{label}</span>
     </Link>
   );
 }

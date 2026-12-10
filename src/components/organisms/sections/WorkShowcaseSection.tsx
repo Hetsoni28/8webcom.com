@@ -2,11 +2,11 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
-import { motion, animate, useInView, useMotionValue, useReducedMotion, PanInfo } from 'framer-motion';
+import { motion, AnimatePresence, useInView, useReducedMotion, PanInfo } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { SectionHeader } from '@/components/molecules/SectionHeader';
+import { SectionTitle } from '@/components/molecules/SectionTitle';
 import { EASE_OUT } from '@/lib/animations';
-import { DETAIL_QUALITY, imageAspect } from '@/lib/images';
+import { DETAIL_QUALITY } from '@/lib/images';
 
 export interface CaseStudyItem {
   id: string | number;
@@ -22,9 +22,21 @@ export interface WorkShowcaseSectionProps {
   items?: CaseStudyItem[];
 }
 
-const GAP = 24;
 const AUTOPLAY_MS = 4500;
-const SPRING = { type: 'spring' as const, stiffness: 220, damping: 32, mass: 0.9 };
+const SPRING = { type: 'spring' as const, stiffness: 170, damping: 26, mass: 0.9 };
+
+// Where a card sits by its distance from the one in focus. x is a share of the
+// card's own width; side cards turn slightly away so the row has some depth.
+const SLOTS = [
+  { x: 0, scale: 1, rotateY: 0, opacity: 1 },
+  { x: 95, scale: 0.82, rotateY: 8, opacity: 1 },
+  { x: 173, scale: 0.66, rotateY: 12, opacity: 0.85 },
+  { x: 235, scale: 0.55, rotateY: 14, opacity: 0 },
+];
+
+// The screenshots are 425 × 470 (Sanity → Case Studies); the centre card stays
+// near that size so they stay sharp.
+const CARD_RATIO = '425 / 470';
 
 export function WorkShowcaseSection({
   subTitle = 'Case Studies',
@@ -32,117 +44,38 @@ export function WorkShowcaseSection({
   items = [],
 }: WorkShowcaseSectionProps) {
   const total = items.length;
-  const prefersReducedMotion = useReducedMotion();
-
+  const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const cardRef = useRef<HTMLLIElement>(null);
-  const x = useMotionValue(0);
-  const isDragging = useRef(false);
-  // Autoplay only while the section is on screen, so it doesn't run ahead unseen
+  // Autoplay only while the section is on screen
   const inView = useInView(sectionRef, { amount: 0.3 });
 
-  const [index, setIndex] = useState(0);
-  const indexRef = useRef(0);
-  const [step, setStep] = useState(0);
-  const [visible, setVisible] = useState(1);
-  const [isPaused, setIsPaused] = useState(false);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-  // Endless loop: the cards are rendered twice, and when the track reaches the copy
-  // it jumps back to the same-looking spot in the first set. Only worth it when there
-  // are more cards than fit on screen.
-  const loop = total > visible;
+  const go = useCallback((i: number) => setActive(((i % total) + total) % total), [total]);
+  const next = useCallback(() => go(active + 1), [go, active]);
+  const prev = useCallback(() => go(active - 1), [go, active]);
 
-  // Measure card width + how many fit
   useEffect(() => {
-    const measure = () => {
-      const vp = viewportRef.current;
-      const card = cardRef.current;
-      if (!vp || !card) return;
-      const s = card.offsetWidth + GAP;
-      setStep(s);
-      setVisible(Math.max(1, Math.floor((vp.offsetWidth + GAP) / s)));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (viewportRef.current) ro.observe(viewportRef.current);
-    return () => ro.disconnect();
-  }, [total]);
-
-  const setIdx = useCallback((i: number) => {
-    indexRef.current = i;
-    setIndex(i);
-  }, []);
-
-  const goTo = useCallback(
-    (i: number) => {
-      if (!loop) i = 0;
-      setIdx(i);
-      animate(x, -i * step, {
-        ...SPRING,
-        // Landed on the copy → jump to the identical position in the first set
-        onComplete: () => {
-          if (indexRef.current >= total) {
-            setIdx(indexRef.current - total);
-            x.set(-indexRef.current * step);
-          }
-        },
-      });
-    },
-    [loop, step, total, x, setIdx]
-  );
-
-  // Keep the track position correct after resize
-  useEffect(() => {
-    x.set(-indexRef.current * step);
-  }, [step, x]);
-
-  const next = useCallback(() => {
-    let i = indexRef.current;
-    if (i >= total) {
-      i -= total;
-      x.set(x.get() + total * step);
-    }
-    goTo(i + 1);
-  }, [goTo, step, total, x]);
-
-  const prev = useCallback(() => {
-    let i = indexRef.current;
-    if (i <= 0) {
-      i += total;
-      x.set(x.get() - total * step);
-    }
-    goTo(i - 1);
-  }, [goTo, step, total, x]);
-
-  // Autoplay
-  useEffect(() => {
-    if (!loop || !inView || isPaused || prefersReducedMotion) return;
+    if (total < 2 || !inView || paused || reduceMotion) return;
     const t = setTimeout(next, AUTOPLAY_MS);
     return () => clearTimeout(t);
-  }, [loop, inView, isPaused, prefersReducedMotion, next, index]);
+  }, [total, inView, paused, reduceMotion, next]);
 
-  const handleDragEnd = (_: unknown, info: PanInfo) => {
-    if (!step) return;
-    const projected = -x.get() - info.velocity.x * 0.2;
-    let i = Math.round(projected / step);
-    if (i < 0) {
-      // Dragged past the first card: continue from the copy's end
-      i += total;
-      x.set(x.get() - total * step);
+  // Swipe / drag: the cards don't follow the finger, a flick moves one step
+  const dragged = useRef(false);
+  const onPanEnd = (_: unknown, info: PanInfo) => {
+    const dx = info.offset.x + info.velocity.x * 0.15;
+    if (Math.abs(dx) > 40) {
+      dragged.current = true;
+      if (dx < 0) next();
+      else prev();
+      setTimeout(() => (dragged.current = false), 0);
     }
-    goTo(Math.min(i, total));
-    // Let the click that ends a drag be ignored
-    setTimeout(() => {
-      isDragging.current = false;
-    }, 0);
   };
 
   if (total === 0) return null;
-
-  const current = ((index % total) + total) % total;
-  const progress = (current + 1) / total;
-  const cards = loop ? [...items, ...items] : items;
+  const current = items[active];
 
   return (
     <section
@@ -150,141 +83,137 @@ export function WorkShowcaseSection({
       aria-roledescription="carousel"
       aria-label="Case Studies Carousel"
       ref={sectionRef}
-      className="py-24 lg:py-32 scroll-mt-28 bg-white overflow-hidden"
       id="case-studies-sec"
-      // Pause only while using the keyboard here; a mouse click leaves focus on the
-      // arrow button, which used to stop autoplay for good
-      onFocus={(e) => {
-        if ((e.target as HTMLElement).matches(':focus-visible')) setIsPaused(true);
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsPaused(false);
-      }}
+      className="py-24 lg:py-32 scroll-mt-28 bg-white overflow-hidden"
       onKeyDown={(e) => {
         if (e.key === 'ArrowLeft') prev();
         if (e.key === 'ArrowRight') next();
       }}
     >
       <div className="sr-only" aria-live="polite" aria-atomic="true">
-        Showing case study {current + 1} of {total}: {items[current]?.title}
+        Showing case study {active + 1} of {total}: {current.title}
       </div>
 
       <div className="container-site">
-        <SectionHeader
-          eyebrow={subTitle}
-          title={heading}
-          className="mb-12 lg:mb-14"
-          aside={
-            <div className="flex items-center gap-5">
-              <div className="font-semibold tabular-nums text-sm text-gray-400" aria-hidden="true">
-                <span className="text-[#1F2429] text-base">{String(current + 1).padStart(2, '0')}</span>
-                {' / '}
-                {String(total).padStart(2, '0')}
-              </div>
-              <div className="flex items-center gap-2.5">
-                {([
-                  ['prev', 'Previous case study', ArrowLeft],
-                  ['next', 'Next case study', ArrowRight],
-                ] as const).map(([dir, label, Icon]) => (
-                  <button
-                    key={label}
-                    type="button"
-                    onClick={() => (dir === 'prev' ? prev() : next())}
-                    aria-label={label}
-                    className="w-12 h-12 rounded-full border border-gray-200 bg-white text-[#1F2429] flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-[#1F2429] hover:border-[#1F2429] hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2"
-                  >
-                    <Icon className="w-4.5 h-4.5" aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-            </div>
-          }
-        />
+        <SectionTitle subTitle={subTitle} heading={heading} align="center" size="lg" className="mb-14 lg:mb-16" />
+      </div>
 
-        {/* Track viewport — overflow visible on the right so the next card peeks */}
-        <motion.div
-          ref={viewportRef}
-          className="reveal-media relative"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 1.1, ease: EASE_OUT }}
-        >
-          <motion.ul
-            className="flex cursor-grab active:cursor-grabbing touch-pan-y"
-            style={{ x, gap: GAP }}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            drag={loop ? "x" : false}
-            dragConstraints={{ left: -(cards.length - visible) * step, right: step }}
-            dragElastic={0.12}
-            dragMomentum={false}
-            onDragStart={() => {
-              isDragging.current = true;
-            }}
-            onDragEnd={handleDragEnd}
-          >
-            {cards.map((item, i) => (
-              <li
-                key={`${item.id}-${i}`}
-                ref={i === 0 ? cardRef : undefined}
-                className="shrink-0 w-[78vw] sm:w-90 lg:w-98"
-                // The looping copy is for looks only
-                aria-hidden={i >= total || undefined}
+      {/* Stage: the invisible box gives it the centre card's size; the cards sit on top */}
+      <motion.div
+        className="relative mx-auto w-[min(76vw,440px)] touch-pan-y select-none"
+        style={{ perspective: 1600 }}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 1, ease: EASE_OUT }}
+        onPanEnd={onPanEnd}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        <div className="invisible" style={{ aspectRatio: CARD_RATIO }} aria-hidden="true" />
+
+        {items.map((item, i) => {
+          let d = (i - active + total) % total;
+          if (d > total / 2) d -= total;
+          const slot = SLOTS[Math.min(Math.abs(d), SLOTS.length - 1)];
+          const side = Math.sign(d);
+          const isActive = d === 0;
+
+          return (
+            <motion.a
+              key={item.id}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              draggable={false}
+              tabIndex={isActive ? 0 : -1}
+              aria-hidden={!isActive || undefined}
+              onClick={(e) => {
+                if (dragged.current) return e.preventDefault();
+                // A side card comes to the centre first; the centre one opens the site
+                if (!isActive) {
+                  e.preventDefault();
+                  go(i);
+                }
+              }}
+              className={`group absolute inset-0 block rounded-2xl overflow-hidden bg-[#F1F4F6] border border-gray-200/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-4 ${
+                isActive ? 'shadow-[0_24px_60px_-28px_rgba(31,36,41,0.45)]' : 'cursor-pointer'
+              }`}
+              style={{ zIndex: 10 - Math.abs(d), pointerEvents: slot.opacity === 0 ? 'none' : undefined }}
+              initial={false}
+              animate={{
+                x: `${side * slot.x}%`,
+                scale: slot.scale,
+                rotateY: -side * slot.rotateY,
+                opacity: slot.opacity,
+              }}
+              transition={reduceMotion ? { duration: 0 } : SPRING}
+            >
+              <Image
+                src={item.image}
+                alt={`${item.title} website designed and developed by 8webcom.com`}
+                fill
+                draggable={false}
+                sizes="(max-width: 640px) 76vw, 440px"
+                quality={DETAIL_QUALITY}
+                className="object-cover object-top"
+              />
+              {/* Side cards sit a step back */}
+              <span
+                className={`absolute inset-0 bg-white transition-opacity duration-500 ${isActive ? 'opacity-0' : 'opacity-15 group-hover:opacity-0'}`}
+                aria-hidden="true"
+              />
+            </motion.a>
+          );
+        })}
+      </motion.div>
+
+      {/* The project in focus + controls */}
+      <div className="mx-auto w-[min(76vw,440px)] mt-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5 sm:gap-6">
+        <div className="flex-1 min-w-0 sm:min-h-[76px]">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.3, ease: EASE_OUT }}
+            >
+              <span className="block text-[12px] font-bold uppercase tracking-[0.16em] text-[#078097] mb-1.5">{current.category}</span>
+              <a
+                href={current.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group text-lg sm:text-xl font-bold text-[#1F2429] tracking-tight leading-snug hover:text-[#0799B3] transition-colors duration-300"
               >
-                <a
-                  href={item.url}
-                  tabIndex={i >= total ? -1 : undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  draggable={false}
-                  onClick={(e) => {
-                    if (isDragging.current) e.preventDefault();
-                  }}
-                  className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-4 rounded-2xl"
-                >
-                  {/* Wider-than-4:5 screenshots get their own shape (no side crop); taller ones keep 4:5 and scroll on hover */}
-                    <div className="relative aspect-4/5 rounded-2xl overflow-hidden bg-[#F1F4F6] border border-gray-200/80" style={{ aspectRatio: Math.max(imageAspect(item.image) ?? 0.8, 0.8) }}>
-                    <Image
-                      src={item.image}
-                      alt={`${item.title} website designed and developed by 8webcom.com`}
-                      fill
-                      draggable={false}
-                      sizes="(max-width: 640px) 78vw, 392px"
-                      quality={DETAIL_QUALITY}
-                      className="object-cover object-top transition-[object-position,transform] duration-3500 ease-in-out group-hover:object-bottom"
-                    />
-                    <span className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white text-[#1F2429] flex items-center justify-center shadow-md opacity-0 translate-y-2 transition-[opacity,transform] duration-500 ease-out-expo group-hover:opacity-100 group-hover:translate-y-0">
-                      <ArrowUpRight className="w-4.5 h-4.5" aria-hidden="true" />
-                    </span>
-                  </div>
+                {current.title}
+                <ArrowUpRight className="inline-block align-[-2px] ml-1.5 w-4.5 h-4.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                <span className="sr-only"> (opens in new tab)</span>
+              </a>
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
-                  <div className="pt-5 flex items-start justify-between gap-4">
-                    <div className="min-w-0">
-                      <span className="block text-[12px] font-bold uppercase tracking-[0.16em] text-[#078097] mb-1.5">
-                        {item.category}
-                      </span>
-                      <h3 className="text-lg sm:text-xl font-bold text-[#1F2429] tracking-tight leading-snug">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <span className="shrink-0 mt-6 text-[13px] font-semibold text-gray-500 transition-colors duration-300 group-hover:text-[#0799B3]">
-                      Visit Website<span className="sr-only"> (opens in new tab)</span>
-                    </span>
-                  </div>
-                </a>
-              </li>
-            ))}
-          </motion.ul>
-        </motion.div>
-
-        {/* Progress rail */}
-        <div className="mt-12 h-px w-full bg-gray-200 relative overflow-hidden" aria-hidden="true">
-          <motion.span
-            className="absolute inset-y-0 left-0 w-full bg-[#1F2429] origin-left"
-            animate={{ scaleX: progress }}
-            transition={{ duration: 0.8, ease: EASE_OUT }}
-          />
+        <div className="shrink-0 flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => prev()}
+            aria-label="Previous case study"
+            className="w-11 h-11 rounded-full border border-gray-200 bg-white text-[#1F2429] flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-[#1F2429] hover:border-[#1F2429] hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2"
+          >
+            <ArrowLeft className="w-4.5 h-4.5" aria-hidden="true" />
+          </button>
+          <span className="w-14 text-center font-semibold tabular-nums text-sm text-gray-400" aria-hidden="true">
+            <span className="text-[#1F2429]">{String(active + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
+          </span>
+          <button
+            type="button"
+            onClick={() => next()}
+            aria-label="Next case study"
+            className="w-11 h-11 rounded-full border border-gray-200 bg-white text-[#1F2429] flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-[#1F2429] hover:border-[#1F2429] hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2"
+          >
+            <ArrowRight className="w-4.5 h-4.5" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

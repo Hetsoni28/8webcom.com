@@ -34,7 +34,7 @@ export function ScrollToTop() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.8 }}
           transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-          className="fixed bottom-8 right-18 z-50"
+          className="fixed bottom-8 right-5 md:right-18 z-50"
           style={{ width: SIZE, height: SIZE }}
         >
           <svg

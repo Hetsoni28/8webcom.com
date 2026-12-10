@@ -42,7 +42,7 @@ export function ServicesGrid({
           eyebrow={subTitle}
           title={title}
           description={description}
-          className="mb-14 lg:mb-20"
+          className="mb-12 lg:mb-14"
           aside={
             showCta ? (
               <CtaLink href="/services" variant="outline">
@@ -53,7 +53,7 @@ export function ServicesGrid({
         />
 
         {/* ── Desktop: interactive index + live preview ── */}
-        <div className="hidden lg:grid grid-cols-12 gap-12 xl:gap-20 items-center">
+        <div className="hidden lg:grid grid-cols-12 gap-12 xl:gap-16 items-start">
           <ul className="col-span-6">
             {services.map((service, i) => {
               const isActive = i === active;
@@ -80,7 +80,7 @@ export function ServicesGrid({
                     onFocus={() => setActive(i)}
                     className="group block py-8 focus-visible:outline-none"
                   >
-                    <div className="flex items-center gap-8">
+                    <div className="flex items-center gap-6">
                       <span
                         className={cn(
                           'text-sm font-semibold tabular-nums w-8 shrink-0 transition-colors duration-500',
@@ -93,7 +93,7 @@ export function ServicesGrid({
                         className={cn(
                           // The slide uses padding, not a transform: a transformed heading is drawn as a
                           // bitmap layer in Chrome and its edges go soft and jagged
-                          'flex-1 text-[40px] xl:text-[52px] font-extrabold tracking-[-0.035em] leading-none transition-[color,padding] duration-700 ease-out-expo',
+                          'flex-1 whitespace-nowrap text-[clamp(28px,2.7vw,46px)] font-extrabold tracking-[-0.035em] leading-none transition-[color,padding] duration-700 ease-out-expo',
                           isActive ? 'text-[#1F2429] pl-2' : 'pl-0 text-gray-400 group-focus-visible:text-[#1F2429]'
                         )}
                       >
@@ -102,13 +102,13 @@ export function ServicesGrid({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          'w-14 h-14 rounded-full flex items-center justify-center shrink-0 transition-all duration-700 ease-out-expo',
+                          'w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition-all duration-700 ease-out-expo',
                           isActive
                             ? 'bg-[#0799B3] text-white rotate-0 scale-100 opacity-100'
                             : 'bg-transparent text-gray-400 -rotate-45 scale-75 opacity-0'
                         )}
                       >
-                        <ArrowUpRight className="w-6 h-6" />
+                        <ArrowUpRight className="w-5 h-5" />
                       </span>
                     </div>
 
@@ -120,7 +120,7 @@ export function ServicesGrid({
                       )}
                     >
                       <div className="overflow-hidden">
-                        <p className="pl-16 pt-4 max-w-lg text-gray-600 text-base leading-relaxed">
+                        <p className="pl-14 pt-4 max-w-lg text-gray-600 text-base leading-relaxed">
                           {service.description}
                         </p>
                       </div>
@@ -133,7 +133,7 @@ export function ServicesGrid({
 
           {/* Preview frame — takes the images' own shape so their designed-in titles aren't cut */}
           <motion.div
-            className="col-span-6 relative aspect-4/5 rounded-2xl overflow-hidden bg-[#1F2429]"
+            className="col-span-6 lg:sticky lg:top-28 relative aspect-4/5 rounded-2xl overflow-hidden bg-[#1F2429]"
             style={{ aspectRatio: imageAspect(services[active]?.image ?? services[0]?.image) }}
             initial={{ clipPath: 'inset(12% 12% 12% 12% round 16px)', opacity: 0 }}
             whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1 }}
