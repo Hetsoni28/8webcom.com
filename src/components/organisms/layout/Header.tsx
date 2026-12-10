@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { cn } from '@/lib/utils';
+import { cn, isNavActive } from '@/lib/utils';
 import { Logo } from '@/components/atoms/Logo';
 import { NavItem } from '@/components/molecules/NavItem';
 import { useSiteSettings } from '@/components/providers/SiteSettingsProvider';
@@ -21,6 +22,7 @@ const SideMenu = dynamic(
 
 export function Header() {
   const { header, logo } = useSiteSettings();
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -91,6 +93,7 @@ export function Header() {
                 label={link.label}
                 href={link.href}
                 subLinks={link.children}
+                active={isNavActive(pathname, link.href, link.children.map((c) => c.href))}
               />
             ))}
           </nav>

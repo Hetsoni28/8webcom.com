@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { cn } from '@/lib/utils';
+import { usePathname } from 'next/navigation';
+import { cn, isNavActive } from '@/lib/utils';
 import { X, ChevronDown, ChevronUp } from 'lucide-react';
 import { Logo } from '@/components/atoms/Logo';
 import { useSiteSettings } from '@/components/providers/SiteSettingsProvider';
@@ -16,6 +17,7 @@ export interface MobileMenuProps {
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const { header, socialLinks, labels, logo } = useSiteSettings();
   const [activeAccordion, setActiveAccordion] = useState<string | null>(null);
+  const pathname = usePathname();
   const drawerRef = React.useRef<HTMLDivElement>(null);
   const closeButtonRef = React.useRef<HTMLButtonElement>(null);
 
@@ -119,6 +121,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             {header.navLinks.map((link) => {
               const panelId = `mobile-acc-panel-${link.label.toLowerCase().replace(/\s+/g, '-')}`;
               const buttonId = `mobile-acc-btn-${link.label.toLowerCase().replace(/\s+/g, '-')}`;
+              const current = isNavActive(pathname, link.href, link.children.map((c) => c.href));
 
               return (
                 <div key={link.label}>
@@ -130,7 +133,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                         onClick={() => toggleAccordion(link.label)}
                         aria-expanded={activeAccordion === link.label}
                         aria-controls={panelId}
-                        className="w-full flex items-center justify-between py-3 px-2 font-semibold text-neutral border-b border-gray-50 rounded-lg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                        className={cn("w-full flex items-center justify-between py-3 px-2 font-semibold border-b", current ? "text-primary" : "text-neutral", "border-gray-50 rounded-lg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors")}
                       >
                         <span>{link.label}</span>
                         {activeAccordion === link.label ? (
@@ -153,7 +156,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                             <Link 
                               key={child.label} 
                               href={child.href}
-                              className="text-sm text-gray-600 hover:text-primary py-1 px-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                              aria-current={isNavActive(pathname, child.href) ? 'page' : undefined}
+                              className={cn("text-sm hover:text-primary py-1 px-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary", isNavActive(pathname, child.href) ? "text-primary font-semibold" : "text-gray-600")}
                               onClick={onClose}
                             >
                               {child.label}
@@ -165,7 +169,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   ) : (
                     <Link 
                       href={link.href}
-                      className="block py-3 px-2 font-semibold text-neutral border-b border-gray-50 hover:text-primary rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                      aria-current={current ? 'page' : undefined}
+                      className={cn("block py-3 px-2 font-semibold border-b border-gray-50 hover:text-primary rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors", current ? "text-primary" : "text-neutral")}
                       onClick={onClose}
                     >
                       {link.label}

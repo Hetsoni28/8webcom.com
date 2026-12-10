@@ -54,6 +54,7 @@ export function NavItem({ label, href, subLinks, active, className }: NavItemPro
       <Link 
         ref={triggerRef}
         href={href}
+        aria-current={active ? "page" : undefined}
         aria-haspopup={hasChildren ? "menu" : undefined}
         aria-expanded={hasChildren ? isOpen : undefined}
         className={cn(
@@ -61,7 +62,11 @@ export function NavItem({ label, href, subLinks, active, className }: NavItemPro
           active ? "text-primary" : "text-neutral hover:text-primary"
         )}
       >
-        <span className="relative after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-primary after:origin-right after:scale-x-0 after:transition-transform after:duration-500 after:ease-out-expo group-hover:after:origin-left group-hover:after:scale-x-100">
+        {/* Underline: slides in on hover, and stays on the page being viewed */}
+        <span className={cn(
+          "relative after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-primary after:transition-transform after:duration-500 after:ease-out-expo",
+          active ? "after:scale-x-100" : "after:origin-right after:scale-x-0 group-hover:after:origin-left group-hover:after:scale-x-100"
+        )}>
           {label}
         </span>
         {hasChildren && (
