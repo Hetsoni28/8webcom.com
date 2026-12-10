@@ -23,11 +23,11 @@ export function Text({
   };
 
   const colors = {
-    default: "text-[#1F2429]",
+    default: "text-neutral",
     muted: "text-gray-500",
     white: "text-white",
-    primary: "text-[#0799B3]",
-    secondary: "text-[#F58220]",
+    primary: "text-primary",
+    secondary: "text-secondary",
   };
 
   return (

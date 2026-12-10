@@ -18,7 +18,7 @@ export function StarRating({ rating, className }: StarRatingProps) {
             key={index}
             className={cn(
               "w-4 h-4",
-              isFilled ? "text-[#F58220] fill-[#F58220]" : "text-gray-300 fill-transparent"
+              isFilled ? "text-secondary fill-secondary" : "text-gray-300 fill-transparent"
             )}
           />
         );

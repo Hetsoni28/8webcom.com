@@ -19,7 +19,7 @@ export async function PolicyPageTemplate({ slug }: { slug: PolicySlug }) {
   const policy = await getPolicyContent(slug);
   const name = policy.heading;
   return (
-    <div className="bg-white selection:bg-[#0799B3] selection:text-white">
+    <div className="bg-white selection:bg-primary selection:text-white">
       <JsonLd
         schema={[
           webPageSchema({ name: policy.seo.metaTitle ?? name, description: policy.seo.metaDescription ?? '', url: `/${slug}`, dateModified: await getPageModified(`/${slug}`) }),

@@ -8,6 +8,7 @@ import { ArrowRight } from 'lucide-react';
 import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { EASE_OUT } from '@/lib/animations';
 import { DETAIL_QUALITY, imageAspect } from '@/lib/images';
+import { useSiteSettings } from '@/components/providers/SiteSettingsProvider';
 
 export interface CrmCardItem {
   id: string | number;
@@ -59,6 +60,7 @@ function StackCard({
   progress: MotionValue<number>;
   stack: boolean;
 }) {
+  const { labels } = useSiteSettings();
   const tags = CRM_TAGS[item.title] || ['Fast Deployment', 'Secure Cloud', '24/7 Support'];
   // Earlier cards shrink + dim slightly as later ones slide over them
   const targetScale = 1 - (total - 1 - index) * 0.05;
@@ -91,11 +93,11 @@ function StackCard({
         </div>
 
         <div className="flex flex-col px-2 sm:px-0 sm:pr-4 pt-3 sm:pt-6 pb-3">
-          <span className="text-sm font-semibold tabular-nums text-[#078097] mb-5">
+          <span className="text-sm font-semibold tabular-nums text-primary-deep mb-5">
             {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
           </span>
 
-          <h3 className="text-2xl lg:text-[28px] font-extrabold text-[#1F2429] tracking-tight leading-tight mb-3">
+          <h3 className="text-2xl lg:text-[28px] font-extrabold text-neutral tracking-tight leading-tight mb-3">
             {item.title}
           </h3>
 
@@ -114,9 +116,9 @@ function StackCard({
 
           <Link
             href={item.href}
-            className="mt-auto inline-flex items-center gap-2 w-fit text-sm font-semibold text-[#1F2429] pb-1 border-b border-[#1F2429]/20 transition-colors duration-300 hover:text-[#0799B3] hover:border-[#0799B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] rounded-sm"
+            className="mt-auto inline-flex items-center gap-2 w-fit text-sm font-semibold text-neutral pb-1 border-b border-neutral/20 transition-colors duration-300 hover:text-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
           >
-            <span>More CRM<span className="sr-only">: {item.title}</span></span>
+            <span>{labels.buttons.moreCrm}<span className="sr-only">: {item.title}</span></span>
             <ArrowRight className="w-4 h-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-1" aria-hidden="true" />
           </Link>
         </div>
@@ -125,7 +127,7 @@ function StackCard({
         {stack && (
           <motion.span
             aria-hidden="true"
-            className="absolute inset-0 bg-[#1F2429] pointer-events-none rounded-2xl"
+            className="absolute inset-0 bg-neutral pointer-events-none rounded-2xl"
             style={{ opacity: dim }}
           />
         )}

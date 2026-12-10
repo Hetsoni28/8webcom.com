@@ -27,8 +27,8 @@ export function ServiceCard({
       className={cn(
         "group block h-full rounded-2xl bg-white border border-gray-200/80 p-3 sm:p-4",
         "transition-[border-color,box-shadow,transform] duration-500 ease-out-expo",
-        "hover:border-[#0799B3]/30 hover:shadow-[0_30px_60px_-30px_rgba(31,36,41,0.25)] hover:-translate-y-1",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-4",
+        "hover:border-primary/30 hover:shadow-[0_30px_60px_-30px_rgba(31,36,41,0.25)] hover:-translate-y-1",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4",
         className
       )}
     >
@@ -42,14 +42,14 @@ export function ServiceCard({
           quality={DETAIL_QUALITY}
           className="object-cover group-hover:scale-[1.06] duration-1200 ease-out-expo"
         />
-        <span className="absolute top-4 left-4 inline-flex items-center h-8 px-3 rounded-full bg-white/95 text-[#1F2429] text-xs font-bold tabular-nums tracking-wider">
+        <span className="absolute top-4 left-4 inline-flex items-center h-8 px-3 rounded-full bg-white/95 text-neutral text-xs font-bold tabular-nums tracking-wider">
           {number}
         </span>
       </div>
 
       <div className="flex items-start justify-between gap-6 px-2 sm:px-3 pt-6 pb-3">
         <div className="min-w-0">
-          <h3 className="text-xl sm:text-2xl font-bold text-[#1F2429] tracking-tight leading-snug transition-colors duration-300 group-hover:text-[#0799B3]">
+          <h3 className="text-xl sm:text-2xl font-bold text-neutral tracking-tight leading-snug transition-colors duration-300 group-hover:text-primary">
             {title}
           </h3>
           {description && (
@@ -61,7 +61,7 @@ export function ServiceCard({
 
         <span
           aria-hidden="true"
-          className="relative w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center overflow-hidden shrink-0 text-[#1F2429] transition-colors duration-500 ease-out-expo group-hover:bg-[#0799B3] group-hover:border-[#0799B3] group-hover:text-white"
+          className="relative w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center overflow-hidden shrink-0 text-neutral transition-colors duration-500 ease-out-expo group-hover:bg-primary group-hover:border-primary group-hover:text-white"
         >
           <ArrowUpRight className="w-5 h-5 transition-transform duration-500 ease-out-expo group-hover:translate-x-6 group-hover:-translate-y-6" />
           <ArrowUpRight className="w-5 h-5 absolute -translate-x-6 translate-y-6 transition-transform duration-500 ease-out-expo group-hover:translate-x-0 group-hover:translate-y-0" />

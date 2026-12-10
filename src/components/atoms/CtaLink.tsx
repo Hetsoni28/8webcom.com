@@ -29,11 +29,11 @@ export function CtaLink({
   'aria-label': ariaLabel,
 }: CtaLinkProps) {
   const variants = {
-    primary: 'bg-[#078097] text-white hover:bg-[#066F83] shadow-[0_8px_24px_-8px_rgba(7,153,179,0.55)]',
-    secondary: 'bg-[#F58220] text-white hover:bg-[#e4741a] shadow-[0_8px_24px_-8px_rgba(245,130,32,0.55)]',
-    dark: 'bg-[#1F2429] text-white hover:bg-[#078097]',
-    outline: 'border border-[#1F2429]/15 text-[#1F2429] hover:border-[#0799B3] hover:text-[#0799B3] bg-white',
-    'outline-light': 'border border-white/25 text-white hover:border-white hover:bg-white hover:text-[#1F2429]',
+    primary: 'bg-primary-deep text-white hover:bg-primary-deeper shadow-[0_8px_24px_-8px_color-mix(in_srgb,var(--brand-primary)_55%,transparent)]',
+    secondary: 'bg-secondary text-white hover:bg-[#e4741a] shadow-[0_8px_24px_-8px_rgba(245,130,32,0.55)]',
+    dark: 'bg-neutral text-white hover:bg-primary-deep',
+    outline: 'border border-neutral/15 text-neutral hover:border-primary hover:text-primary bg-white',
+    'outline-light': 'border border-white/25 text-white hover:border-white hover:bg-white hover:text-neutral',
   };
 
   const sizes = {
@@ -45,7 +45,7 @@ export function CtaLink({
     primary: 'bg-white/15',
     secondary: 'bg-white/15',
     dark: 'bg-white/10',
-    outline: 'bg-[#0799B3]/10 text-[#0799B3]',
+    outline: 'bg-primary/10 text-primary',
     'outline-light': 'bg-white/10',
   };
 
@@ -75,7 +75,7 @@ export function CtaLink({
   const classes = cn(
     'group/cta inline-flex items-center justify-between rounded-full font-semibold tracking-[-0.01em] whitespace-nowrap',
     'transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-out-expo active:scale-[0.97]',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
     variants[variant],
     sizes[size],
     icon === false && (size === 'lg' ? 'pr-7' : 'pr-6'),

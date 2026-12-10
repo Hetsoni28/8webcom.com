@@ -49,7 +49,7 @@ function InfoCard({ card }: InfoCardProps) {
         transition: { type: "spring", stiffness: 350, damping: 25 } 
       }}
       onMouseMove={trackPointer}
-      className="group relative bg-white p-7 lg:p-8 rounded-3xl border border-gray-100/90 shadow-sm hover:shadow-2xl hover:border-[#0799B3]/40 transition-all duration-500 flex flex-col justify-between overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2"
+      className="group relative bg-white p-7 lg:p-8 rounded-3xl border border-gray-100/90 shadow-sm hover:shadow-2xl hover:border-primary/40 transition-all duration-500 flex flex-col justify-between overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       {/* Interactive mouse spotlight glow */}
       <div
@@ -76,7 +76,7 @@ function InfoCard({ card }: InfoCardProps) {
           {card.subtitle}
         </span>
         
-        <h3 className="text-xl font-extrabold text-[#1F2429] mb-3 group-hover:text-[#0799B3] transition-colors duration-300">
+        <h3 className="text-xl font-extrabold text-neutral mb-3 group-hover:text-primary transition-colors duration-300">
           {card.title}
         </h3>
 
@@ -85,7 +85,7 @@ function InfoCard({ card }: InfoCardProps) {
         </p>
       </div>
 
-      <div className="relative z-10 pt-6 mt-6 border-t border-gray-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#0799B3] group-hover:text-[#0799B3] transition-colors duration-300">
+      <div className="relative z-10 pt-6 mt-6 border-t border-gray-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-primary group-hover:text-primary transition-colors duration-300">
         <span>{card.action}</span>
         <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
       </div>
@@ -97,9 +97,9 @@ function InfoCard({ card }: InfoCardProps) {
 export function ContactInfoCards({ labels }: { labels: ContactCardLabels }) {
   const { contact } = useSiteSettings();
   const cards: ContactCard[] = [
-    { ...labels.address, icon: MapPin, value: contact.addressShort, href: contact.mapsUrl, accent: "#0799B3" },
-    { ...labels.phone, icon: Phone, value: contact.phone, href: `tel:${contact.phoneTel}`, accent: "#F58220" },
-    { ...labels.email, icon: Mail, value: contact.email, href: `mailto:${contact.email}`, accent: "#0799B3" },
+    { ...labels.address, icon: MapPin, value: contact.addressShort, href: contact.mapsUrl, accent: "var(--brand-primary)" },
+    { ...labels.phone, icon: Phone, value: contact.phone, href: `tel:${contact.phoneTel}`, accent: "var(--brand-secondary)" },
+    { ...labels.email, icon: Mail, value: contact.email, href: `mailto:${contact.email}`, accent: "var(--brand-primary)" },
     { ...labels.whatsapp, icon: MessageCircle, value: contact.phone, href: contact.whatsappUrl, accent: "#25D366" },
   ];
 

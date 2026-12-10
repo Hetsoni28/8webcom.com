@@ -66,7 +66,7 @@ export function Eyebrow({
     >
       <motion.span
         aria-hidden="true"
-        className="h-px w-8 bg-[#0799B3] origin-left"
+        className="h-px w-8 bg-primary origin-left"
         variants={{
           hidden: { scaleX: 0 },
           visible: { scaleX: 1, transition: { duration: 0.8, ease: EASE_OUT } },
@@ -75,7 +75,7 @@ export function Eyebrow({
       <motion.span
         className={cn(
           'text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.2em]',
-          'text-[#0799B3]'
+          'text-primary'
         )}
         variants={{
           hidden: { opacity: 0, x: -8 },
@@ -87,7 +87,7 @@ export function Eyebrow({
       {align === 'center' && (
         <motion.span
           aria-hidden="true"
-          className="h-px w-8 bg-[#0799B3] origin-right"
+          className="h-px w-8 bg-primary origin-right"
           variants={{
             hidden: { scaleX: 0 },
             visible: { scaleX: 1, transition: { duration: 0.8, ease: EASE_OUT } },
@@ -133,7 +133,7 @@ export function SectionHeader({
       <Tag
         className={cn(
           'font-extrabold tracking-tight leading-[1.1] text-[32px] sm:text-[40px] lg:text-[48px]',
-          theme === 'dark' ? 'text-white' : 'text-[#1F2429]',
+          theme === 'dark' ? 'text-white' : 'text-neutral',
           titleClassName
         )}
       >

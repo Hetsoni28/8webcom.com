@@ -10,16 +10,18 @@ export interface TechCardProps {
   image: string;
   icon: string;
   description: string;
+  /** Link text (Sanity → Site Settings → Buttons & messages) */
+  ctaLabel?: string;
   className?: string;
 }
 
-export function TechCard({ name, image, icon, description, className }: TechCardProps) {
+export function TechCard({ name, image, icon, description, ctaLabel = 'Explore Solution', className }: TechCardProps) {
   return (
     <Link
       href="/services"
       className={cn(
         'group flex flex-col h-full rounded-2xl bg-[#F6F8F9] p-2.5 transition-colors duration-500 ease-out-expo hover:bg-[#EEF3F5]',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
         className
       )}
     >
@@ -40,7 +42,7 @@ export function TechCard({ name, image, icon, description, className }: TechCard
       <div className="flex-1 flex flex-col px-3.5 pt-5 pb-4">
         <div className="flex items-center gap-3 mb-3">
           {icon && (
-            <span className="w-10 h-10 rounded-lg bg-[#0799B3] flex items-center justify-center shrink-0">
+            <span className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center shrink-0">
               <Image
                 src={icon}
                 alt=""
@@ -51,13 +53,13 @@ export function TechCard({ name, image, icon, description, className }: TechCard
               />
             </span>
           )}
-          <h3 className="text-[17px] font-bold text-[#1F2429] tracking-tight leading-snug">{name}</h3>
+          <h3 className="text-[17px] font-bold text-neutral tracking-tight leading-snug">{name}</h3>
         </div>
 
         <p className="text-gray-600 text-[14.5px] leading-relaxed line-clamp-3">{description}</p>
 
-        <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1F2429] transition-colors duration-300 group-hover:text-[#0799B3]">
-          Explore Solution
+        <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-neutral transition-colors duration-300 group-hover:text-primary">
+          {ctaLabel}
           <ArrowUpRight
             className="w-4 h-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden="true"

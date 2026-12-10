@@ -57,11 +57,11 @@ export function NavItem({ label, href, subLinks, active, className }: NavItemPro
         aria-haspopup={hasChildren ? "menu" : undefined}
         aria-expanded={hasChildren ? isOpen : undefined}
         className={cn(
-          "relative flex items-center gap-1.5 py-3 px-1 rounded-lg text-base lg:text-[16px] font-semibold tracking-[-0.01em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2",
-          active ? "text-[#0799B3]" : "text-[#1F2429] hover:text-[#0799B3]"
+          "relative flex items-center gap-1.5 py-3 px-1 rounded-lg text-base lg:text-[16px] font-semibold tracking-[-0.01em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+          active ? "text-primary" : "text-neutral hover:text-primary"
         )}
       >
-        <span className="relative after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-[#0799B3] after:origin-right after:scale-x-0 after:transition-transform after:duration-500 after:ease-out-expo group-hover:after:origin-left group-hover:after:scale-x-100">
+        <span className="relative after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-primary after:origin-right after:scale-x-0 after:transition-transform after:duration-500 after:ease-out-expo group-hover:after:origin-left group-hover:after:scale-x-100">
           {label}
         </span>
         {hasChildren && (
@@ -89,10 +89,10 @@ export function NavItem({ label, href, subLinks, active, className }: NavItemPro
                   key={idx} 
                   href={child.href}
                   role="menuitem"
-                  className="px-4 py-3 rounded-lg text-[15px] font-medium text-gray-700 hover:text-[#0799B3] hover:bg-[#0799B3]/6 focus-visible:bg-[#0799B3]/10 focus-visible:text-[#0799B3] focus-visible:outline-none transition-colors duration-200 flex items-center justify-between group/sub"
+                  className="px-4 py-3 rounded-lg text-[15px] font-medium text-gray-700 hover:text-primary hover:bg-primary/6 focus-visible:bg-primary/10 focus-visible:text-primary focus-visible:outline-none transition-colors duration-200 flex items-center justify-between group/sub"
                 >
                   <span>{child.label}</span>
-                  <span className="opacity-0 -translate-x-1 group-hover/sub:opacity-100 group-hover/sub:translate-x-0 transition-all text-[#0799B3] text-sm font-bold" aria-hidden="true">→</span>
+                  <span className="opacity-0 -translate-x-1 group-hover/sub:opacity-100 group-hover/sub:translate-x-0 transition-all text-primary text-sm font-bold" aria-hidden="true">→</span>
                 </Link>
               ))}
             </motion.div>

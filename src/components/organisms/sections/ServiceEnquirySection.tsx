@@ -46,12 +46,12 @@ export function ServiceEnquirySection({ service, pagePath, subTitle, headingPref
               {channels.map(({ href, label, value, Icon }) => (
                 <li key={href}>
                   <a href={href} className="group inline-flex items-center gap-4">
-                    <span className="w-11 h-11 rounded-full bg-[#0799B3]/10 text-[#0799B3] flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-[#0799B3] group-hover:text-white">
+                    <span className="w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span>
                       <span className="block text-sm text-gray-500">{label}</span>
-                      <span className="block text-base sm:text-lg font-semibold text-[#1F2429] transition-colors duration-300 group-hover:text-[#0799B3]">{value}</span>
+                      <span className="block text-base sm:text-lg font-semibold text-neutral transition-colors duration-300 group-hover:text-primary">{value}</span>
                     </span>
                   </a>
                 </li>

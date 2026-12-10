@@ -55,25 +55,25 @@ function SectionCard({ section, index }: { section: PolicySection; index: number
       transition={{ duration: 0.8, delay: Math.min(index, 2) * 0.06, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -4, transition: { type: 'spring', stiffness: 350, damping: 25 } }}
       onMouseMove={trackPointer}
-      className="group relative bg-white p-7 sm:p-9 lg:p-10 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-[#0799B3]/35 transition-all duration-500 overflow-hidden"
+      className="group relative bg-white p-7 sm:p-9 lg:p-10 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-primary/35 transition-all duration-500 overflow-hidden"
     >
       {/* Interactive mouse spotlight glow */}
       <div
         className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{
-          background: 'radial-gradient(350px circle at var(--mx) var(--my), rgba(7, 153, 179, 0.08), transparent 80%)',
+          background: 'radial-gradient(350px circle at var(--mx) var(--my), color-mix(in srgb, var(--brand-primary) 8%, transparent), transparent 80%)',
         }}
       />
 
       {/* Ambient background decoration */}
-      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#0799B3]/5 to-transparent rounded-bl-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary/5 to-transparent rounded-bl-3xl pointer-events-none" />
 
       <div className="relative z-10">
         <div className="flex items-center gap-3 mb-4">
-          <span className="h-9 px-3 rounded-xl bg-[#0799B3]/10 text-[#0799B3] text-xs font-extrabold flex items-center justify-center shrink-0 border border-[#0799B3]/20 shadow-xs">
+          <span className="h-9 px-3 rounded-xl bg-primary/10 text-primary text-xs font-extrabold flex items-center justify-center shrink-0 border border-primary/20 shadow-xs">
             {index + 1}.)
           </span>
-          <Heading as="h3" size="md" className="group-hover:text-[#0799B3] transition-colors duration-300">
+          <Heading as="h3" size="md" className="group-hover:text-primary transition-colors duration-300">
             {section.title}
           </Heading>
         </div>
@@ -88,7 +88,8 @@ function SectionCard({ section, index }: { section: PolicySection; index: number
 }
 
 export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPageContentProps) {
-  const { contact } = useSiteSettings();
+  const { contact, labels } = useSiteSettings();
+  const t = labels.policy;
   const handlePrint = () => {
     if (typeof window !== 'undefined') {
       window.print();
@@ -116,10 +117,10 @@ export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPage
                   key={tab.slug}
                   href={tab.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] ${
+                  className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     isActive
-                      ? 'bg-[#0799B3] text-white shadow-md shadow-[#0799B3]/25'
-                      : 'text-gray-600 hover:text-[#0799B3] hover:bg-gray-100/80'
+                      ? 'bg-primary text-white shadow-md shadow-primary/25'
+                      : 'text-gray-600 hover:text-primary hover:bg-gray-100/80'
                   }`}
                 >
                   {tab.label}
@@ -133,10 +134,10 @@ export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPage
             <button
               onClick={handlePrint}
               type="button"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-[#0799B3] transition-colors px-3 py-1.5 rounded-lg hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-primary transition-colors px-3 py-1.5 rounded-lg hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-              Print Document
+              {t.print}
             </button>
           </div>
         </motion.div>
@@ -154,18 +155,18 @@ export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPage
             >
               <div>
                 <Badge variant="primary" label={badgeLabel} className="mb-3" />
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#1F2429] mb-2 leading-tight">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-neutral mb-2 leading-tight">
                   {policy.heading}
                 </h2>
                 <div className="flex items-center gap-2 text-xs font-medium text-gray-400 mt-2">
-                  <Clock className="w-3.5 h-3.5 text-[#0799B3]" aria-hidden="true" />
+                  <Clock className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
                   <span>Last Updated: {policy.lastUpdated}</span>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-gray-100">
                 <span className="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-3">
-                  Quick Navigation
+                  {t.quickNav}
                 </span>
                 <nav aria-label="Table of contents" className="space-y-1.5">
                   {policy.sections.map((sec, idx) => (
@@ -178,12 +179,12 @@ export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPage
                           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                         }
                       }}
-                      className="group flex w-full items-center justify-between p-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-[#0799B3] hover:bg-[#0799B3]/5 transition-all text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3]"
+                      className="group flex w-full items-center justify-between p-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-primary hover:bg-primary/5 transition-all text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       <span className="truncate pr-2">
                         {idx + 1}.) {sec.title}
                       </span>
-                      <ChevronRight className="w-3 h-3 text-gray-300 group-hover:text-[#0799B3] group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true" />
+                      <ChevronRight className="w-3 h-3 text-gray-300 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true" />
                     </button>
                   ))}
                 </nav>
@@ -192,11 +193,11 @@ export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPage
               {/* Jurisdiction Badge */}
               <div className="pt-4 border-t border-gray-100">
                 <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 flex items-start gap-3">
-                  <ShieldCheck className="w-5 h-5 text-[#0799B3] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <div className="text-xs">
-                    <p className="font-bold text-[#1F2429]">Governing Law</p>
+                    <p className="font-bold text-neutral">{t.lawTitle}</p>
                     <p className="text-gray-500 mt-0.5 leading-relaxed">
-                      Governed in accordance with the laws of India. Jurisdiction in Ahmedabad, Gujarat.
+                      {t.lawText}
                     </p>
                   </div>
                 </div>
@@ -208,30 +209,30 @@ export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPage
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-gradient-to-br from-[#1F2429] to-[#0B131D] p-6 sm:p-7 rounded-3xl text-white shadow-xl space-y-4"
+              className="bg-gradient-to-br from-neutral to-[#0B131D] p-6 sm:p-7 rounded-3xl text-white shadow-xl space-y-4"
             >
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#0799B3]">
+              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-primary">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-white mb-1">Questions on this policy?</h3>
+                <h3 className="text-base font-bold text-white mb-1">{t.questionsTitle}</h3>
                 <p className="text-xs text-gray-300 leading-relaxed font-light">
-                  Our compliance and client management team in Ahmedabad is ready to assist you directly.
+                  {t.questionsText}
                 </p>
               </div>
               <div className="pt-2 space-y-2 text-xs">
                 <a
                   href={`mailto:${contact.email}`}
-                  className="flex items-center gap-2 text-gray-300 hover:text-[#0799B3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] rounded px-1"
+                  className="flex items-center gap-2 text-gray-300 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#0799B3]" aria-hidden="true" />
+                  <Mail className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
                   <span>{contact.email}</span>
                 </a>
                 <a
                   href={`tel:${contact.phoneTel}`}
-                  className="flex items-center gap-2 text-gray-300 hover:text-[#0799B3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] rounded px-1"
+                  className="flex items-center gap-2 text-gray-300 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#F58220]" aria-hidden="true" />
+                  <Phone className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
                   <span>{contact.phone}</span>
                 </a>
               </div>
@@ -242,7 +243,7 @@ export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPage
                   size="sm"
                   className="w-full justify-center !rounded-xl text-xs py-2.5"
                 >
-                  Contact Us Directly
+                  {t.contactButton}
                 </Button>
               </div>
             </motion.div>
@@ -258,16 +259,16 @@ export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPage
               transition={{ duration: 0.6 }}
               className="bg-white p-8 sm:p-10 rounded-3xl border border-gray-100 shadow-sm relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-2 h-full bg-[#0799B3]" />
+              <div className="absolute top-0 right-0 w-2 h-full bg-primary" />
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#0799B3]/10 text-[#0799B3] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
                   <FileText className="w-6 h-6" aria-hidden="true" />
                 </div>
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#0799B3] block mb-1">
-                    Official Overview
+                  <span className="text-xs font-bold uppercase tracking-wider text-primary block mb-1">
+                    {t.overview}
                   </span>
-                  <p className="text-[#1F2429] text-base sm:text-lg leading-relaxed font-normal">
+                  <p className="text-neutral text-base sm:text-lg leading-relaxed font-normal">
                     {policy.intro}
                   </p>
                 </div>
@@ -289,7 +290,7 @@ export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPage
               className="p-6 rounded-2xl bg-white border border-gray-100 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500"
             >
               <div>
-                <p className="font-semibold text-[#1F2429]">
+                <p className="font-semibold text-neutral">
                   8webcom.com &bull; Sun Gravitas, Satellite, Ahmedabad
                 </p>
                 <p className="mt-0.5">
@@ -298,9 +299,9 @@ export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPage
               </div>
               <Link
                 href="/contacts"
-                className="inline-flex items-center gap-1 font-bold text-[#0799B3] hover:underline shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] rounded px-1"
+                className="inline-flex items-center gap-1 font-bold text-primary hover:underline shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1"
               >
-                <span>Support Center</span>
+                <span>{t.support}</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </motion.div>

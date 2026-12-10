@@ -15,9 +15,9 @@ import {
 
 // Same three icons/colours as before, cycled for any number of trust points
 const HIGHLIGHT_STYLE = [
-  { Icon: Clock, accent: '#0799B3' },
-  { Icon: Shield, accent: '#F58220' },
-  { Icon: Zap, accent: '#0799B3' },
+  { Icon: Clock, accent: 'var(--brand-primary)' },
+  { Icon: Shield, accent: 'var(--brand-secondary)' },
+  { Icon: Zap, accent: 'var(--brand-primary)' },
 ];
 
 export interface ContactIntro {
@@ -56,7 +56,7 @@ export function ContactMainSection({ intro, formServices }: { intro: ContactIntr
                   <>
                     {' '}
                     <br className="hidden sm:inline" />
-                    <span className="text-[#0799B3]">{intro.highlight}</span>
+                    <span className="text-primary">{intro.highlight}</span>
                   </>
                 )}
               </Heading>
@@ -80,7 +80,7 @@ export function ContactMainSection({ intro, formServices }: { intro: ContactIntr
                       <Icon className="w-6 h-6" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-[#1F2429] mb-1 transition-colors duration-300 group-hover:text-(--accent)">{item.title}</h3>
+                      <h3 className="text-base font-bold text-neutral mb-1 transition-colors duration-300 group-hover:text-(--accent)">{item.title}</h3>
                       <p className="text-gray-500 text-sm leading-relaxed">{item.description}</p>
                     </div>
                   </motion.div>
@@ -103,7 +103,7 @@ export function ContactMainSection({ intro, formServices }: { intro: ContactIntr
                     whileHover={{ y: -3, scale: 1.06 }}
                     whileTap={{ scale: 0.94 }}
                     transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                    className="px-4 py-2 rounded-xl bg-gray-100 hover:bg-[#0799B3] hover:text-white text-xs font-bold text-gray-600 shadow-sm hover:shadow-md transition-colors duration-300"
+                    className="px-4 py-2 rounded-xl bg-gray-100 hover:bg-primary hover:text-white text-xs font-bold text-gray-600 shadow-sm hover:shadow-md transition-colors duration-300"
                   >
                     {item.platform}
                   </motion.a>

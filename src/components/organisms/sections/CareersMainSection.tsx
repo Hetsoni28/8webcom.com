@@ -29,7 +29,8 @@ interface CareersMainSectionProps {
 }
 
 export function CareersMainSection({ blocks, positions }: CareersMainSectionProps) {
-  const { contact } = useSiteSettings();
+  const { contact, labels } = useSiteSettings();
+  const t = labels.careers;
   const SUBMIT_FALLBACK = `Sorry, something went wrong. Please call us on ${contact.phone} or email ${contact.email}.`;
   const activePositions = positions;
   const [formData, setFormData] = useState({
@@ -166,7 +167,7 @@ export function CareersMainSection({ blocks, positions }: CareersMainSectionProp
                     <>
                       {' '}
                       {i === 0 && <br className="hidden sm:inline" />}
-                      <span className="text-[#0799B3]">{block.highlight}</span>
+                      <span className="text-primary">{block.highlight}</span>
                     </>
                   )}
                 </Heading>
@@ -195,9 +196,9 @@ export function CareersMainSection({ blocks, positions }: CareersMainSectionProp
                     <div className="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
-                    <h4 className="text-xl font-bold text-[#1F2429]">Application Sent!</h4>
+                    <h4 className="text-xl font-bold text-neutral">{t.successTitle}</h4>
                     <p className="text-gray-600 text-sm leading-relaxed">
-                      Thank you for submitting your application. Our team will review your details and resume promptly.
+                      {t.successText}
                     </p>
                     <button
                       type="button"
@@ -207,9 +208,9 @@ export function CareersMainSection({ blocks, positions }: CareersMainSectionProp
                         setResumeFile(null);
                         setRecaptchaToken(null);
                       }}
-                      className="inline-block mt-4 text-sm font-semibold text-[#0799B3] hover:underline"
+                      className="inline-block mt-4 text-sm font-semibold text-primary hover:underline"
                     >
-                      Submit Another Application
+                      {t.again}
                     </button>
                   </motion.div>
                 ) : (
@@ -231,14 +232,14 @@ export function CareersMainSection({ blocks, positions }: CareersMainSectionProp
                         name="name"
                         value={formData.name}
                         onChange={handleInputChange}
-                        placeholder="Name *"
+                        placeholder={t.namePlaceholder}
                         aria-required="true"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? "error-career-name" : undefined}
-                        className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-[#1F2429] placeholder:text-gray-400 focus:outline-none transition-all ${
+                        className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-neutral placeholder:text-gray-400 focus:outline-none transition-all ${
                           errors.name
                             ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                            : 'border-gray-200 focus:border-[#0799B3] focus:ring-2 focus:ring-[#0799B3]/20'
+                            : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
                         }`}
                       />
                       {errors.name && (
@@ -261,14 +262,14 @@ export function CareersMainSection({ blocks, positions }: CareersMainSectionProp
                         value={formData.mobile}
                         onChange={handleInputChange}
                         maxLength={10}
-                        placeholder="Mobile (10 digits) *"
+                        placeholder={t.mobilePlaceholder}
                         aria-required="true"
                         aria-invalid={Boolean(errors.mobile)}
                         aria-describedby={errors.mobile ? "error-career-mobile" : undefined}
-                        className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-[#1F2429] placeholder:text-gray-400 focus:outline-none transition-all ${
+                        className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-neutral placeholder:text-gray-400 focus:outline-none transition-all ${
                           errors.mobile
                             ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                            : 'border-gray-200 focus:border-[#0799B3] focus:ring-2 focus:ring-[#0799B3]/20'
+                            : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
                         }`}
                       />
                       {errors.mobile && (
@@ -290,14 +291,14 @@ export function CareersMainSection({ blocks, positions }: CareersMainSectionProp
                         name="email"
                         value={formData.email}
                         onChange={handleInputChange}
-                        placeholder="Email *"
+                        placeholder={t.emailPlaceholder}
                         aria-required="true"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? "error-career-email" : undefined}
-                        className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-[#1F2429] placeholder:text-gray-400 focus:outline-none transition-all ${
+                        className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-neutral placeholder:text-gray-400 focus:outline-none transition-all ${
                           errors.email
                             ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                            : 'border-gray-200 focus:border-[#0799B3] focus:ring-2 focus:ring-[#0799B3]/20'
+                            : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
                         }`}
                       />
                       {errors.email && (
@@ -321,13 +322,13 @@ export function CareersMainSection({ blocks, positions }: CareersMainSectionProp
                         aria-required="true"
                         aria-invalid={Boolean(errors.position)}
                         aria-describedby={errors.position ? "error-career-position" : undefined}
-                        className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-[#1F2429] focus:outline-none appearance-none transition-all cursor-pointer ${
+                        className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-neutral focus:outline-none appearance-none transition-all cursor-pointer ${
                           errors.position
                             ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                            : 'border-gray-200 focus:border-[#0799B3] focus:ring-2 focus:ring-[#0799B3]/20'
+                            : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
                         }`}
                       >
-                        <option value="" disabled>Select Your Position For Apply *</option>
+                        <option value="" disabled>{t.positionPlaceholder}</option>
                         {activePositions.map((pos) => (
                           <option key={pos} value={pos}>{pos}</option>
                         ))}
@@ -358,7 +359,7 @@ export function CareersMainSection({ blocks, positions }: CareersMainSectionProp
                         role="button"
                         aria-label="Choose resume file to upload"
                         aria-describedby={errors.resume ? "error-career-resume" : undefined}
-                        className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border bg-white hover:bg-gray-50/80 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] ${
+                        className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border bg-white hover:bg-gray-50/80 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                           errors.resume ? 'border-red-400' : 'border-gray-200'
                         }`}
                       >
@@ -376,14 +377,14 @@ export function CareersMainSection({ blocks, positions }: CareersMainSectionProp
                           <span
                             className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-700 border border-gray-200 transition-colors shrink-0"
                           >
-                            Choose file
+                            {t.fileButton}
                           </span>
                           <span className="text-xs text-gray-600 truncate">
-                            {resumeFile ? resumeFile.name : "No file chosen"}
+                            {resumeFile ? resumeFile.name : t.noFile}
                           </span>
                         </div>
                         {resumeFile && (
-                          <FileText className="w-4 h-4 text-[#0799B3] shrink-0" aria-hidden="true" />
+                          <FileText className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
                         )}
                       </div>
                       {errors.resume && (
@@ -456,7 +457,7 @@ export function CareersMainSection({ blocks, positions }: CareersMainSectionProp
                           </svg>
                         }
                       >
-                        Send Message
+                        {t.submit}
                       </Button>
                     </div>
 

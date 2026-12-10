@@ -22,9 +22,9 @@ import { DETAIL_QUALITY, imageAspect } from '@/lib/images';
 import { NOT_FOUND_METADATA } from '@/lib/seo';
 
 const WHY_ICONS = {
-  shield: { Icon: Shield, color: "text-[#0799B3]", border: "hover:border-[#0799B3]/50" },
-  zap: { Icon: Zap, color: "text-[#F58220]", border: "hover:border-[#F58220]/50" },
-  trending: { Icon: TrendingUp, color: "text-[#0799B3]", border: "hover:border-[#0799B3]/50" },
+  shield: { Icon: Shield, color: "text-primary", border: "hover:border-primary/50" },
+  zap: { Icon: Zap, color: "text-secondary", border: "hover:border-secondary/50" },
+  trending: { Icon: TrendingUp, color: "text-primary", border: "hover:border-primary/50" },
 } as const;
 
 export async function generateStaticParams() {
@@ -88,7 +88,7 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
             <Reveal variants={fadeLeft} className="reveal-media lg:sticky lg:top-32">
               {/* The image keeps its own shape (its title is designed into it), so the
                   Sanity image card sits below it instead of over it. */}
-              <div className="group rounded-2xl overflow-hidden bg-[#12161C]">
+              <div className="group rounded-2xl overflow-hidden bg-neutral-deep">
                 <div className="relative aspect-4/5 overflow-hidden bg-gray-100" style={{ aspectRatio: imageAspect(service.image) }}>
                   <Image
                     src={service.image}
@@ -105,7 +105,7 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
 
                 {(detail.imageCardTitle || detail.imageCardText) && (
                   <div className="flex items-center gap-5 p-6 sm:p-7">
-                    <div className="shrink-0 w-12 h-12 rounded-xl bg-[#0799B3] flex items-center justify-center transition-transform duration-700 ease-out-expo group-hover:-translate-y-1">
+                    <div className="shrink-0 w-12 h-12 rounded-xl bg-primary flex items-center justify-center transition-transform duration-700 ease-out-expo group-hover:-translate-y-1">
                       <Zap className="w-6 h-6 text-white" aria-hidden="true" />
                     </div>
                     <div>
@@ -129,10 +129,10 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
 
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
                 {service.features.map((feat, idx) => (
-                  <li key={idx} className="flex items-start gap-3.5 p-4 rounded-2xl bg-gray-50 hover:bg-[#0799B3]/5 transition-colors duration-300 border border-transparent hover:border-[#0799B3]/20">
-                    <CheckCircle2 className="w-6 h-6 text-[#F58220] shrink-0 mt-0.5" aria-hidden="true" />
+                  <li key={idx} className="flex items-start gap-3.5 p-4 rounded-2xl bg-gray-50 hover:bg-primary/5 transition-colors duration-300 border border-transparent hover:border-primary/20">
+                    <CheckCircle2 className="w-6 h-6 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <h3 className="text-[#1F2429] font-bold leading-snug">{feat.title}</h3>
+                      <h3 className="text-neutral font-bold leading-snug">{feat.title}</h3>
                       {feat.description && <p className="text-gray-600 text-sm leading-relaxed mt-1">{feat.description}</p>}
                     </div>
                   </li>
@@ -144,7 +144,7 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
                   <h3 className="text-sm font-bold uppercase tracking-[0.16em] text-gray-500 mb-4">{detail.technologiesLabel}</h3>
                   <ul className="flex flex-wrap gap-2">
                     {service.technologies.map((tech) => (
-                      <li key={tech} className="text-sm font-semibold text-[#1F2429] bg-white border border-gray-200 rounded-full px-3.5 py-1.5">
+                      <li key={tech} className="text-sm font-semibold text-neutral bg-white border border-gray-200 rounded-full px-3.5 py-1.5">
                         {tech}
                       </li>
                     ))}
@@ -169,7 +169,7 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
       <ServiceProcess subTitle={process.subTitle} heading={process.heading} description={process.description} steps={process.steps} />
 
       {/* Why choose */}
-      <section className="py-24 lg:py-32 bg-[#1F2429] text-white relative overflow-hidden">
+      <section className="py-24 lg:py-32 bg-neutral text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-20" aria-hidden="true">
           <div className="absolute inset-0 bg-[radial-gradient(#ffffff33_1px,transparent_1px)] bg-size-[32px_32px] mask-[radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)]" />
         </div>

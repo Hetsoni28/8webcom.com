@@ -24,7 +24,8 @@ export interface EnquiryFormProps {
 // Enquiry form → POST /api/contact → info@8webcom.com. Used on the Contact page
 // (service dropdown) and on each service page (service fixed).
 export function EnquiryForm({ services = [], service, formName = 'contact', pagePath }: EnquiryFormProps) {
-  const { contact } = useSiteSettings();
+  const { contact, labels } = useSiteSettings();
+  const t = labels.form;
   const SUBMIT_FALLBACK = `Sorry, something went wrong. Please call us on ${contact.phone} or email ${contact.email}.`;
   const [formData, setFormData] = useState({
     name: '',
@@ -136,7 +137,7 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
       <div
         className="pointer-events-none absolute -inset-px opacity-0 group-hover/spot:opacity-100 transition-opacity duration-300 z-0"
         style={{
-          background: 'radial-gradient(400px circle at var(--mx) var(--my), rgba(7, 153, 179, 0.08), transparent 80%)',
+          background: 'radial-gradient(400px circle at var(--mx) var(--my), color-mix(in srgb, var(--brand-primary) 8%, transparent), transparent 80%)',
         }}
       />
       <AnimatePresence mode="wait">
@@ -151,9 +152,9 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
             <div className="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <Heading as="h3" size="md">Message Delivered!</Heading>
+            <Heading as="h3" size="md">{t.successTitle}</Heading>
             <p className="text-gray-600 text-sm leading-relaxed max-w-sm mx-auto">
-              Thank you for contacting 8webcom.com! We have received your inquiry and our project consultant will get back to you shortly.
+              {t.successText}
             </p>
             <Button
               variant="outlined"
@@ -163,7 +164,7 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
                 setRecaptchaToken(null);
               }}
             >
-              Send Another Message
+              {t.again}
             </Button>
           </motion.div>
         ) : (
@@ -185,14 +186,14 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
                 name="name"
                 value={formData.name}
                 onChange={handleInputChange}
-                placeholder="Your Name *"
+                placeholder={t.namePlaceholder}
                 aria-required="true"
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "error-contact-name" : undefined}
-                className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-[#1F2429] placeholder:text-gray-400 focus:outline-none transition-all ${
+                className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-neutral placeholder:text-gray-400 focus:outline-none transition-all ${
                   errors.name
                     ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                    : 'border-gray-200 focus:border-[#0799B3] focus:ring-2 focus:ring-[#0799B3]/20'
+                    : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
                 }`}
               />
               {errors.name && (
@@ -216,14 +217,14 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
                   value={formData.mobile}
                   onChange={handleInputChange}
                   maxLength={10}
-                  placeholder="Mobile (10 digits) *"
+                  placeholder={t.mobilePlaceholder}
                   aria-required="true"
                   aria-invalid={Boolean(errors.mobile)}
                   aria-describedby={errors.mobile ? "error-contact-mobile" : undefined}
-                  className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-[#1F2429] placeholder:text-gray-400 focus:outline-none transition-all ${
+                  className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-neutral placeholder:text-gray-400 focus:outline-none transition-all ${
                     errors.mobile
                       ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                      : 'border-gray-200 focus:border-[#0799B3] focus:ring-2 focus:ring-[#0799B3]/20'
+                      : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
                   }`}
                 />
                 {errors.mobile && (
@@ -245,14 +246,14 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
-                  placeholder="Email Address *"
+                  placeholder={t.emailPlaceholder}
                   aria-required="true"
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? "error-contact-email" : undefined}
-                  className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-[#1F2429] placeholder:text-gray-400 focus:outline-none transition-all ${
+                  className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-neutral placeholder:text-gray-400 focus:outline-none transition-all ${
                     errors.email
                       ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                      : 'border-gray-200 focus:border-[#0799B3] focus:ring-2 focus:ring-[#0799B3]/20'
+                      : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
                   }`}
                 />
                 {errors.email && (
@@ -266,7 +267,7 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
 
             {/* Service: fixed on a service page, a dropdown on the Contact page */}
             {service ? (
-              <p className="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-white/70 text-base sm:text-sm text-[#1F2429]">
+              <p className="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-white/70 text-base sm:text-sm text-neutral">
                 <span className="text-gray-500">Service: </span>
                 <span className="font-semibold">{service}</span>
               </p>
@@ -283,13 +284,13 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
                   aria-required="true"
                   aria-invalid={Boolean(errors.service)}
                   aria-describedby={errors.service ? "error-contact-service" : undefined}
-                  className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-[#1F2429] focus:outline-none appearance-none transition-all cursor-pointer ${
+                  className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-neutral focus:outline-none appearance-none transition-all cursor-pointer ${
                     errors.service
                       ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                      : 'border-gray-200 focus:border-[#0799B3] focus:ring-2 focus:ring-[#0799B3]/20'
+                      : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
                   }`}
                 >
-                  <option value="" disabled>Select Service *</option>
+                  <option value="" disabled>{t.servicePlaceholder}</option>
                   {services.map((srv) => (
                     <option key={srv} value={srv}>{srv}</option>
                   ))}
@@ -315,14 +316,14 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
                 value={formData.message}
                 onChange={handleInputChange}
                 rows={4}
-                placeholder={service ? `Tell us about your ${service} project... *` : "Tell us about your project or inquiry... *"}
+                placeholder={service ? `Tell us about your ${service} project... *` : t.messagePlaceholder}
                 aria-required="true"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "error-contact-message" : undefined}
-                className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-[#1F2429] placeholder:text-gray-400 focus:outline-none transition-all resize-y ${
+                className={`w-full px-5 py-3.5 rounded-xl border bg-white text-base sm:text-sm text-neutral placeholder:text-gray-400 focus:outline-none transition-all resize-y ${
                   errors.message
                     ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                    : 'border-gray-200 focus:border-[#0799B3] focus:ring-2 focus:ring-[#0799B3]/20'
+                    : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
                 }`}
               />
               {errors.message && (
@@ -400,7 +401,7 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
                   </svg>
                 }
               >
-                Send Message
+                {t.submit}
               </Button>
             </motion.div>
 

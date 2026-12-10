@@ -20,7 +20,7 @@ const SideMenu = dynamic(
 );
 
 export function Header() {
-  const { header } = useSiteSettings();
+  const { header, logo } = useSiteSettings();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -72,9 +72,9 @@ export function Header() {
           {/* Prominent Company Logo */}
           <div className="shrink-0 flex items-center">
             <Logo 
-              src="/assets/img/logo.png" 
-              width={220} 
-              height={80} 
+              src={logo.url}
+              width={220}
+              height={Math.round((220 * logo.height) / logo.width)}
               priority
               className={cn(
                 "w-auto transition-[height] duration-500 ease-out-expo",
@@ -101,7 +101,7 @@ export function Header() {
             {/* Get In Touch Pill Button */}
             <Link
               href={header.ctaHref}
-              className="group hidden md:inline-flex items-center gap-3 bg-[#078097] hover:bg-[#066F83] text-white font-semibold text-[15px] h-12 pl-6 pr-2 rounded-full transition-colors duration-300 shadow-[0_8px_24px_-8px_rgba(7,153,179,0.55)] active:scale-[0.97] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2"
+              className="group hidden md:inline-flex items-center gap-3 bg-primary-deep hover:bg-primary-deeper text-white font-semibold text-[15px] h-12 pl-6 pr-2 rounded-full transition-colors duration-300 shadow-[0_8px_24px_-8px_color-mix(in_srgb,var(--brand-primary)_55%,transparent)] active:scale-[0.97] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <span>{header.ctaLabel}</span>
               <span aria-hidden="true" className="relative w-8 h-8 rounded-full bg-white/15 inline-flex items-center justify-center overflow-hidden">
@@ -121,7 +121,7 @@ export function Header() {
                   setSideMenuOpen(true);
                 }
               }}
-              className="p-3 text-[#1F2429] hover:text-[#0799B3] hover:bg-gray-100 rounded-2xl transition-all cursor-pointer flex items-center justify-center shrink-0 min-w-12 min-h-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2"
+              className="p-3 text-neutral hover:text-primary hover:bg-gray-100 rounded-2xl transition-all cursor-pointer flex items-center justify-center shrink-0 min-w-12 min-h-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               aria-label="Toggle navigation menu"
               aria-haspopup="dialog"
               aria-expanded={mobileMenuOpen || sideMenuOpen}

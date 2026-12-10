@@ -52,7 +52,7 @@ export function FloatingSocial() {
           href={s.url}
           variant="floating"
           className={cn(
-            BRAND_BG[s.platform] ?? 'bg-[#0799B3]!',
+            BRAND_BG[s.platform] ?? 'bg-primary!',
             'border-white! rounded-none! rounded-l-md! w-12! h-12! hover:opacity-90!',
             i < items.length - 1 && 'border-b-0'
           )}

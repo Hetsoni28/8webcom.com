@@ -49,10 +49,10 @@ export function ProjectsGrid({ projects, subTitle, heading = '', description }: 
                 onClick={() => setActiveCategory(cat)}
                 className={cn(
                   'h-10 px-5 rounded-full text-sm font-semibold transition-colors duration-300 border cursor-pointer',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
                   activeCategory === cat
-                    ? 'bg-[#1F2429] border-[#1F2429] text-white'
-                    : 'bg-white border-gray-200 text-gray-700 hover:border-[#1F2429]'
+                    ? 'bg-neutral border-neutral text-white'
+                    : 'bg-white border-gray-200 text-gray-700 hover:border-neutral'
                 )}
               >
                 {cat}
@@ -84,7 +84,7 @@ export function ProjectsGrid({ projects, subTitle, heading = '', description }: 
                           rel: 'noopener noreferrer',
                         }
                       : {})}
-                    className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-4 rounded-2xl"
+                    className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 rounded-2xl"
                   >
                     {/* Wider-than-4:5 screenshots get their own shape (no side crop); taller ones keep 4:5 and scroll on hover */}
                     <div className="relative aspect-4/5 rounded-2xl overflow-hidden bg-[#F1F4F6] border border-gray-200/80" style={{ aspectRatio: Math.max(imageAspect(project.image) ?? 0.8, 0.8) }}>
@@ -97,7 +97,7 @@ export function ProjectsGrid({ projects, subTitle, heading = '', description }: 
                         className="object-cover object-top transition-[object-position] duration-3500 ease-in-out group-hover:object-bottom"
                       />
                       {project.url && (
-                        <span className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white text-[#1F2429] flex items-center justify-center shadow-md opacity-0 translate-y-2 transition-[opacity,transform] duration-500 ease-out-expo group-hover:opacity-100 group-hover:translate-y-0">
+                        <span className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white text-neutral flex items-center justify-center shadow-md opacity-0 translate-y-2 transition-[opacity,transform] duration-500 ease-out-expo group-hover:opacity-100 group-hover:translate-y-0">
                           <ArrowUpRight className="w-4.5 h-4.5" aria-hidden="true" />
                         </span>
                       )}
@@ -105,11 +105,11 @@ export function ProjectsGrid({ projects, subTitle, heading = '', description }: 
 
                     <div className="pt-5">
                       {project.category && (
-                        <span className="block text-[12px] font-bold uppercase tracking-[0.16em] text-[#0799B3] mb-1.5">
+                        <span className="block text-[12px] font-bold uppercase tracking-[0.16em] text-primary mb-1.5">
                           {project.category}
                         </span>
                       )}
-                      <h3 className="text-lg sm:text-xl font-bold text-[#1F2429] tracking-tight leading-snug transition-colors duration-300 group-hover:text-[#0799B3]">
+                      <h3 className="text-lg sm:text-xl font-bold text-neutral tracking-tight leading-snug transition-colors duration-300 group-hover:text-primary">
                         {project.title}
                       </h3>
                       {project.client && project.client !== project.title && (

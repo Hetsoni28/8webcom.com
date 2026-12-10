@@ -28,7 +28,7 @@ const wrap = (min: number, max: number, v: number) => {
 
 function Star() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="w-8 h-8 sm:w-10 sm:h-10 lg:w-14 lg:h-14 shrink-0 text-[#F58220]" fill="currentColor">
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="w-8 h-8 sm:w-10 sm:h-10 lg:w-14 lg:h-14 shrink-0 text-secondary" fill="currentColor">
       <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" />
     </svg>
   );
@@ -69,7 +69,7 @@ export function ServiceMarquee({ items, baseVelocity = -1.6 }: ServiceMarqueePro
           tabIndex={hidden ? -1 : undefined}
           className={cn(
             'text-[52px] sm:text-[80px] lg:text-[120px] font-extrabold tracking-[-0.045em] leading-none whitespace-nowrap transition-colors duration-500',
-            i % 2 === 0 ? 'text-[#1F2429] hover:text-[#0799B3]' : 'text-outline hover:[-webkit-text-stroke-color:#0799B3]'
+            i % 2 === 0 ? 'text-neutral hover:text-primary' : 'text-outline hover:[-webkit-text-stroke-color:var(--brand-primary)]'
           )}
         >
           {item.label}

@@ -1,23 +1,33 @@
 @import "tailwindcss";
 
 /* ─── Brand Color Palette ──────────────────────────────────── */
+/* Defaults. Sanity → Site Settings → Brand colours overrides the three
+   --brand-* values (see BrandColors in the site layout); the darker shades
+   are worked out from them, so they follow automatically. */
 :root {
-  --color-primary:   #0799B3;   /* Teal         */
-  --color-secondary: #F58220;   /* Orange        */
-  --color-tertiary:  #C47B2E;   /* Amber/Brown   */
-  --color-neutral:   #1F2429;   /* Dark Charcoal */
+  --brand-primary:   #0799B3;   /* Teal          */
+  --brand-secondary: #F58220;   /* Orange        */
+  --brand-dark:      #1F2429;   /* Dark charcoal */
+  --brand-tertiary:  #C47B2E;   /* Amber/Brown   */
+
+  --brand-primary-deep:   color-mix(in srgb, var(--brand-primary) 84%, black);  /* #078097: text on white, hovers */
+  --brand-primary-deeper: color-mix(in srgb, var(--brand-primary) 72%, black);  /* #066F83 */
+  --brand-dark-deep:      color-mix(in srgb, var(--brand-dark) 62%, black);     /* #12161C: banners */
 
   --background: #ffffff;
-  --foreground: #1F2429;
+  --foreground: var(--brand-dark);
 }
 
 /* ─── Tailwind v4 Theme Registration ──────────────────────── */
 @theme inline {
   /* Colors */
-  --color-primary:    var(--color-primary);
-  --color-secondary:  var(--color-secondary);
-  --color-tertiary:   var(--color-tertiary);
-  --color-neutral:    var(--color-neutral);
+  --color-primary:        var(--brand-primary);
+  --color-primary-deep:   var(--brand-primary-deep);
+  --color-primary-deeper: var(--brand-primary-deeper);
+  --color-secondary:      var(--brand-secondary);
+  --color-tertiary:       var(--brand-tertiary);
+  --color-neutral:        var(--brand-dark);
+  --color-neutral-deep:   var(--brand-dark-deep);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -105,7 +115,7 @@ body {
 }
 
 ::selection {
-  background: #0799B3;
+  background: var(--brand-primary);
   color: #ffffff;
 }
 
@@ -160,7 +170,7 @@ body {
 /* ─── Outlined display text ────────────────────────────────── */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px #1F2429;
+  -webkit-text-stroke: 1.5px var(--brand-dark);
 }
 
 /* ─── Hero slide timer (drives autoplay via animationend) ──── */

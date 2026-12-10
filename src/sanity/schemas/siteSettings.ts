@@ -11,6 +11,8 @@ export default defineType({
     { name: 'header', title: 'Header menu' },
     { name: 'footer', title: 'Footer' },
     { name: 'stats', title: 'Company numbers' },
+    { name: 'brand', title: 'Logo & colours' },
+    { name: 'labels', title: 'Buttons & messages' },
   ],
   fields: [
     // ── Contact ────────────────────────────────────────────────
@@ -119,6 +121,118 @@ export default defineType({
       group: 'stats',
       of: [defineArrayMember({ type: 'stat' })],
       validation: (R) => R.max(4),
+    }),
+
+    // ── Brand colours ──────────────────────────────────────────
+    defineField({
+      name: 'brandColors',
+      title: 'Brand colours',
+      type: 'object',
+      group: 'brand',
+      description:
+        'Colours used across the whole website, as a hex code like #0799B3. Leave a box empty to keep the standard colour. Darker shades (hover states, banners) are worked out from these automatically. Check that text stays easy to read after a change.',
+      fields: [
+        defineField({ name: 'primary', title: 'Main colour (teal: buttons, links, headings’ highlights)', type: 'string', placeholder: '#0799B3', validation: (R) => R.regex(/^#[0-9a-fA-F]{6}$/, { name: 'hex colour' }).error('Use a hex code like #0799B3') }),
+        defineField({ name: 'secondary', title: 'Accent colour (orange: stars, ticks, second highlights)', type: 'string', placeholder: '#F58220', validation: (R) => R.regex(/^#[0-9a-fA-F]{6}$/, { name: 'hex colour' }).error('Use a hex code like #F58220') }),
+        defineField({ name: 'dark', title: 'Dark colour (charcoal: headings, dark sections)', type: 'string', placeholder: '#1F2429', validation: (R) => R.regex(/^#[0-9a-fA-F]{6}$/, { name: 'hex colour' }).error('Use a hex code like #1F2429') }),
+      ],
+    }),
+
+    // ── Logo ───────────────────────────────────────────────────
+    defineField({
+      name: 'logo',
+      title: 'Logo',
+      type: 'image',
+      group: 'brand',
+      description: 'Shown in the header, footer and menus. Leave empty to keep the current logo. A wide PNG or SVG with a transparent background works best.',
+    }),
+
+    // ── Buttons & messages ─────────────────────────────────────
+    defineField({
+      name: 'labels',
+      title: 'Buttons & messages',
+      type: 'object',
+      group: 'labels',
+      description: 'Small words around the site: form boxes, buttons, thank-you messages. Leave a box empty to keep the wording shown in grey.',
+      fields: [
+        defineField({
+          name: 'form',
+          title: 'Contact & enquiry form',
+          type: 'object',
+          options: { collapsible: true, collapsed: true },
+          fields: [
+            defineField({ name: 'namePlaceholder', title: 'Name box', type: 'string', placeholder: 'Your Name *' }),
+            defineField({ name: 'mobilePlaceholder', title: 'Mobile box', type: 'string', placeholder: 'Mobile (10 digits) *' }),
+            defineField({ name: 'emailPlaceholder', title: 'Email box', type: 'string', placeholder: 'Email Address *' }),
+            defineField({ name: 'servicePlaceholder', title: 'Service dropdown (Contact page)', type: 'string', placeholder: 'Select Service *' }),
+            defineField({ name: 'messagePlaceholder', title: 'Message box (Contact page)', type: 'string', placeholder: 'Tell us about your project or inquiry... *' }),
+            defineField({ name: 'submit', title: 'Send button', type: 'string', placeholder: 'Send Message' }),
+            defineField({ name: 'successTitle', title: 'Thank-you title', type: 'string', placeholder: 'Message Delivered!' }),
+            defineField({ name: 'successText', title: 'Thank-you text', type: 'text', rows: 2, placeholder: 'Thank you for contacting 8webcom.com! We have received your inquiry and our project consultant will get back to you shortly.' }),
+            defineField({ name: 'again', title: '"Send another" button', type: 'string', placeholder: 'Send Another Message' }),
+          ],
+        }),
+        defineField({
+          name: 'careers',
+          title: 'Careers application form',
+          type: 'object',
+          options: { collapsible: true, collapsed: true },
+          fields: [
+            defineField({ name: 'namePlaceholder', title: 'Name box', type: 'string', placeholder: 'Name *' }),
+            defineField({ name: 'mobilePlaceholder', title: 'Mobile box', type: 'string', placeholder: 'Mobile (10 digits) *' }),
+            defineField({ name: 'emailPlaceholder', title: 'Email box', type: 'string', placeholder: 'Email *' }),
+            defineField({ name: 'positionPlaceholder', title: 'Position dropdown', type: 'string', placeholder: 'Select Your Position For Apply *' }),
+            defineField({ name: 'fileButton', title: 'Resume button', type: 'string', placeholder: 'Choose file' }),
+            defineField({ name: 'noFile', title: 'Text before a resume is chosen', type: 'string', placeholder: 'No file chosen' }),
+            defineField({ name: 'submit', title: 'Send button', type: 'string', placeholder: 'Send Message' }),
+            defineField({ name: 'successTitle', title: 'Thank-you title', type: 'string', placeholder: 'Application Sent!' }),
+            defineField({ name: 'successText', title: 'Thank-you text', type: 'text', rows: 2, placeholder: 'Thank you for submitting your application. Our team will review your details and resume promptly.' }),
+            defineField({ name: 'again', title: '"Send another" button', type: 'string', placeholder: 'Submit Another Application' }),
+          ],
+        }),
+        defineField({
+          name: 'buttons',
+          title: 'Buttons & small labels',
+          type: 'object',
+          options: { collapsible: true, collapsed: true },
+          fields: [
+            defineField({ name: 'viewAllServices', title: 'Homepage services: button', type: 'string', placeholder: 'View All Services' }),
+            defineField({ name: 'exploreSolution', title: 'Technology cards: link', type: 'string', placeholder: 'Explore Solution' }),
+            defineField({ name: 'moreCrm', title: 'CRM cards: link', type: 'string', placeholder: 'More CRM' }),
+            defineField({ name: 'contactUs', title: 'Homepage banner & FAQ: "Contact Us" button', type: 'string', placeholder: 'Contact Us' }),
+            defineField({ name: 'verifiedClient', title: 'Reviews: badge', type: 'string', placeholder: 'Verified Client' }),
+          ],
+        }),
+        defineField({
+          name: 'menus',
+          title: 'Menus',
+          type: 'object',
+          options: { collapsible: true, collapsed: true },
+          fields: [
+            defineField({ name: 'followUs', title: 'Menus: social links title', type: 'string', placeholder: 'Follow Us' }),
+            defineField({ name: 'sideAboutTitle', title: 'Side menu: about title', type: 'string', placeholder: 'About Us' }),
+            defineField({ name: 'sideContactTitle', title: 'Side menu: contact title', type: 'string', placeholder: 'Contact Info' }),
+            defineField({ name: 'sideWhatsapp', title: 'Side menu: WhatsApp button', type: 'string', placeholder: 'Chat on WhatsApp' }),
+          ],
+        }),
+        defineField({
+          name: 'policy',
+          title: 'Policy pages',
+          type: 'object',
+          options: { collapsible: true, collapsed: true },
+          fields: [
+            defineField({ name: 'print', title: 'Print button', type: 'string', placeholder: 'Print Document' }),
+            defineField({ name: 'quickNav', title: 'Contents title', type: 'string', placeholder: 'Quick Navigation' }),
+            defineField({ name: 'lawTitle', title: 'Law box title', type: 'string', placeholder: 'Governing Law' }),
+            defineField({ name: 'lawText', title: 'Law box text', type: 'text', rows: 2, placeholder: 'Governed in accordance with the laws of India. Jurisdiction in Ahmedabad, Gujarat.' }),
+            defineField({ name: 'questionsTitle', title: 'Questions box title', type: 'string', placeholder: 'Questions on this policy?' }),
+            defineField({ name: 'questionsText', title: 'Questions box text', type: 'text', rows: 2, placeholder: 'Our compliance and client management team in Ahmedabad is ready to assist you directly.' }),
+            defineField({ name: 'contactButton', title: 'Questions box button', type: 'string', placeholder: 'Contact Us Directly' }),
+            defineField({ name: 'overview', title: 'Overview label', type: 'string', placeholder: 'Official Overview' }),
+            defineField({ name: 'support', title: 'Bottom link label', type: 'string', placeholder: 'Support Center' }),
+          ],
+        }),
+      ],
     }),
   ],
   preview: { prepare: () => ({ title: 'Site Settings' }) },

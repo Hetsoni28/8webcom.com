@@ -8,6 +8,7 @@ import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { EASE_OUT, VIEWPORT } from '@/lib/animations';
 import { cn } from '@/lib/utils';
 import { Testimonial } from '@/types';
+import { useSiteSettings } from '@/components/providers/SiteSettingsProvider';
 
 export interface TestimonialsProps {
   description?: string;
@@ -22,6 +23,7 @@ export function Testimonials({
   testimonials = [],
   description,
 }: TestimonialsProps) {
+  const { labels } = useSiteSettings();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const total = testimonials.length;
@@ -107,15 +109,15 @@ export function Testimonials({
                       onClick={() => setActiveIndex(idx)}
                       className={cn(
                         'relative flex items-center justify-between p-3 rounded-xl text-left cursor-pointer transition-colors duration-300',
-                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3]',
-                        isActive ? 'bg-[#0799B3]/[0.07]' : 'hover:bg-gray-50'
+                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                        isActive ? 'bg-primary/[0.07]' : 'hover:bg-gray-50'
                       )}
                     >
                       {/* CSS-only active bar: a layoutId slide forced a layout read on every autoplay tick */}
                       <span
                         aria-hidden="true"
                         className={cn(
-                          'absolute left-0 top-3 bottom-3 w-0.75 rounded-full bg-[#0799B3] origin-center transition-[transform,opacity] duration-500 ease-out-expo',
+                          'absolute left-0 top-3 bottom-3 w-0.75 rounded-full bg-primary origin-center transition-[transform,opacity] duration-500 ease-out-expo',
                           isActive ? 'scale-y-100 opacity-100' : 'scale-y-0 opacity-0'
                         )}
                       />
@@ -123,19 +125,19 @@ export function Testimonials({
                         <span
                           className={cn(
                             'w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0 transition-colors duration-300',
-                            isActive ? 'bg-[#078097] text-white' : 'bg-gray-100 text-[#078097]'
+                            isActive ? 'bg-primary-deep text-white' : 'bg-gray-100 text-primary-deep'
                           )}
                         >
                           {item.name.charAt(0)}
                         </span>
                         <div className="truncate">
-                          <div className={cn('font-semibold text-sm truncate', isActive ? 'text-[#1F2429]' : 'text-gray-700')}>
+                          <div className={cn('font-semibold text-sm truncate', isActive ? 'text-neutral' : 'text-gray-700')}>
                             {item.name}
                           </div>
                           <div className="text-xs truncate text-gray-500">{item.company}</div>
                         </div>
                       </div>
-                      <span className="text-xs font-bold ml-2 shrink-0 text-[#F58220]">★ 5.0</span>
+                      <span className="text-xs font-bold ml-2 shrink-0 text-secondary">★ 5.0</span>
                     </button>
                   );
                 })}
@@ -155,13 +157,13 @@ export function Testimonials({
               id="active-testimonial-panel"
               role="tabpanel"
               aria-labelledby={`testi-tab-${current.id}`}
-              className="relative h-full min-h-110 rounded-2xl p-8 sm:p-12 lg:p-14 bg-[#1F2429] text-white flex flex-col overflow-hidden"
+              className="relative h-full min-h-110 rounded-2xl p-8 sm:p-12 lg:p-14 bg-neutral text-white flex flex-col overflow-hidden"
             >
               {/* Quote glyph */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 48 36"
-                className="w-12 h-9 text-[#0799B3] mb-8 shrink-0"
+                className="w-12 h-9 text-primary mb-8 shrink-0"
                 fill="currentColor"
               >
                 <path d="M0 36V22.2C0 9.6 6.4 2.2 19.2 0l1.9 4.6C14.5 6.6 11 10.8 10.6 17.2H19V36H0Zm27 0V22.2C27 9.6 33.4 2.2 46.2 0L48 4.6c-6.6 2-10.1 6.2-10.5 12.6H46V36H27Z" />
@@ -176,7 +178,7 @@ export function Testimonials({
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  Verified Client
+                  {labels.buttons.verifiedClient}
                 </span>
               </div>
 
@@ -205,7 +207,7 @@ export function Testimonials({
                     transition={{ duration: 0.45, ease: EASE_OUT }}
                     className="flex items-center gap-4"
                   >
-                    <span className="w-14 h-14 rounded-full bg-[#078097] text-white font-bold text-lg flex items-center justify-center">
+                    <span className="w-14 h-14 rounded-full bg-primary-deep text-white font-bold text-lg flex items-center justify-center">
                       {initials}
                     </span>
                     <div>
@@ -228,12 +230,12 @@ export function Testimonials({
                         onClick={() => setActiveIndex(idx)}
                         aria-label={`Jump to review ${idx + 1}`}
                         aria-selected={idx === activeIndex}
-                        className="py-3 px-0.5 cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3]"
+                        className="py-3 px-0.5 cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <span
                           className={cn(
                             'block h-0.75 rounded-full transition-all duration-500 ease-out-expo',
-                            idx === activeIndex ? 'w-7 bg-[#0799B3]' : 'w-3 bg-white/20 hover:bg-white/40'
+                            idx === activeIndex ? 'w-7 bg-primary' : 'w-3 bg-white/20 hover:bg-white/40'
                           )}
                         />
                       </button>
@@ -250,7 +252,7 @@ export function Testimonials({
                         type="button"
                         onClick={onClick}
                         aria-label={label}
-                        className="w-11 h-11 rounded-full border border-white/15 text-white flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-white hover:text-[#1F2429] hover:border-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F2429]"
+                        className="w-11 h-11 rounded-full border border-white/15 text-white flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-white hover:text-neutral hover:border-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-neutral"
                       >
                         <Icon className="w-4 h-4" aria-hidden="true" />
                       </button>

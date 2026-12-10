@@ -14,7 +14,7 @@ export interface MobileMenuProps {
 }
 
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
-  const { header, socialLinks } = useSiteSettings();
+  const { header, socialLinks, labels, logo } = useSiteSettings();
   const [activeAccordion, setActiveAccordion] = useState<string | null>(null);
   const drawerRef = React.useRef<HTMLDivElement>(null);
   const closeButtonRef = React.useRef<HTMLButtonElement>(null);
@@ -103,12 +103,12 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         )}
       >
         <div className="p-4 border-b border-gray-100 flex items-center justify-between">
-          <Logo width={120} />
+          <Logo src={logo.url} width={120} height={Math.round(120 * logo.height / logo.width)} />
           <button 
             ref={closeButtonRef}
             onClick={onClose}
             aria-label="Close mobile navigation menu"
-            className="p-2 text-gray-500 hover:bg-gray-100 rounded-full transition-colors min-w-11 min-h-11 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3]"
+            className="p-2 text-gray-500 hover:bg-gray-100 rounded-full transition-colors min-w-11 min-h-11 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <X className="w-6 h-6" aria-hidden="true" />
           </button>
@@ -130,11 +130,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                         onClick={() => toggleAccordion(link.label)}
                         aria-expanded={activeAccordion === link.label}
                         aria-controls={panelId}
-                        className="w-full flex items-center justify-between py-3 px-2 font-semibold text-[#1F2429] border-b border-gray-50 rounded-lg hover:text-[#0799B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] transition-colors"
+                        className="w-full flex items-center justify-between py-3 px-2 font-semibold text-neutral border-b border-gray-50 rounded-lg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                       >
                         <span>{link.label}</span>
                         {activeAccordion === link.label ? (
-                          <ChevronUp className="w-5 h-5 text-[#0799B3]" aria-hidden="true" />
+                          <ChevronUp className="w-5 h-5 text-primary" aria-hidden="true" />
                         ) : (
                           <ChevronDown className="w-5 h-5 text-gray-400" aria-hidden="true" />
                         )}
@@ -153,7 +153,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                             <Link 
                               key={child.label} 
                               href={child.href}
-                              className="text-sm text-gray-600 hover:text-[#0799B3] py-1 px-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3]"
+                              className="text-sm text-gray-600 hover:text-primary py-1 px-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                               onClick={onClose}
                             >
                               {child.label}
@@ -165,7 +165,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   ) : (
                     <Link 
                       href={link.href}
-                      className="block py-3 px-2 font-semibold text-[#1F2429] border-b border-gray-50 hover:text-[#0799B3] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] transition-colors"
+                      className="block py-3 px-2 font-semibold text-neutral border-b border-gray-50 hover:text-primary rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                       onClick={onClose}
                     >
                       {link.label}
@@ -178,7 +178,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         </div>
 
         <div className="p-6 bg-gray-50 border-t border-gray-100">
-          <h4 className="font-semibold text-sm mb-4 text-[#1F2429]">Follow Us</h4>
+          <h4 className="font-semibold text-sm mb-4 text-neutral">{labels.menus.followUs}</h4>
           <div className="flex items-center gap-2.5 flex-wrap">
             {socialLinks.map((s) => (
               <SocialLink key={s.platform} platform={s.platform} href={s.url} variant="colored" />

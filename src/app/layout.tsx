@@ -279,7 +279,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${montserrat.variable} font-sans antialiased bg-white text-[#1F2429]`}
+        className={`${montserrat.variable} font-sans antialiased bg-white text-neutral`}
       >
         {children}
       </body>

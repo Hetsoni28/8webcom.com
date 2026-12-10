@@ -39,7 +39,7 @@ export function Logo({
       <Link
         href={href}
         aria-label={`${alt} - Home`}
-        className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] rounded-lg"
+        className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
       >
         {content}
       </Link>

@@ -7,6 +7,7 @@ import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { CtaLink } from '@/components/atoms/CtaLink';
 import { EASE_OUT, VIEWPORT } from '@/lib/animations';
 import { cn } from '@/lib/utils';
+import { useSiteSettings } from '@/components/providers/SiteSettingsProvider';
 
 export interface FaqItem {
   question: string;
@@ -31,6 +32,7 @@ export function FaqSection({
   description = 'Everything you need to know about working with 8webcom.com.',
   items,
 }: FaqSectionProps) {
+  const { labels } = useSiteSettings();
   const [open, setOpen] = useState<number | null>(0);
   const baseId = useId();
 
@@ -53,7 +55,7 @@ export function FaqSection({
                 transition={{ duration: 0.9, delay: 0.25, ease: EASE_OUT }}
               >
                 <CtaLink href="/contacts" variant="dark">
-                  Contact Us
+                  {labels.buttons.contactUs}
                 </CtaLink>
               </motion.div>
             </div>
@@ -73,7 +75,7 @@ export function FaqSection({
                   transition={{ duration: 0.8, delay: Math.min(i, 4) * 0.06, ease: EASE_OUT }}
                   className={cn(
                     'rounded-2xl bg-white border transition-colors duration-500',
-                    isOpen ? 'border-[#0799B3]/30' : 'border-gray-200/80 hover:border-gray-300'
+                    isOpen ? 'border-primary/30' : 'border-gray-200/80 hover:border-gray-300'
                   )}
                 >
                   <h3>
@@ -83,16 +85,16 @@ export function FaqSection({
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpen(isOpen ? null : i)}
-                      className="w-full flex items-center justify-between gap-6 text-left px-6 sm:px-8 py-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] rounded-2xl"
+                      className="w-full flex items-center justify-between gap-6 text-left px-6 sm:px-8 py-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
                     >
-                      <span className="text-base sm:text-lg font-bold text-[#1F2429] tracking-tight leading-snug">
+                      <span className="text-base sm:text-lg font-bold text-neutral tracking-tight leading-snug">
                         {item.question}
                       </span>
                       <span
                         aria-hidden="true"
                         className={cn(
                           'w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-500 ease-out-expo',
-                          isOpen ? 'bg-[#0799B3] text-white rotate-45' : 'bg-[#F6F8F9] text-[#1F2429]'
+                          isOpen ? 'bg-primary text-white rotate-45' : 'bg-[#F6F8F9] text-neutral'
                         )}
                       >
                         <Plus className="w-5 h-5" />

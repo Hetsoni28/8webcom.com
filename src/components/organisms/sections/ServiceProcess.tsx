@@ -27,7 +27,7 @@ export function ServiceProcess({ subTitle, heading = '', description, steps }: S
           {/* Timeline rule (desktop) */}
           <div className="hidden lg:block absolute top-6 left-0 right-0 h-px bg-gray-300/70" aria-hidden="true">
             <motion.span
-              className="absolute inset-0 bg-[#0799B3] origin-left"
+              className="absolute inset-0 bg-primary origin-left"
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, margin: '-120px' }}
@@ -45,10 +45,10 @@ export function ServiceProcess({ subTitle, heading = '', description, steps }: S
                 transition={{ duration: 0.9, delay: i * 0.12, ease: EASE_OUT }}
                 className="relative"
               >
-                <span className="relative z-10 inline-flex items-center justify-center w-12 h-12 rounded-full bg-white border border-gray-200 text-[#0799B3] text-sm font-bold tabular-nums shadow-[0_8px_20px_-10px_rgba(7,153,179,0.5)]">
+                <span className="relative z-10 inline-flex items-center justify-center w-12 h-12 rounded-full bg-white border border-gray-200 text-primary text-sm font-bold tabular-nums shadow-[0_8px_20px_-10px_color-mix(in_srgb,var(--brand-primary)_50%,transparent)]">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <h3 className="mt-7 text-xl lg:text-[22px] font-bold text-[#1F2429] tracking-tight leading-snug">
+                <h3 className="mt-7 text-xl lg:text-[22px] font-bold text-neutral tracking-tight leading-snug">
                   {step.title}
                 </h3>
                 <p className="mt-3 text-gray-600 text-[15px] leading-relaxed">{step.description}</p>

@@ -7,6 +7,7 @@ import { HeroSlide } from '@/types';
 import { cn } from '@/lib/utils';
 import { EASE_OUT } from '@/lib/animations';
 import { CtaLink } from '@/components/atoms/CtaLink';
+import { useSiteSettings } from '@/components/providers/SiteSettingsProvider';
 
 export interface HeroSliderProps {
   slides: HeroSlide[];
@@ -29,6 +30,7 @@ interface SlideItem {
 const SLIDE_DURATION = 7; // seconds
 
 export function HeroSlider({ slides, h1, trustMetrics }: HeroSliderProps) {
+  const { labels } = useSiteSettings();
   // Content comes from Sanity (Hero Slides); only guard against blank fields
   const activeSlides: SlideItem[] = slides.map((s, i) => ({
     id: s.id ?? i + 1,
@@ -95,7 +97,7 @@ export function HeroSlider({ slides, h1, trustMetrics }: HeroSliderProps) {
         ref={frameRef}
         style={{ scale: frameScale }}
         tabIndex={-1}
-        className="relative flex min-h-[max(600px,calc(100svh-112px))] sm:min-h-[max(600px,calc(100svh-134px))] lg:min-h-[min(920px,max(600px,calc(100svh-146px)))] rounded-[20px] sm:rounded-[28px] overflow-hidden bg-[#12161C] outline-none origin-top touch-pan-y"
+        className="relative flex min-h-[max(600px,calc(100svh-112px))] sm:min-h-[max(600px,calc(100svh-134px))] lg:min-h-[min(920px,max(600px,calc(100svh-146px)))] rounded-[20px] sm:rounded-[28px] overflow-hidden bg-neutral-deep outline-none origin-top touch-pan-y"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onFocus={() => setIsPaused(true)}
@@ -150,13 +152,13 @@ export function HeroSlider({ slides, h1, trustMetrics }: HeroSliderProps) {
               </div>
             );
           })}
-          <div className="absolute inset-0 bg-linear-to-r from-[#12161C] via-[#12161C]/75 to-[#12161C]/5" />
-          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-[#12161C] via-[#12161C]/50 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-neutral-deep via-neutral-deep/75 to-neutral-deep/5" />
+          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-neutral-deep via-neutral-deep/50 to-transparent" />
         </motion.div>
 
         {/* ── Trust metrics card (desktop) ── */}
         <motion.dl
-          className="hidden lg:flex absolute top-8 right-8 z-10 flex-col gap-4 rounded-2xl bg-[#12161C]/60 backdrop-blur-md border border-white/10 px-6 py-5"
+          className="hidden lg:flex absolute top-8 right-8 z-10 flex-col gap-4 rounded-2xl bg-neutral-deep/60 backdrop-blur-md border border-white/10 px-6 py-5"
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.8, ease: EASE_OUT }}
@@ -188,8 +190,8 @@ export function HeroSlider({ slides, h1, trustMetrics }: HeroSliderProps) {
           {/* Keyed by slide: remount replays the CSS intro (works before hydration) */}
           <div key={current.id} className="max-w-190 mb-10 lg:mb-14">
             <div className={cn(intro && 'hero-fade', 'flex items-center gap-3 mb-6')} style={{ animationDelay: '0.05s' }}>
-              <span className="h-px w-10 bg-[#0799B3]" aria-hidden="true" />
-              <span className="text-[#0799B3] text-xs sm:text-[13px] font-bold uppercase tracking-[0.22em]">
+              <span className="h-px w-10 bg-primary" aria-hidden="true" />
+              <span className="text-primary text-xs sm:text-[13px] font-bold uppercase tracking-[0.22em]">
                 {current.category}
               </span>
             </div>
@@ -216,7 +218,7 @@ export function HeroSlider({ slides, h1, trustMetrics }: HeroSliderProps) {
                 {current.ctaLabel || 'Get Started Now'}
               </CtaLink>
               <CtaLink href="/contacts" size="lg" variant="outline-light" icon={false}>
-                Contact Us
+                {labels.buttons.contactUs}
               </CtaLink>
             </div>
           </div>
@@ -233,14 +235,14 @@ export function HeroSlider({ slides, h1, trustMetrics }: HeroSliderProps) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => goTo(index)}
-                    className="group relative text-left pt-5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] rounded-sm"
+                    className="group relative text-left pt-5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
                   >
                     {/* Progress line */}
                     <span className="absolute -top-px left-0 right-0 h-0.5 overflow-hidden" aria-hidden="true">
                       {isActive && (
                         <span
                           key={`progress-${activeSlide}`}
-                          className="absolute inset-0 bg-[#0799B3] origin-left"
+                          className="absolute inset-0 bg-primary origin-left"
                           style={{
                             animation: `heroProgress ${SLIDE_DURATION}s linear forwards`,
                             animationPlayState: isPaused ? 'paused' : 'running',
@@ -252,7 +254,7 @@ export function HeroSlider({ slides, h1, trustMetrics }: HeroSliderProps) {
                         <span className="absolute inset-0 bg-white/40 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out-expo" />
                       )}
                     </span>
-                    <span className={cn('block text-[11px] sm:text-xs font-semibold tabular-nums mb-1 transition-colors duration-300', isActive ? 'text-[#0799B3]' : 'text-white/40')}>
+                    <span className={cn('block text-[11px] sm:text-xs font-semibold tabular-nums mb-1 transition-colors duration-300', isActive ? 'text-primary' : 'text-white/40')}>
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span className={cn('block text-[13px] sm:text-base font-semibold tracking-tight truncate transition-colors duration-300', isActive ? 'text-white' : 'text-white/50 group-hover:text-white/80')}>

@@ -26,12 +26,12 @@ export default async function NotFound() {
       <SmoothScrollProvider>
         <PageShell settings={settings}>
           <section className="bg-white px-2.5 sm:px-4 pt-[100px] sm:pt-[118px] lg:pt-[130px] pb-20">
-            <div className="rounded-[20px] sm:rounded-[28px] bg-[#12161C] px-6 sm:px-10 lg:px-14 py-16 sm:py-20 lg:py-24">
-              <p className="text-[#0799B3] text-xs sm:text-[13px] font-bold uppercase tracking-[0.22em] mb-6">
+            <div className="rounded-[20px] sm:rounded-[28px] bg-neutral-deep px-6 sm:px-10 lg:px-14 py-16 sm:py-20 lg:py-24">
+              <p className="text-primary text-xs sm:text-[13px] font-bold uppercase tracking-[0.22em] mb-6">
                 Error 404
               </p>
               <h1 className="max-w-4xl text-[40px] sm:text-[56px] lg:text-[72px] font-extrabold text-white tracking-[-0.04em] leading-[1.02]">
-                Page not <span className="text-[#0799B3]">found</span>
+                Page not <span className="text-primary">found</span>
               </h1>
               <p className="mt-6 max-w-xl text-white/70 text-base sm:text-lg leading-relaxed">
                 The page you are looking for does not exist or has moved. Try one of these instead.

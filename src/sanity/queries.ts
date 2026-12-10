@@ -13,7 +13,10 @@ export const siteSettingsQuery = `
     socialLinks[] { platform, url, showInSidebar },
     header { navLinks[] { label, href, children[] { label, href } }, ctaLabel, ctaHref, sideMenuText },
     footer { aboutText, usefulTitle, usefulLinks[] { label, href }, servicesTitle, serviceLinks[] { label, href }, contactTitle, legalLinks[] { label, href } },
-    stats[] { value, suffix, label }
+    stats[] { value, suffix, label },
+    brandColors { primary, secondary, dark },
+    "logo": logo.asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height },
+    labels
   }
 `;
 

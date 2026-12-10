@@ -32,7 +32,7 @@ export function Heading({
     <Component
       className={cn(
         "wrap-break-word",
-        color === "default" ? "text-[#1F2429]" : "text-white",
+        color === "default" ? "text-neutral" : "text-white",
         sizes[size],
         className
       )}

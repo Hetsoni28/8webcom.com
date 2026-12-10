@@ -12,8 +12,8 @@ interface BadgeProps {
  */
 export function Badge({ label, variant = "primary", className }: BadgeProps) {
   const variants = {
-    primary: "text-[#0799B3]",
-    secondary: "text-[#F58220]",
+    primary: "text-primary",
+    secondary: "text-secondary",
     neutral: "text-gray-500",
   };
 

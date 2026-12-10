@@ -12,6 +12,7 @@ import { EASE_OUT, VIEWPORT } from '@/lib/animations';
 import { cn } from '@/lib/utils';
 import { Service } from '@/types';
 import { DETAIL_QUALITY, imageAspect } from '@/lib/images';
+import { useSiteSettings } from '@/components/providers/SiteSettingsProvider';
 
 export interface ServicesGridProps {
   heading: string;
@@ -32,6 +33,7 @@ export function ServicesGrid({
   services,
   showCta = true,
 }: ServicesGridProps) {
+  const { labels } = useSiteSettings();
   const [active, setActive] = useState(0);
   const title = [heading, highlight, headingSuffix].filter(Boolean).join(' ');
 
@@ -46,7 +48,7 @@ export function ServicesGrid({
           aside={
             showCta ? (
               <CtaLink href="/services" variant="outline">
-                View All Services
+                {labels.buttons.viewAllServices}
               </CtaLink>
             ) : undefined
           }
@@ -70,7 +72,7 @@ export function ServicesGrid({
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'absolute -top-px left-0 h-0.5 w-full bg-[#0799B3] origin-left transition-transform duration-700 ease-out-expo',
+                      'absolute -top-px left-0 h-0.5 w-full bg-primary origin-left transition-transform duration-700 ease-out-expo',
                       isActive ? 'scale-x-100' : 'scale-x-0'
                     )}
                   />
@@ -84,7 +86,7 @@ export function ServicesGrid({
                       <span
                         className={cn(
                           'text-sm font-semibold tabular-nums w-8 shrink-0 transition-colors duration-500',
-                          isActive ? 'text-[#0799B3]' : 'text-gray-400'
+                          isActive ? 'text-primary' : 'text-gray-400'
                         )}
                       >
                         {String(i + 1).padStart(2, '0')}
@@ -94,7 +96,7 @@ export function ServicesGrid({
                           // The slide uses padding, not a transform: a transformed heading is drawn as a
                           // bitmap layer in Chrome and its edges go soft and jagged
                           'flex-1 whitespace-nowrap text-[clamp(28px,2.7vw,46px)] font-extrabold tracking-[-0.035em] leading-none transition-[color,padding] duration-700 ease-out-expo',
-                          isActive ? 'text-[#1F2429] pl-2' : 'pl-0 text-gray-400 group-focus-visible:text-[#1F2429]'
+                          isActive ? 'text-neutral pl-2' : 'pl-0 text-gray-400 group-focus-visible:text-neutral'
                         )}
                       >
                         {service.title}
@@ -104,7 +106,7 @@ export function ServicesGrid({
                         className={cn(
                           'w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition-all duration-700 ease-out-expo',
                           isActive
-                            ? 'bg-[#0799B3] text-white rotate-0 scale-100 opacity-100'
+                            ? 'bg-primary text-white rotate-0 scale-100 opacity-100'
                             : 'bg-transparent text-gray-400 -rotate-45 scale-75 opacity-0'
                         )}
                       >
@@ -133,7 +135,7 @@ export function ServicesGrid({
 
           {/* Preview frame — takes the images' own shape so their designed-in titles aren't cut */}
           <motion.div
-            className="col-span-6 lg:sticky lg:top-28 relative aspect-4/5 rounded-2xl overflow-hidden bg-[#1F2429]"
+            className="col-span-6 lg:sticky lg:top-28 relative aspect-4/5 rounded-2xl overflow-hidden bg-neutral"
             style={{ aspectRatio: imageAspect(services[active]?.image ?? services[0]?.image) }}
             initial={{ clipPath: 'inset(12% 12% 12% 12% round 16px)', opacity: 0 }}
             whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1 }}

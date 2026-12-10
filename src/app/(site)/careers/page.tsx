@@ -24,7 +24,7 @@ export default async function CareersPage() {
   const { seo, hero, blocks, positions } = await getCareersContent();
 
   return (
-    <div className="bg-white selection:bg-[#0799B3] selection:text-white">
+    <div className="bg-white selection:bg-primary selection:text-white">
       <JsonLd
         schema={[
           webPageSchema({ name: seo.metaTitle ?? "Careers — 8webcom.com", description: seo.metaDescription ?? "", url: "/careers", dateModified: await getPageModified("/careers") }),

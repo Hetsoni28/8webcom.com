@@ -34,16 +34,16 @@ export function ContactCtaSection({
   const phoneTel = phoneShown.replace(/[^\d+]/g, '');
 
   const channels = [
-    phoneShown && { href: `tel:${phoneTel}`, label: 'Call us', value: phoneShown, Icon: Phone, accent: '#0799B3' },
-    emailShown && { href: `mailto:${emailShown}`, label: 'Email us', value: emailShown, Icon: Mail, accent: '#F58220' },
+    phoneShown && { href: `tel:${phoneTel}`, label: 'Call us', value: phoneShown, Icon: Phone, accent: 'var(--brand-primary)' },
+    emailShown && { href: `mailto:${emailShown}`, label: 'Email us', value: emailShown, Icon: Mail, accent: 'var(--brand-secondary)' },
   ].filter(Boolean) as { href: string; label: string; value: string; Icon: typeof Phone; accent: string }[];
 
   return (
-    <section className="relative py-24 lg:py-32 bg-[#1F2429] overflow-hidden" id="contact-cta-sec">
+    <section className="relative py-24 lg:py-32 bg-neutral overflow-hidden" id="contact-cta-sec">
       {/* Top rule that draws across on reveal */}
       <motion.span
         aria-hidden="true"
-        className="absolute top-0 left-0 h-0.5 w-full bg-linear-to-r from-[#0799B3] to-[#F58220] origin-left"
+        className="absolute top-0 left-0 h-0.5 w-full bg-linear-to-r from-primary to-secondary origin-left"
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
@@ -85,7 +85,7 @@ export function ContactCtaSection({
               >
                 <a
                   href={href}
-                  className="group flex items-center gap-5 py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-4 focus-visible:ring-offset-[#1F2429] rounded-sm"
+                  className="group flex items-center gap-5 py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-neutral rounded-sm"
                 >
                   <span
                     className="w-12 h-12 rounded-full border border-white/15 flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:border-transparent"
@@ -95,7 +95,7 @@ export function ContactCtaSection({
                   </span>
                   <span className="flex-1 min-w-0">
                     <span className="block text-[12px] font-bold uppercase tracking-[0.16em] text-gray-500 mb-1">{label}</span>
-                    <span className="block text-lg sm:text-xl font-semibold text-white truncate transition-colors duration-300 group-hover:text-[#0799B3]">
+                    <span className="block text-lg sm:text-xl font-semibold text-white truncate transition-colors duration-300 group-hover:text-primary">
                       {value}
                     </span>
                   </span>

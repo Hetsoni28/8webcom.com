@@ -44,16 +44,15 @@ export function ScrollToTop() {
             className="absolute inset-0 -rotate-90"
             aria-hidden="true"
           >
-            <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" stroke="rgba(7,153,179,0.20)" strokeWidth={STROKE} />
+            <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" style={{ stroke: 'color-mix(in srgb, var(--brand-primary) 20%, transparent)' }} strokeWidth={STROKE} />
             <motion.circle
               cx={SIZE / 2}
               cy={SIZE / 2}
               r={RADIUS}
               fill="none"
-              stroke="#0799B3"
               strokeWidth={STROKE}
               strokeLinecap="round"
-              style={{ pathLength: scrollYProgress }}
+              style={{ stroke: 'var(--brand-primary)', pathLength: scrollYProgress }}
             />
           </svg>
 
@@ -63,7 +62,7 @@ export function ScrollToTop() {
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.9 }}
             aria-label="Scroll back to top of page"
-            className="absolute inset-1.25 rounded-full bg-[#0799B3] flex items-center justify-center cursor-pointer shadow-[0_4px_18px_rgba(7,153,179,0.55)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2"
+            className="absolute inset-1.25 rounded-full bg-primary flex items-center justify-center cursor-pointer shadow-[0_4px_18px_color-mix(in_srgb,var(--brand-primary)_55%,transparent)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <ChevronUp className="w-5 h-5 text-white" strokeWidth={3} aria-hidden="true" />
           </motion.button>

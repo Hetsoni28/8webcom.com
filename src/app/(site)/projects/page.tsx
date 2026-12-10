@@ -30,7 +30,7 @@ export default async function ProjectsPage() {
   const cta = home.contactCta;
 
   return (
-    <div className="bg-white selection:bg-[#0799B3] selection:text-white">
+    <div className="bg-white selection:bg-primary selection:text-white">
       <JsonLd
         schema={[
           webPageSchema({ name: page.seo.metaTitle ?? "Our Projects — 8webcom.com", description: page.seo.metaDescription ?? "", url: "/projects", dateModified: await getPageModified("/projects") }),

@@ -11,7 +11,7 @@ import { CtaLink } from '@/components/atoms/CtaLink';
 import { DETAIL_QUALITY } from '@/lib/images';
 import { cn } from '@/lib/utils';
 
-const ICON_BG = ['#0799B3', '#F58220', '#1F2429'];
+const ICON_BG = ['var(--brand-primary)', 'var(--brand-secondary)', 'var(--brand-dark)'];
 
 // ─── Scroll-linked word highlight ─────────────────────────────────────────────
 function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
@@ -186,7 +186,7 @@ export function AboutSection({
             {/* Sized to the column (cqw), so "8WEBCOM.COM" — one long word — stays on one line at
                 every width instead of being split mid-word: ~96 % of the column on desktop, ~82 %
                 below lg so it clears the floating social bar on the right edge; capped at 100 px */}
-            <h2 className="mt-4 sm:mt-5 font-extrabold text-[#1F2429] tracking-[-0.04em] leading-[0.95] text-[length:clamp(28px,10.2cqw,100px)] lg:text-[length:clamp(28px,11.9cqw,100px)] break-words">
+            <h2 className="mt-4 sm:mt-5 font-extrabold text-neutral tracking-[-0.04em] leading-[0.95] text-[length:clamp(28px,10.2cqw,100px)] lg:text-[length:clamp(28px,11.9cqw,100px)] break-words">
               <MaskedWords text={heading} />
             </h2>
 
@@ -198,7 +198,7 @@ export function AboutSection({
               viewport={VIEWPORT}
               transition={{ duration: 0.9, delay: 0.2, ease: EASE_OUT }}
             >
-              <span className="text-[48px] sm:text-[56px] lg:text-[72px] font-extrabold tracking-[-0.04em] leading-none text-[#F58220]">
+              <span className="text-[48px] sm:text-[56px] lg:text-[72px] font-extrabold tracking-[-0.04em] leading-none text-secondary">
                 {experienceYears}
               </span>
               <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.18em] text-gray-500 leading-snug max-w-[7rem]">
@@ -211,7 +211,7 @@ export function AboutSection({
           <div className="lg:col-span-7 lg:pt-12">
             <ScrollHighlightText
               text={description || FALLBACK_DESCRIPTION}
-              className="text-[17px] xs:text-[19px] sm:text-[22px] md:text-[26px] lg:text-[30px] xl:text-[32px] font-semibold leading-[1.45] tracking-[-0.02em] text-[#1F2429]"
+              className="text-[17px] xs:text-[19px] sm:text-[22px] md:text-[26px] lg:text-[30px] xl:text-[32px] font-semibold leading-[1.45] tracking-[-0.02em] text-neutral"
             />
 
             {/* CTA + phone — stack vertically on xs, row on sm+ */}
@@ -231,13 +231,13 @@ export function AboutSection({
 
               <a
                 href={`tel:${phone.replace(/\s+/g, '')}`}
-                className="group inline-flex items-center gap-3 text-[#1F2429] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] rounded-full"
+                className="group inline-flex items-center gap-3 text-neutral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full"
                 aria-label={`Call us at ${phone}`}
               >
-                <span className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-gray-200 flex items-center justify-center text-[#0799B3] transition-colors duration-300 group-hover:bg-[#0799B3] group-hover:border-[#0799B3] group-hover:text-white shrink-0">
+                <span className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-gray-200 flex items-center justify-center text-primary transition-colors duration-300 group-hover:bg-primary group-hover:border-primary group-hover:text-white shrink-0">
                   <Phone className="w-4 h-4 sm:w-4.5 sm:h-4.5" aria-hidden="true" />
                 </span>
-                <span className="font-semibold text-[14px] sm:text-[15px] md:text-base transition-colors duration-300 group-hover:text-[#0799B3]">
+                <span className="font-semibold text-[14px] sm:text-[15px] md:text-base transition-colors duration-300 group-hover:text-primary">
                   {phone}
                 </span>
               </a>
@@ -325,7 +325,7 @@ export function AboutSection({
                   </span>
                   <span className="text-sm font-semibold tabular-nums text-gray-400">{String(i + 1).padStart(2, '0')}</span>
                 </div>
-                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-[#1F2429] tracking-tight leading-snug mb-2 sm:mb-2.5">
+                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-neutral tracking-tight leading-snug mb-2 sm:mb-2.5">
                   {f.title}
                 </h3>
                 <p className="text-gray-600 text-[14px] sm:text-[15px] leading-relaxed">{f.description}</p>
@@ -393,7 +393,7 @@ function AboutCollage({
           {/* ── Right: heading, story, features ── */}
           <div className="lg:col-span-5 @container">
             <Eyebrow label={subTitle} />
-            <h2 className="mt-4 sm:mt-5 font-extrabold text-[#1F2429] tracking-[-0.04em] leading-[0.95] text-[length:clamp(28px,11cqw,72px)] whitespace-nowrap">
+            <h2 className="mt-4 sm:mt-5 font-extrabold text-neutral tracking-[-0.04em] leading-[0.95] text-[length:clamp(28px,11cqw,72px)] whitespace-nowrap">
               <MaskedWords text={heading} />
             </h2>
             <motion.p
@@ -424,7 +424,7 @@ function AboutCollage({
                       <Image src={f.icon} alt="" width={28} height={28} className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-[#1F2429] tracking-tight leading-snug mb-1.5">{f.title}</h3>
+                      <h3 className="text-lg sm:text-xl font-bold text-neutral tracking-tight leading-snug mb-1.5">{f.title}</h3>
                       <p className="text-gray-600 text-[15px] leading-relaxed">{f.description}</p>
                     </div>
                   </motion.li>
@@ -436,13 +436,13 @@ function AboutCollage({
               <CtaLink href={ctaHref}>{ctaLabel}</CtaLink>
               <a
                 href={`tel:${phone.replace(/\s+/g, '')}`}
-                className="group inline-flex items-center gap-3 text-[#1F2429] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] rounded-full"
+                className="group inline-flex items-center gap-3 text-neutral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full"
                 aria-label={`Call us at ${phone}`}
               >
-                <span className="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center text-[#0799B3] transition-colors duration-300 group-hover:bg-[#0799B3] group-hover:border-[#0799B3] group-hover:text-white shrink-0">
+                <span className="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center text-primary transition-colors duration-300 group-hover:bg-primary group-hover:border-primary group-hover:text-white shrink-0">
                   <Phone className="w-4 h-4" aria-hidden="true" />
                 </span>
-                <span className="font-semibold text-[15px] transition-colors duration-300 group-hover:text-[#0799B3]">{phone}</span>
+                <span className="font-semibold text-[15px] transition-colors duration-300 group-hover:text-primary">{phone}</span>
               </a>
             </div>
           </div>

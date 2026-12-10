@@ -25,7 +25,7 @@ export default async function ContactPage() {
   const { seo, hero, cards, intro, formServices } = await getContactContent();
 
   return (
-    <div className="bg-white selection:bg-[#0799B3] selection:text-white">
+    <div className="bg-white selection:bg-primary selection:text-white">
       <JsonLd
         schema={[
           contactPageSchema(),

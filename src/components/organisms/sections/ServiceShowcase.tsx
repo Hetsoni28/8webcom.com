@@ -59,7 +59,7 @@ export function ServiceShowcase({ service, index, highlights, buttonLabel }: Ser
               />
             </div>
             </motion.div>
-            <span className="absolute top-5 left-5 inline-flex items-center h-9 px-3.5 rounded-full bg-white/95 text-[#1F2429] text-sm font-bold tabular-nums">
+            <span className="absolute top-5 left-5 inline-flex items-center h-9 px-3.5 rounded-full bg-white/95 text-neutral text-sm font-bold tabular-nums">
               {String(index + 1).padStart(2, '0')}
             </span>
           </motion.div>
@@ -72,7 +72,7 @@ export function ServiceShowcase({ service, index, highlights, buttonLabel }: Ser
             viewport={VIEWPORT}
             transition={{ duration: 0.9, delay: 0.1, ease: EASE_OUT }}
           >
-            <h2 className="text-[32px] sm:text-[40px] lg:text-[48px] font-extrabold text-[#1F2429] tracking-[-0.025em] leading-[1.1] mb-5">
+            <h2 className="text-[32px] sm:text-[40px] lg:text-[48px] font-extrabold text-neutral tracking-[-0.025em] leading-[1.1] mb-5">
               {service.title}
             </h2>
             <p className="text-gray-600 text-base sm:text-[17px] leading-[1.75] mb-8 max-w-xl">{service.description}</p>
@@ -80,8 +80,8 @@ export function ServiceShowcase({ service, index, highlights, buttonLabel }: Ser
             {highlights.length > 0 && (
               <ul className="space-y-3.5 mb-10">
                 {highlights.map((feat) => (
-                  <li key={feat} className="flex items-center gap-3 text-[#1F2429] font-semibold">
-                    <CheckCircle2 className="w-5 h-5 text-[#0799B3] shrink-0" aria-hidden="true" />
+                  <li key={feat} className="flex items-center gap-3 text-neutral font-semibold">
+                    <CheckCircle2 className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
                     {feat}
                   </li>
                 ))}

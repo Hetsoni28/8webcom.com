@@ -136,7 +136,7 @@ export function WorkShowcaseSection({
                   go(i);
                 }
               }}
-              className={`group absolute inset-0 block rounded-2xl overflow-hidden bg-[#F1F4F6] border border-gray-200/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-4 ${
+              className={`group absolute inset-0 block rounded-2xl overflow-hidden bg-[#F1F4F6] border border-gray-200/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 ${
                 isActive ? 'shadow-[0_24px_60px_-28px_rgba(31,36,41,0.45)]' : 'cursor-pointer'
               }`}
               style={{ zIndex: 10 - Math.abs(d), pointerEvents: slot.opacity === 0 ? 'none' : undefined }}
@@ -179,12 +179,12 @@ export function WorkShowcaseSection({
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.3, ease: EASE_OUT }}
             >
-              <span className="block text-[12px] font-bold uppercase tracking-[0.16em] text-[#078097] mb-1.5">{current.category}</span>
+              <span className="block text-[12px] font-bold uppercase tracking-[0.16em] text-primary-deep mb-1.5">{current.category}</span>
               <a
                 href={current.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group text-lg sm:text-xl font-bold text-[#1F2429] tracking-tight leading-snug hover:text-[#0799B3] transition-colors duration-300"
+                className="group text-lg sm:text-xl font-bold text-neutral tracking-tight leading-snug hover:text-primary transition-colors duration-300"
               >
                 {current.title}
                 <ArrowUpRight className="inline-block align-[-2px] ml-1.5 w-4.5 h-4.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -199,18 +199,18 @@ export function WorkShowcaseSection({
             type="button"
             onClick={() => prev()}
             aria-label="Previous case study"
-            className="w-11 h-11 rounded-full border border-gray-200 bg-white text-[#1F2429] flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-[#1F2429] hover:border-[#1F2429] hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2"
+            className="w-11 h-11 rounded-full border border-gray-200 bg-white text-neutral flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-neutral hover:border-neutral hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <ArrowLeft className="w-4.5 h-4.5" aria-hidden="true" />
           </button>
           <span className="w-14 text-center font-semibold tabular-nums text-sm text-gray-400" aria-hidden="true">
-            <span className="text-[#1F2429]">{String(active + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
+            <span className="text-neutral">{String(active + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
           </span>
           <button
             type="button"
             onClick={() => next()}
             aria-label="Next case study"
-            className="w-11 h-11 rounded-full border border-gray-200 bg-white text-[#1F2429] flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-[#1F2429] hover:border-[#1F2429] hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2"
+            className="w-11 h-11 rounded-full border border-gray-200 bg-white text-neutral flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-neutral hover:border-neutral hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <ArrowRight className="w-4.5 h-4.5" aria-hidden="true" />
           </button>

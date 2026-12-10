@@ -45,7 +45,7 @@ export function SectionTitle({
       {highlight && (
         <>
           {" "}
-          <span className="text-[#0799B3]">{highlight}</span>
+          <span className="text-primary">{highlight}</span>
         </>
       )}
       {headingSuffix && ` ${headingSuffix}`}

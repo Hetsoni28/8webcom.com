@@ -5,7 +5,7 @@ import { motion, animate, useInView, useMotionValue, useReducedMotion, useTransf
 import { Stat } from '@/types';
 import { EASE_OUT } from '@/lib/animations';
 
-const ACCENTS = ['#0799B3', '#F58220'];
+const ACCENTS = ['var(--brand-primary)', 'var(--brand-secondary)'];
 // How far round each ring draws (decorative), so the dots land at different points
 const RING_FILL = [0.8, 0.62, 0.86, 0.7];
 
@@ -54,19 +54,18 @@ function StatCircle({ stat, index }: { stat: Stat; index: number }) {
           cy="100"
           r={R}
           fill="none"
-          stroke={accent}
           strokeWidth="1.75"
           strokeLinecap="round"
           transform="rotate(-90 100 100)"
-          style={{ pathLength: arc }}
+          style={{ stroke: accent, pathLength: arc }}
         />
-        <motion.circle cx={dotX} cy={dotY} r="9" fill={accent} fillOpacity="0.22" />
-        <motion.circle cx={dotX} cy={dotY} r="4.5" fill={accent} />
+        <motion.circle cx={dotX} cy={dotY} r="9" style={{ fill: accent }} fillOpacity="0.22" />
+        <motion.circle cx={dotX} cy={dotY} r="4.5" style={{ fill: accent }} />
       </svg>
 
       {/* Inner disc */}
       <div className="absolute inset-[8%] rounded-full bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.12)] flex flex-col items-center justify-center text-center px-[10%] transition-[box-shadow,transform] duration-500 ease-out-expo group-hover:shadow-[0_18px_44px_-18px_rgba(15,23,42,0.22)] group-hover:-translate-y-1">
-        <p className="flex items-baseline font-extrabold text-[#1F2429] tracking-[-0.03em] leading-none tabular-nums text-[length:clamp(30px,17cqw,60px)]">
+        <p className="flex items-baseline font-extrabold text-neutral tracking-[-0.03em] leading-none tabular-nums text-[length:clamp(30px,17cqw,60px)]">
           <motion.span>{number}</motion.span>
           <span style={{ color: accent }}>{stat.suffix}</span>
         </p>

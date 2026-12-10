@@ -39,7 +39,7 @@ function CardIcon({ type }: { type: 'vision' | 'mission' | 'quality' }) {
     return (
       <div className="w-16 h-16 flex items-center justify-center">
         <svg
-          className="w-14 h-14 text-[#0799B3]"
+          className="w-14 h-14 text-primary"
           viewBox="0 0 64 64"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -52,7 +52,7 @@ function CardIcon({ type }: { type: 'vision' | 'mission' | 'quality' }) {
           {/* Outer Ring / Sclera */}
           <circle cx="32" cy="32" r="9.5" fill="white" />
           {/* Pupil */}
-          <circle cx="32" cy="32" r="5.5" fill="#1F2429" />
+          <circle cx="32" cy="32" r="5.5" style={{ fill: 'var(--brand-dark)' }} />
           {/* Eye Highlight */}
           <circle cx="34" cy="30" r="1.5" fill="white" />
         </svg>
@@ -64,7 +64,7 @@ function CardIcon({ type }: { type: 'vision' | 'mission' | 'quality' }) {
     return (
       <div className="w-16 h-16 flex items-center justify-center">
         <svg
-          className="w-14 h-14 text-[#0799B3]"
+          className="w-14 h-14 text-primary"
           viewBox="0 0 64 64"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +100,7 @@ function CardIcon({ type }: { type: 'vision' | 'mission' | 'quality' }) {
   return (
     <div className="w-16 h-16 flex items-center justify-center">
       <svg
-        className="w-14 h-14 text-[#0799B3]"
+        className="w-14 h-14 text-primary"
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -153,7 +153,7 @@ export function VisionMissionSection({ items = ITEMS }: { items?: VisionMissionI
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.6, delay: idx * 0.12 }}
               whileHover={{ y: -6, transition: { duration: 0.25 } }}
-              className="group bg-white rounded-3xl border border-gray-100 p-8 sm:p-10 flex flex-col items-center text-center shadow-[0_4px_25px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_45px_rgba(7,153,179,0.12)] transition-all duration-400"
+              className="group bg-white rounded-3xl border border-gray-100 p-8 sm:p-10 flex flex-col items-center text-center shadow-[0_4px_25px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_45px_color-mix(in_srgb,var(--brand-primary)_12%,transparent)] transition-all duration-400"
             >
               {/* Top Vector Icon matching screenshot */}
               <div className="mb-6 transform group-hover:scale-110 transition-transform duration-300">
@@ -161,7 +161,7 @@ export function VisionMissionSection({ items = ITEMS }: { items?: VisionMissionI
               </div>
 
               {/* Heading */}
-              <h3 className="text-xl sm:text-2xl font-bold text-[#1F2429] mb-4 tracking-tight group-hover:text-[#0799B3] transition-colors">
+              <h3 className="text-xl sm:text-2xl font-bold text-neutral mb-4 tracking-tight group-hover:text-primary transition-colors">
                 {item.title}
               </h3>
 

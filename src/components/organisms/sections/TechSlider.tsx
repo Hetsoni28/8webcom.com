@@ -5,6 +5,7 @@ import { TechCard } from '@/components/molecules/TechCard';
 import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { EASE_OUT } from '@/lib/animations';
 import { TechPlatform } from '@/types';
+import { useSiteSettings } from '@/components/providers/SiteSettingsProvider';
 
 export interface TechSliderProps {
   heading?: string;
@@ -26,6 +27,7 @@ export function TechSlider({
   subTitle = 'What We Offer',
   platforms = [],
 }: TechSliderProps) {
+  const { labels } = useSiteSettings();
   if (!platforms || platforms.length === 0) return null;
 
   const title = [heading, highlight, headingSuffix].filter(Boolean).join(' ');
@@ -59,6 +61,7 @@ export function TechSlider({
                 image={platform.image}
                 icon={platform.icon}
                 description={platform.description}
+                ctaLabel={labels.buttons.exploreSolution}
                 className="w-full"
               />
             </motion.li>

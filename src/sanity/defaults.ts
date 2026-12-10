@@ -76,6 +76,60 @@ export const SITE_DEFAULTS = {
     legalLinks: FOOTER_LEGAL_LINKS as Link[],
   },
   stats: STATS as Stat[],
+  // Empty = the standard colours in globals.css
+  brandColors: { primary: '', secondary: '', dark: '' },
+  // Sanity → Site Settings → Buttons & messages (empty there = these)
+  labels: {
+    form: {
+      namePlaceholder: 'Your Name *',
+      mobilePlaceholder: 'Mobile (10 digits) *',
+      emailPlaceholder: 'Email Address *',
+      servicePlaceholder: 'Select Service *',
+      messagePlaceholder: 'Tell us about your project or inquiry... *',
+      submit: 'Send Message',
+      successTitle: 'Message Delivered!',
+      successText: 'Thank you for contacting 8webcom.com! We have received your inquiry and our project consultant will get back to you shortly.',
+      again: 'Send Another Message',
+    },
+    careers: {
+      namePlaceholder: 'Name *',
+      mobilePlaceholder: 'Mobile (10 digits) *',
+      emailPlaceholder: 'Email *',
+      positionPlaceholder: 'Select Your Position For Apply *',
+      fileButton: 'Choose file',
+      noFile: 'No file chosen',
+      submit: 'Send Message',
+      successTitle: 'Application Sent!',
+      successText: 'Thank you for submitting your application. Our team will review your details and resume promptly.',
+      again: 'Submit Another Application',
+    },
+    buttons: {
+      viewAllServices: 'View All Services',
+      exploreSolution: 'Explore Solution',
+      moreCrm: 'More CRM',
+      contactUs: 'Contact Us',
+      verifiedClient: 'Verified Client',
+    },
+    menus: {
+      followUs: 'Follow Us',
+      sideAboutTitle: 'About Us',
+      sideContactTitle: 'Contact Info',
+      sideWhatsapp: 'Chat on WhatsApp',
+    },
+    policy: {
+      print: 'Print Document',
+      quickNav: 'Quick Navigation',
+      lawTitle: 'Governing Law',
+      lawText: 'Governed in accordance with the laws of India. Jurisdiction in Ahmedabad, Gujarat.',
+      questionsTitle: 'Questions on this policy?',
+      questionsText: 'Our compliance and client management team in Ahmedabad is ready to assist you directly.',
+      contactButton: 'Contact Us Directly',
+      overview: 'Official Overview',
+      support: 'Support Center',
+    },
+  },
+  // Sanity → Site Settings → Logo (empty there = this file)
+  logo: { url: '/assets/img/logo.png', width: 170, height: 64 },
 };
 export type SiteSettings = typeof SITE_DEFAULTS;
 
