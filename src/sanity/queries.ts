@@ -50,7 +50,7 @@ export const servicesPageQuery = `
     detail,
     process { subTitle, heading, description, steps[] { title, description } },
     whyChoose { headingPrefix, headingSuffix, description, items[] { icon, title, description } },
-    enquiry { subTitle, headingPrefix, description }
+    enquiry { buttonLabel }
   }
 `;
 

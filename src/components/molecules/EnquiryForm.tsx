@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heading } from '@/components/atoms/Heading';
 import { Button } from '@/components/atoms/Button';
@@ -23,6 +23,9 @@ export interface EnquiryFormProps {
 
 // Enquiry form → POST /api/contact → info@8webcom.com. Used on the Contact page
 // (service dropdown) and on each service page (service fixed).
+const noSubscribe = () => () => {};
+const readServiceParam = () => new URLSearchParams(window.location.search).get('service')?.trim() ?? '';
+
 export function EnquiryForm({ services = [], service, formName = 'contact', pagePath }: EnquiryFormProps) {
   const { contact, labels } = useSiteSettings();
   const t = labels.form;
@@ -40,6 +43,13 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // Contact page opened from a service page's "Enquire Now" (?service=Web Development):
+  // that service is chosen until the visitor picks another, and added to the list
+  // if Sanity's list doesn't have it. Empty while server-rendering.
+  const preset = useSyncExternalStore(noSubscribe, readServiceParam, () => '');
+  const chosenService = service ?? (formData.service || preset);
+  const options = preset && !services.includes(preset) ? [...services, preset] : services;
 
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -75,7 +85,7 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
       newErrors.email = "Please enter a valid email address.";
     }
 
-    if (!formData.service) {
+    if (!chosenService) {
       newErrors.service = "Please select a service you need.";
     }
 
@@ -103,7 +113,7 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
       const request: RequestInit = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, page: pagePath, website: honeypot, recaptchaToken }),
+        body: JSON.stringify({ ...formData, service: chosenService, page: pagePath, website: honeypot, recaptchaToken }),
       };
       const res = await fetch('/api/contact/', request);
       const result = await res.json().catch(() => ({}));
@@ -119,7 +129,7 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
       }
 
       setIsSubmitted(true);
-      trackEvent('generate_lead', { form_name: formName, service: formData.service });
+      trackEvent('generate_lead', { form_name: formName, service: chosenService });
     } catch {
       setErrors({ submit: SUBMIT_FALLBACK });
       recaptchaRef.current?.reset();
@@ -130,8 +140,9 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
 
   return (
     <div
+      id="enquiry-form"
       onMouseMove={trackPointer}
-      className="group/spot relative bg-[#f0f7f9] p-6 sm:p-8 lg:p-10 rounded-3xl border border-[#e2eef2] shadow-sm overflow-hidden"
+      className="scroll-mt-32 group/spot relative bg-[#f0f7f9] p-6 sm:p-8 lg:p-10 rounded-3xl border border-[#e2eef2] shadow-sm overflow-hidden"
     >
       {/* Mouse spotlight: CSS variables only, so typing never re-renders on mouse move */}
       <div
@@ -279,7 +290,7 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
                 <select
                   id="contact-service"
                   name="service"
-                  value={formData.service}
+                  value={chosenService}
                   onChange={handleInputChange}
                   aria-required="true"
                   aria-invalid={Boolean(errors.service)}
@@ -291,7 +302,7 @@ export function EnquiryForm({ services = [], service, formName = 'contact', page
                   }`}
                 >
                   <option value="" disabled>{t.servicePlaceholder}</option>
-                  {services.map((srv) => (
+                  {options.map((srv) => (
                     <option key={srv} value={srv}>{srv}</option>
                   ))}
                 </select>

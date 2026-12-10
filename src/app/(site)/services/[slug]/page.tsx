@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { PageHero } from "@/components/organisms/sections/PageHero";
-import { ServiceEnquirySection } from "@/components/organisms/sections/ServiceEnquirySection";
+import { CtaLink } from "@/components/atoms/CtaLink";
 import { ServiceProcess } from "@/components/organisms/sections/ServiceProcess";
 import { TextBlocksSection } from "@/components/organisms/sections/TextBlocksSection";
 import { SectionTitle } from "@/components/molecules/SectionTitle";
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 // Content: Sanity → Services (this service) + Services Pages (shared sections,
-// including the enquiry form's text).
+// including the enquiry button's text).
 export default async function ServiceInnerPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const [service, page] = await Promise.all([getServiceDetail(slug), getServicesPageContent()]);
@@ -151,6 +151,15 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
                   </ul>
                 </div>
               )}
+
+              {/* Opens the Contact page form with this service already chosen */}
+              <CtaLink
+                href={`/contacts/?service=${encodeURIComponent(service.title)}#enquiry-form`}
+                size="lg"
+                className="mt-10"
+              >
+                {enquiry.buttonLabel}
+              </CtaLink>
             </Reveal>
           </div>
         </div>
@@ -204,15 +213,6 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
           </Reveal>
         </div>
       </section>
-
-      {/* Enquiry for this service: the service is filled in, and the email names it */}
-      <ServiceEnquirySection
-        service={service.title}
-        pagePath={`/services/${slug}`}
-        subTitle={enquiry.subTitle}
-        headingPrefix={enquiry.headingPrefix}
-        description={enquiry.description}
-      />
     </div>
   );
 }

@@ -13,18 +13,20 @@ export function ClientLogo({ name, src, className }: ClientLogoProps) {
   return (
     <div
       className={cn(
-        "relative w-40 sm:w-48 h-20 sm:h-24 flex items-center justify-center grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition-[filter,opacity] duration-500 ease-out-expo",
+        "group/logo w-44 sm:w-52 h-24 sm:h-28 px-6 py-4 flex items-center justify-center rounded-xl border border-gray-200 bg-white transition-colors duration-500 hover:border-primary/40",
         className
       )}
     >
-      <Image
-        src={src}
-        alt={`${name} logo`}
-        fill
-        sizes="192px"
-        quality={DETAIL_QUALITY}
-        className="object-contain"
-      />
+      <div className="relative w-full h-full grayscale opacity-55 group-hover/logo:grayscale-0 group-hover/logo:opacity-100 transition-[filter,opacity] duration-500 ease-out-expo">
+        <Image
+          src={src}
+          alt={`${name} logo`}
+          fill
+          sizes="160px"
+          quality={DETAIL_QUALITY}
+          className="object-contain"
+        />
+      </div>
     </div>
   );
 }

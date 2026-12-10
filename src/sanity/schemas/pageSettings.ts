@@ -99,14 +99,12 @@ export const servicesPageSettings = defineType({
     }),
     defineField({
       name: 'enquiry',
-      title: 'Enquiry form section',
+      title: 'Enquiry button',
       type: 'object',
       group: 'detail',
-      description: 'The form at the bottom of each service page. The service is filled in for the visitor, and the email says which service it is for.',
+      description: 'The button under each service\'s feature list. It opens the Contact page form with that service already chosen.',
       fields: [
-        defineField({ name: 'subTitle', title: 'Small label', type: 'string' }),
-        defineField({ name: 'headingPrefix', title: 'Heading before service name', type: 'string', initialValue: 'Enquire About' }),
-        defineField({ name: 'description', title: 'Description', type: 'text', rows: 3 }),
+        defineField({ name: 'buttonLabel', title: 'Button text', type: 'string', initialValue: 'Enquire Now' }),
       ],
     }),
   ],

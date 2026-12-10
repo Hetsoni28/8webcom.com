@@ -274,9 +274,7 @@ export const SERVICES_PAGE_DEFAULTS = {
     ],
   },
   enquiry: {
-    subTitle: 'Get a Quote',
-    headingPrefix: 'Enquire About',
-    description: 'Tell us a little about your project and our team will get back to you within 24 hours on business days.',
+    buttonLabel: 'Enquire Now',
   },
 };
 export type ServicesPageContent = typeof SERVICES_PAGE_DEFAULTS;

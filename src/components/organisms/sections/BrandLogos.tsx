@@ -37,7 +37,7 @@ export function BrandLogos({
           {track.map((logo, index) => (
             <li
               key={`${logo.name}-${index}`}
-              className="shrink-0 px-8 sm:px-12"
+              className="shrink-0 px-2.5 sm:px-3.5"
               aria-hidden={index >= logos.length ? 'true' : undefined}
             >
               <ClientLogoComponent name={logo.name} src={logo.src} />
