@@ -168,6 +168,7 @@ export async function buildDocuments(): Promise<Doc[]> {
       detail: SP.detail,
       process: { ...SP.process, steps: keyed(SP.process.steps, 'titledText') },
       whyChoose: { ...SP.whyChoose, items: keyed(SP.whyChoose.items) },
+      enquiry: SP.enquiry,
     },
     {
       _id: 'projectsPageSettings',

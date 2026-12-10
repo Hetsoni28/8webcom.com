@@ -1,4 +1,4 @@
-import { getContactContent } from '@/sanity/content';
+import { getContactContent, getServices } from '@/sanity/content';
 import { isMailConfigured, sendMail } from '@/lib/server/mailer';
 import {
   clean,
@@ -11,7 +11,7 @@ import {
 } from '@/lib/server/forms';
 import { RECAPTCHA_ERROR, verifyRecaptcha } from '@/lib/server/recaptcha';
 
-// POST /api/contact — "Need Expert Help?" enquiry form → info@8webcom.com
+// POST /api/contact — enquiry form (Contact page + each service page) → info@8webcom.com
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
@@ -34,11 +34,16 @@ export async function POST(request: Request) {
     service: clean(body.service, 100),
     message: cleanMultiline(body.message, 5000),
   };
+  // Page the form was sent from (a site path only), shown in the email
+  const page = clean(body.page, 200);
+  const sentFrom = /^\/[\w\-/]*$/.test(page) ? page : '';
 
   const errors = validateContactBasics(data);
-  // Allowed options are the dropdown list edited in Sanity → Contact Page
-  const { formServices } = await getContactContent();
-  if (!data.service || !formServices.includes(data.service)) {
+  // Allowed: the Contact page dropdown (Sanity → Contact Page) or a service's own
+  // name (the form on each service page)
+  const [{ formServices }, services] = await Promise.all([getContactContent(), getServices()]);
+  const allowed = [...formServices, ...services.map((s) => s.title)];
+  if (!data.service || !allowed.includes(data.service)) {
     errors.service = 'Please select a service you need.';
   }
   if (!data.message) errors.message = 'Please write a brief description of your project.';
@@ -60,6 +65,7 @@ export async function POST(request: Request) {
     ['Email', data.email],
     ['Service', data.service],
     ['Message', data.message],
+    ...(sentFrom ? [['Sent from', `https://8webcom.com${sentFrom}`] as [string, string]] : []),
   ]);
 
   try {

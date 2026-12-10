@@ -45,7 +45,8 @@ export const servicesPageQuery = `
     listingButtonLabel,
     detail,
     process { subTitle, heading, description, steps[] { title, description } },
-    whyChoose { headingPrefix, headingSuffix, description, items[] { icon, title, description } }
+    whyChoose { headingPrefix, headingSuffix, description, items[] { icon, title, description } },
+    enquiry { subTitle, headingPrefix, description }
   }
 `;
 

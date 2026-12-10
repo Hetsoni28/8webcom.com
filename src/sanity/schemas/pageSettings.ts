@@ -97,6 +97,18 @@ export const servicesPageSettings = defineType({
         }),
       ],
     }),
+    defineField({
+      name: 'enquiry',
+      title: 'Enquiry form section',
+      type: 'object',
+      group: 'detail',
+      description: 'The form at the bottom of each service page. The service is filled in for the visitor, and the email says which service it is for.',
+      fields: [
+        defineField({ name: 'subTitle', title: 'Small label', type: 'string' }),
+        defineField({ name: 'headingPrefix', title: 'Heading before service name', type: 'string', initialValue: 'Enquire About' }),
+        defineField({ name: 'description', title: 'Description', type: 'text', rows: 3 }),
+      ],
+    }),
   ],
   preview: { prepare: () => ({ title: 'Services Pages' }) },
 });

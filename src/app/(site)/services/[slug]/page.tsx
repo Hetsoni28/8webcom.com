@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { PageHero } from "@/components/organisms/sections/PageHero";
-import { ContactCtaSection } from "@/components/organisms/sections/ContactCtaSection";
+import { ServiceEnquirySection } from "@/components/organisms/sections/ServiceEnquirySection";
 import { ServiceProcess } from "@/components/organisms/sections/ServiceProcess";
 import { TextBlocksSection } from "@/components/organisms/sections/TextBlocksSection";
 import { SectionTitle } from "@/components/molecules/SectionTitle";
@@ -14,7 +14,6 @@ import { JsonLd } from "@/components/atoms/JsonLd";
 import { breadcrumbSchema, webPageSchema, serviceSchema, SERVICE_SCHEMAS } from "@/lib/schemas";
 import {
   buildMetadata,
-  getHomeContent,
   getServiceDetail,
   getServiceSlugs,
   getServicesPageContent,
@@ -47,15 +46,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
-// Content: Sanity → Services (this service) + Services Pages (shared sections)
-// + Homepage → Contact band.
+// Content: Sanity → Services (this service) + Services Pages (shared sections,
+// including the enquiry form's text).
 export default async function ServiceInnerPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [service, page, home] = await Promise.all([getServiceDetail(slug), getServicesPageContent(), getHomeContent()]);
+  const [service, page] = await Promise.all([getServiceDetail(slug), getServicesPageContent()]);
   if (!service) notFound();
 
-  const { detail, process, whyChoose } = page;
-  const cta = home.contactCta;
+  const { detail, process, whyChoose, enquiry } = page;
   const headline = service.headline || `${service.title} Services`;
   const description = service.seo.metaDescription || service.description;
 
@@ -207,12 +205,13 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
         </div>
       </section>
 
-      <ContactCtaSection
-        heading={cta.heading}
-        subTitle={cta.subTitle}
-        description={cta.description}
-        ctaLabel={cta.ctaLabel}
-        ctaHref={cta.ctaHref}
+      {/* Enquiry for this service: the service is filled in, and the email names it */}
+      <ServiceEnquirySection
+        service={service.title}
+        pagePath={`/services/${slug}`}
+        subTitle={enquiry.subTitle}
+        headingPrefix={enquiry.headingPrefix}
+        description={enquiry.description}
       />
     </div>
   );

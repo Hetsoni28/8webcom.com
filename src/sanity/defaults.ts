@@ -215,6 +215,11 @@ export const SERVICES_PAGE_DEFAULTS = {
       { icon: 'trending' as const, title: 'Scalable Growth', description: 'Our solutions are built to grow with you. We use modern architecture patterns that effortlessly scale as your business expands.' },
     ],
   },
+  enquiry: {
+    subTitle: 'Get a Quote',
+    headingPrefix: 'Enquire About',
+    description: 'Tell us a little about your project and our team will get back to you within 24 hours on business days.',
+  },
 };
 export type ServicesPageContent = typeof SERVICES_PAGE_DEFAULTS;
 
