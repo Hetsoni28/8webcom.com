@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="How content flows: editors change content in Sanity Studio, Next.js builds the pages, and visitors and Google get fast, SEO-ready pages.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12161C"/>
+      <stop offset="1" stop-color="#1F2429"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .t{font-family:'Segoe UI',Montserrat,Helvetica,Arial,sans-serif}
+      .card{animation:pop .9s cubic-bezier(.16,1,.3,1) both}
+      .c2{animation-delay:.25s}.c3{animation-delay:.5s}
+      @keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+      .dash{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+      @keyframes dash{to{stroke-dashoffset:-28}}
+      .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+      .p2{animation-delay:.8s}.p3{animation-delay:1.6s}
+      @keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:1}}
+    </style>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+
+  <!-- connectors -->
+  <path id="a" d="M370 150 H500" stroke="#0799B3" stroke-width="2" class="dash" fill="none"/>
+  <path id="b" d="M700 150 H830" stroke="#F58220" stroke-width="2" class="dash" fill="none"/>
+  <circle r="6" fill="#2BC4DE" filter="url(#glow)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M370 150 H500"/></circle>
+  <circle r="6" fill="#F58220" filter="url(#glow)"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite" path="M700 150 H830"/></circle>
+
+  <!-- 1 Sanity -->
+  <g class="card">
+    <rect x="70" y="60" width="300" height="180" rx="20" fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".12"/>
+    <circle class="pulse" cx="120" cy="110" r="22" fill="#0799B3"/>
+    <text x="120" y="117" text-anchor="middle" class="t" font-size="18" font-weight="800" fill="#fff">1</text>
+    <text x="156" y="117" class="t" font-size="22" font-weight="800" fill="#fff">Sanity Studio</text>
+    <text x="98" y="164" class="t" font-size="15" fill="#AEB7C2">Text, images, SEO for</text>
+    <text x="98" y="188" class="t" font-size="15" fill="#AEB7C2">every page — at /studio</text>
+    <text x="98" y="218" class="t" font-size="13" font-weight="700" letter-spacing="2" fill="#2BC4DE">EDITORS</text>
+  </g>
+
+  <!-- 2 Next.js -->
+  <g class="card c2">
+    <rect x="500" y="60" width="200" height="180" rx="20" fill="#0799B3" fill-opacity=".14" stroke="#0799B3" stroke-opacity=".6"/>
+    <circle class="pulse p2" cx="600" cy="108" r="22" fill="#ffffff"/>
+    <text x="600" y="115" text-anchor="middle" class="t" font-size="18" font-weight="800" fill="#12161C">2</text>
+    <text x="600" y="164" text-anchor="middle" class="t" font-size="22" font-weight="800" fill="#fff">Next.js 16</text>
+    <text x="600" y="190" text-anchor="middle" class="t" font-size="15" fill="#AEB7C2">builds &amp; refreshes</text>
+    <text x="600" y="214" text-anchor="middle" class="t" font-size="15" fill="#AEB7C2">pages every 60s</text>
+  </g>
+
+  <!-- 3 Visitors -->
+  <g class="card c3">
+    <rect x="830" y="60" width="300" height="180" rx="20" fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".12"/>
+    <circle class="pulse p3" cx="880" cy="110" r="22" fill="#F58220"/>
+    <text x="880" y="117" text-anchor="middle" class="t" font-size="18" font-weight="800" fill="#fff">3</text>
+    <text x="916" y="117" class="t" font-size="22" font-weight="800" fill="#fff">Visitors &amp; Google</text>
+    <text x="858" y="164" class="t" font-size="15" fill="#AEB7C2">Fast pages, sitemap,</text>
+    <text x="858" y="188" class="t" font-size="15" fill="#AEB7C2">JSON-LD, llms.txt</text>
+    <text x="858" y="218" class="t" font-size="13" font-weight="700" letter-spacing="2" fill="#F58220">8WEBCOM.COM</text>
+  </g>
+</svg>

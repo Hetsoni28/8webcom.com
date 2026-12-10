@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-label="8webcom.com — Building the web since 2011">
+  <defs>
+    <style>
+      .t{font-family:'Segoe UI',Montserrat,Helvetica,Arial,sans-serif}
+      .fade{animation:fade 1.2s ease .4s both}
+      @keyframes fade{from{opacity:0}to{opacity:1}}
+    </style>
+  </defs>
+  <path fill="#0799B3" fill-opacity=".25" d="M0 40 C200 10 400 70 600 40 C800 10 1000 70 1200 40 V120 H0Z">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite"
+      values="M0 40 C200 10 400 70 600 40 C800 10 1000 70 1200 40 V120 H0Z;
+              M0 40 C200 70 400 10 600 40 C800 70 1000 10 1200 40 V120 H0Z;
+              M0 40 C200 10 400 70 600 40 C800 10 1000 70 1200 40 V120 H0Z"/>
+  </path>
+  <path fill="#1F2429" d="M0 60 C300 40 600 80 900 56 C1050 46 1150 66 1200 60 V120 H0Z">
+    <animate attributeName="d" dur="6s" repeatCount="indefinite"
+      values="M0 60 C300 40 600 80 900 56 C1050 46 1150 66 1200 60 V120 H0Z;
+              M0 58 C300 78 600 40 900 64 C1050 72 1150 50 1200 58 V120 H0Z;
+              M0 60 C300 40 600 80 900 56 C1050 46 1150 66 1200 60 V120 H0Z"/>
+  </path>
+  <text x="600" y="102" text-anchor="middle" class="t fade" font-size="16" font-weight="700" letter-spacing="3" fill="#ffffff">BUILDING THE WEB SINCE 2011 · <tspan fill="#F58220">8WEBCOM.COM</tspan></text>
+</svg>
