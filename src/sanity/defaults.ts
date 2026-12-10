@@ -139,7 +139,7 @@ export const HOME_DEFAULTS = {
   hero: {
     h1: 'Web Development & Digital Marketing Company in Ahmedabad',
     trustMetrics: [
-      { value: '15+ Years', label: 'Experience' },
+      { value: '10+ Years', label: 'Experience' },
       { value: '1,500+', label: 'Projects Delivered' },
       { value: '2,000+', label: 'Happy Clients' },
     ],
@@ -148,7 +148,7 @@ export const HOME_DEFAULTS = {
     subTitle: ABOUT.subTitle,
     heading: ABOUT.heading,
     description: ABOUT.description,
-    experienceYears: '15+',
+    experienceYears: '10+',
     experienceText: 'Years of Excel',
     images: ABOUT.images as Img[],
     features: ABOUT.features as Feature[],
@@ -201,7 +201,7 @@ export const ABOUT_DEFAULTS = {
     subTitle: ABOUT.subTitle,
     heading: ABOUT.heading,
     text: ABOUT_PAGE.story,
-    experienceYears: '15+',
+    experienceYears: '10+',
     experienceText: 'Years of Excel',
     images: ABOUT.images as Img[],
     features: ABOUT.features as Feature[],
@@ -395,7 +395,7 @@ export const CONTACT_DEFAULTS = {
     highlights: [
       { title: 'Guaranteed Fast Response', description: 'We review all client inquiries within 24 business hours with dedicated technical consultation.' },
       { title: 'Confidential & Secure', description: 'All project briefs, client requirements, and NDAs are handled with strict enterprise confidentiality.' },
-      { title: '15+ Years & 2000+ Clients', description: 'Trusted by local and international businesses since 2011 for high-performance digital engineering.' },
+      { title: '10+ Years & 2000+ Clients', description: 'Trusted by local and international businesses since 2011 for high-performance digital engineering.' },
     ],
     channelsTitle: 'Connect on Official Channels',
   },

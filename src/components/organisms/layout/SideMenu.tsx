@@ -111,7 +111,7 @@ export function SideMenu({ isOpen, onClose }: SideMenuProps) {
           <button 
             ref={closeButtonRef}
             onClick={onClose}
-            className="p-2.5 text-gray-400 hover:text-white hover:bg-white/10 rounded-full transition-all duration-300 hover:rotate-90 min-w-[44px] min-h-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="p-2.5 text-white hover:bg-white/10 rounded-full transition-all duration-300 hover:rotate-90 min-w-[44px] min-h-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="Close menu drawer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function SideMenu({ isOpen, onClose }: SideMenuProps) {
           {/* About Us */}
           <div className="space-y-3">
             <h4 className="text-white text-lg font-semibold tracking-tight">{labels.menus.sideAboutTitle}</h4>
-            <Text color="muted" className="leading-relaxed text-sm text-gray-400">
+            <Text color="white" className="leading-relaxed text-sm">
               {header.sideMenuText}
             </Text>
           </div>
@@ -141,7 +141,7 @@ export function SideMenu({ isOpen, onClose }: SideMenuProps) {
                   href={contact.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 text-sm leading-relaxed hover:text-primary transition-colors"
+                  className="text-white text-sm leading-relaxed hover:text-primary transition-colors"
                 >
                   {contact.address}
                 </a>
@@ -152,7 +152,7 @@ export function SideMenu({ isOpen, onClose }: SideMenuProps) {
                 <Phone className="text-primary shrink-0" size={18} />
                 <a 
                   href={`tel:${contact.phoneTel}`} 
-                  className="text-gray-400 text-sm hover:text-primary transition-colors"
+                  className="text-white text-sm hover:text-primary transition-colors"
                 >
                   {contact.phone}
                 </a>
@@ -163,7 +163,7 @@ export function SideMenu({ isOpen, onClose }: SideMenuProps) {
                 <Mail className="text-primary shrink-0" size={18} />
                 <a 
                   href={`mailto:${contact.email}`} 
-                  className="text-gray-400 text-sm hover:text-primary transition-colors"
+                  className="text-white text-sm hover:text-primary transition-colors"
                 >
                   {contact.email}
                 </a>
@@ -176,7 +176,7 @@ export function SideMenu({ isOpen, onClose }: SideMenuProps) {
                   href={contact.whatsappUrl} 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 text-sm hover:text-[#25D366] transition-colors"
+                  className="text-white text-sm hover:text-[#25D366] transition-colors"
                 >
                   {labels.menus.sideWhatsapp}
                 </a>
@@ -197,7 +197,7 @@ export function SideMenu({ isOpen, onClose }: SideMenuProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.platform}
-                    className={`w-9 h-9 rounded-full border border-white/20 text-gray-300 hover:text-white ${HOVER_BG[s.platform] ?? 'hover:bg-primary'} hover:border-transparent flex items-center justify-center transition-all duration-300 shadow-sm`}
+                    className={`w-9 h-9 rounded-full border border-white/20 text-white ${HOVER_BG[s.platform] ?? 'hover:bg-primary'} hover:border-transparent flex items-center justify-center transition-all duration-300 shadow-sm`}
                   >
                     <SocialIcon platform={s.platform} size={15} />
                   </a>

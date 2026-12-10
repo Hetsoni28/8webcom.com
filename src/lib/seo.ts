@@ -17,7 +17,7 @@ export const SEO = {
 
   // ── Home description: 150-160 chars, keyword-rich, action-led ──
   defaultDescription:
-    'Web development, web portal, digital marketing & CRM company in Ahmedabad. 15+ years, 1,500+ projects and 2,000+ clients worldwide. Get a free quote.',
+    'Web development, web portal, digital marketing & CRM company in Ahmedabad. 10+ years, 1,500+ projects and 2,000+ clients worldwide. Get a free quote.',
 
   // OpenGraph defaults
   // Served by this site, so it keeps working after the domain moves off the old server
@@ -60,7 +60,7 @@ export const SEO = {
     home: {
       title: 'Web Development Company in Ahmedabad | SEO & CRM | 8webcom',
       description:
-        'Web development, web portal, digital marketing & CRM company in Ahmedabad. 15+ years, 1,500+ projects and 2,000+ clients worldwide. Get a free quote.',
+        'Web development, web portal, digital marketing & CRM company in Ahmedabad. 10+ years, 1,500+ projects and 2,000+ clients worldwide. Get a free quote.',
     },
     about: {
       title: 'About Us — Web Development Agency Since 2011 | 8webcom.com',

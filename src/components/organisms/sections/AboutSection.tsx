@@ -128,7 +128,7 @@ export function AboutSection({
   heading = '8WEBCOM.COM',
   subTitle = 'About Us',
   description,
-  experienceYears = '15+',
+  experienceYears = '10+',
   experienceText = 'Years of Excel',
   images = [],
   features = [],
