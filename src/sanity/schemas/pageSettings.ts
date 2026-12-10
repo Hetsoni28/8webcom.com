@@ -109,7 +109,6 @@ export const projectsPageSettings = defineType({
     defineField({ name: 'seo', title: 'SEO', type: 'seo' }),
     defineField({ name: 'hero', title: 'Banner', type: 'pageHero' }),
     defineField({ name: 'section', title: 'Portfolio heading', type: 'sectionHeader' }),
-    defineField({ name: 'testimonialsSection', title: 'Testimonials heading', type: 'sectionHeader' }),
   ],
   preview: { prepare: () => ({ title: 'Projects Page' }) },
 });

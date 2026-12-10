@@ -276,7 +276,6 @@ export const PROJECTS_PAGE_DEFAULTS = {
     heading: 'Showcasing Our Best Work',
     description: "Explore our recent projects and see how we've helped businesses transform their digital presence and achieve their goals.",
   } as SectionHead,
-  testimonialsSection: { subTitle: 'Client Feedback', heading: 'Real Feedback from Real Clients' } as SectionHead,
 };
 export type ProjectsPageContent = typeof PROJECTS_PAGE_DEFAULTS;
 

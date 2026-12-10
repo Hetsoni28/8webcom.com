@@ -3,10 +3,9 @@ import { Metadata } from "next";
 import { PageHero } from "@/components/organisms/sections/PageHero";
 import { ContactCtaSection } from "@/components/organisms/sections/ContactCtaSection";
 import { ProjectsGrid } from "@/components/organisms/sections/ProjectsGrid";
-import { Testimonials } from "@/components/organisms/sections/Testimonials";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schemas";
-import { buildMetadata, getAllTestimonials, getHomeContent, getProjects, getProjectsPageContent } from "@/sanity/content";
+import { buildMetadata, getHomeContent, getProjects, getProjectsPageContent } from "@/sanity/content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getProjectsPageContent();
@@ -21,13 +20,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Content: Sanity → Projects Page, Projects page items (falls back to Work
-// Showcase), Testimonials, Homepage → Contact band.
+// Showcase), Homepage → Contact band.
 export default async function ProjectsPage() {
-  const [page, home, projects, testimonials] = await Promise.all([
+  const [page, home, projects] = await Promise.all([
     getProjectsPageContent(),
     getHomeContent(),
     getProjects(),
-    getAllTestimonials(),
   ]);
   const cta = home.contactCta;
 
@@ -49,13 +47,6 @@ export default async function ProjectsPage() {
         subTitle={page.section.subTitle}
         heading={page.section.heading}
         description={page.section.description}
-      />
-
-      <Testimonials
-        heading={page.testimonialsSection.heading}
-        subTitle={page.testimonialsSection.subTitle}
-        description={page.testimonialsSection.description || home.testimonialsSection.description}
-        testimonials={testimonials}
       />
 
       <ContactCtaSection

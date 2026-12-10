@@ -50,7 +50,7 @@ export const servicesPageQuery = `
 `;
 
 export const projectsPageQuery = `
-  *[_id == "projectsPageSettings"][0] { ${SEO}, ${HERO}, section, testimonialsSection }
+  *[_id == "projectsPageSettings"][0] { ${SEO}, ${HERO}, section }
 `;
 
 export const careersPageQuery = `

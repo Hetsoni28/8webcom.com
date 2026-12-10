@@ -175,7 +175,6 @@ export async function buildDocuments(): Promise<Doc[]> {
       seo: seo(PROJECTS_PAGE_DEFAULTS.seo),
       hero: await hero(PROJECTS_PAGE_DEFAULTS.hero),
       section: PROJECTS_PAGE_DEFAULTS.section,
-      testimonialsSection: PROJECTS_PAGE_DEFAULTS.testimonialsSection,
     },
     {
       _id: 'careersSettings',
