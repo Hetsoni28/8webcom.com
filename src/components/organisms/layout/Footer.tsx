@@ -84,8 +84,8 @@ export function Footer({ settings }: { settings: ResolvedSiteSettings }) {
             <ul className="space-y-5">
               {contactRows.map(({ Icon, content }, i) => (
                 <li key={i} className="flex items-center gap-5 text-base sm:text-lg text-gray-300 leading-relaxed">
-                  <span className="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 text-[#0799B3]" aria-hidden="true" />
+                  <span className="w-14 h-14 rounded-full bg-white flex items-center justify-center shrink-0">
+                    <Icon className="w-6 h-6 text-[#0799B3]" aria-hidden="true" />
                   </span>
                   {content}
                 </li>
