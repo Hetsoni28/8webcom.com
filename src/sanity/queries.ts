@@ -14,7 +14,8 @@ export const siteSettingsQuery = `
     header { navLinks[] { label, href, children[] { label, href } }, ctaLabel, ctaHref, sideMenuText },
     footer { aboutText, usefulTitle, usefulLinks[] { label, href }, servicesTitle, serviceLinks[] { label, href }, contactTitle, legalLinks[] { label, href } },
     stats[] { value, suffix, label },
-    brandColors { primary, secondary, dark },
+    brandColors { primary, secondary, dark, button },
+    buttonShape,
     "logo": logo.asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height },
     labels
   }

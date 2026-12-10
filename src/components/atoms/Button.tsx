@@ -30,13 +30,13 @@ export function Button({
   'aria-label': ariaLabel,
 }: ButtonProps) {
   const baseClasses =
-    "rounded-full font-semibold transition-all duration-300 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
+    "rounded-btn font-semibold transition-all duration-300 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 
   const variants = {
-    primary: "bg-primary text-white hover:bg-primary/90",
+    primary: "bg-button text-white hover:bg-button-deep",
     secondary: "bg-secondary text-white hover:bg-secondary/90",
     outlined:
-      "border-2 border-primary text-primary hover:bg-primary hover:text-white",
+      "border-2 border-button text-button hover:bg-button hover:text-white",
     ghost: "text-primary underline-offset-4 hover:underline",
     icon: "bg-transparent text-primary hover:bg-gray-100 p-2.5 min-w-[44px] min-h-[44px]",
   };

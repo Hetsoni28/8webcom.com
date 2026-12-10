@@ -217,7 +217,7 @@ export function HeroSlider({ slides, h1, trustMetrics }: HeroSliderProps) {
               <CtaLink href={current.ctaHref || '/contacts'} size="lg">
                 {current.ctaLabel || 'Get Started Now'}
               </CtaLink>
-              <CtaLink href="/contacts" size="lg" variant="outline-light" icon={false}>
+              <CtaLink href={labels.buttons.contactUsHref} size="lg" variant="outline-light" icon={false}>
                 {labels.buttons.contactUs}
               </CtaLink>
             </div>

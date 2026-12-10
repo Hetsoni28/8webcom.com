@@ -134,8 +134,26 @@ export default defineType({
       fields: [
         defineField({ name: 'primary', title: 'Main colour (teal: buttons, links, headings’ highlights)', type: 'string', placeholder: '#0799B3', validation: (R) => R.regex(/^#[0-9a-fA-F]{6}$/, { name: 'hex colour' }).error('Use a hex code like #0799B3') }),
         defineField({ name: 'secondary', title: 'Accent colour (orange: stars, ticks, second highlights)', type: 'string', placeholder: '#F58220', validation: (R) => R.regex(/^#[0-9a-fA-F]{6}$/, { name: 'hex colour' }).error('Use a hex code like #F58220') }),
+        defineField({ name: 'button', title: 'Button colour (leave empty to use the main colour)', type: 'string', placeholder: 'same as main colour', validation: (R) => R.regex(/^#[0-9a-fA-F]{6}$/, { name: 'hex colour' }).error('Use a hex code like #0799B3') }),
         defineField({ name: 'dark', title: 'Dark colour (charcoal: headings, dark sections)', type: 'string', placeholder: '#1F2429', validation: (R) => R.regex(/^#[0-9a-fA-F]{6}$/, { name: 'hex colour' }).error('Use a hex code like #1F2429') }),
       ],
+    }),
+
+    defineField({
+      name: 'buttonShape',
+      title: 'Button shape',
+      type: 'string',
+      group: 'brand',
+      description: 'Corners of every button on the website.',
+      options: {
+        list: [
+          { title: 'Round (pill)', value: 'pill' },
+          { title: 'Slightly rounded', value: 'rounded' },
+          { title: 'Square', value: 'square' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'pill',
     }),
 
     // ── Logo ───────────────────────────────────────────────────
@@ -197,9 +215,11 @@ export default defineType({
           options: { collapsible: true, collapsed: true },
           fields: [
             defineField({ name: 'viewAllServices', title: 'Homepage services: button', type: 'string', placeholder: 'View All Services' }),
+            defineField({ name: 'viewAllServicesHref', title: 'Homepage services: button link', type: 'string', placeholder: '/services', description: 'A page on this site (e.g. /services) or a full web address.' }),
             defineField({ name: 'exploreSolution', title: 'Technology cards: link', type: 'string', placeholder: 'Explore Solution' }),
             defineField({ name: 'moreCrm', title: 'CRM cards: link', type: 'string', placeholder: 'More CRM' }),
             defineField({ name: 'contactUs', title: 'Homepage banner & FAQ: "Contact Us" button', type: 'string', placeholder: 'Contact Us' }),
+            defineField({ name: 'contactUsHref', title: 'Homepage banner & FAQ: "Contact Us" link', type: 'string', placeholder: '/contacts', description: 'A page on this site (e.g. /contacts) or a full web address.' }),
             defineField({ name: 'verifiedClient', title: 'Reviews: badge', type: 'string', placeholder: 'Verified Client' }),
           ],
         }),
@@ -228,6 +248,7 @@ export default defineType({
             defineField({ name: 'questionsTitle', title: 'Questions box title', type: 'string', placeholder: 'Questions on this policy?' }),
             defineField({ name: 'questionsText', title: 'Questions box text', type: 'text', rows: 2, placeholder: 'Our compliance and client management team in Ahmedabad is ready to assist you directly.' }),
             defineField({ name: 'contactButton', title: 'Questions box button', type: 'string', placeholder: 'Contact Us Directly' }),
+            defineField({ name: 'contactButtonHref', title: 'Questions box button link', type: 'string', placeholder: '/contacts', description: 'A page on this site (e.g. /contacts) or a full web address.' }),
             defineField({ name: 'overview', title: 'Overview label', type: 'string', placeholder: 'Official Overview' }),
             defineField({ name: 'support', title: 'Bottom link label', type: 'string', placeholder: 'Support Center' }),
           ],

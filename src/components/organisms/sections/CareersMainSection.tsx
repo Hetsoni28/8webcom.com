@@ -441,7 +441,7 @@ export function CareersMainSection({ blocks, positions }: CareersMainSectionProp
                         type="submit"
                         variant="primary"
                         loading={isSubmitting}
-                        className="w-full rounded-2xl! py-4 text-base font-semibold shadow-md hover:shadow-lg transition-all duration-300"
+                        className="w-full rounded-btn-wide! py-4 text-base font-semibold shadow-md hover:shadow-lg transition-all duration-300"
                         icon={
                           <svg 
                             className="w-5 h-5 ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" 

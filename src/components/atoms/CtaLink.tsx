@@ -29,7 +29,7 @@ export function CtaLink({
   'aria-label': ariaLabel,
 }: CtaLinkProps) {
   const variants = {
-    primary: 'bg-primary-deep text-white hover:bg-primary-deeper shadow-[0_8px_24px_-8px_color-mix(in_srgb,var(--brand-primary)_55%,transparent)]',
+    primary: 'bg-button-deep text-white hover:bg-button-deeper shadow-[0_8px_24px_-8px_color-mix(in_srgb,var(--brand-button)_55%,transparent)]',
     secondary: 'bg-secondary text-white hover:bg-[#e4741a] shadow-[0_8px_24px_-8px_rgba(245,130,32,0.55)]',
     dark: 'bg-neutral text-white hover:bg-primary-deep',
     outline: 'border border-neutral/15 text-neutral hover:border-primary hover:text-primary bg-white',
@@ -56,7 +56,7 @@ export function CtaLink({
         <span
           aria-hidden="true"
           className={cn(
-            'relative inline-flex items-center justify-center rounded-full overflow-hidden shrink-0',
+            'relative inline-flex items-center justify-center rounded-btn overflow-hidden shrink-0',
             size === 'lg' ? 'w-9 h-9' : 'w-8 h-8',
             chip[variant]
           )}
@@ -73,7 +73,7 @@ export function CtaLink({
   );
 
   const classes = cn(
-    'group/cta inline-flex items-center justify-between rounded-full font-semibold tracking-[-0.01em] whitespace-nowrap',
+    'group/cta inline-flex items-center justify-between rounded-btn font-semibold tracking-[-0.01em] whitespace-nowrap',
     'transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-out-expo active:scale-[0.97]',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
     variants[variant],

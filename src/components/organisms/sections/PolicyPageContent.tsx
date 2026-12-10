@@ -238,10 +238,10 @@ export function PolicyPageContent({ policy, activeSlug, badgeLabel }: PolicyPage
               </div>
               <div className="pt-2">
                 <Button
-                  href="/contacts"
+                  href={t.contactButtonHref}
                   variant="primary"
                   size="sm"
-                  className="w-full justify-center !rounded-xl text-xs py-2.5"
+                  className="w-full justify-center rounded-btn-sm! text-xs py-2.5"
                 >
                   {t.contactButton}
                 </Button>

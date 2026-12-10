@@ -101,10 +101,10 @@ export function Header() {
             {/* Get In Touch Pill Button */}
             <Link
               href={header.ctaHref}
-              className="group hidden md:inline-flex items-center gap-3 bg-primary-deep hover:bg-primary-deeper text-white font-semibold text-[15px] h-12 pl-6 pr-2 rounded-full transition-colors duration-300 shadow-[0_8px_24px_-8px_color-mix(in_srgb,var(--brand-primary)_55%,transparent)] active:scale-[0.97] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="group hidden md:inline-flex items-center gap-3 bg-button-deep hover:bg-button-deeper text-white font-semibold text-[15px] h-12 pl-6 pr-2 rounded-btn transition-colors duration-300 shadow-[0_8px_24px_-8px_color-mix(in_srgb,var(--brand-button)_55%,transparent)] active:scale-[0.97] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <span>{header.ctaLabel}</span>
-              <span aria-hidden="true" className="relative w-8 h-8 rounded-full bg-white/15 inline-flex items-center justify-center overflow-hidden">
+              <span aria-hidden="true" className="relative w-8 h-8 rounded-btn bg-white/15 inline-flex items-center justify-center overflow-hidden">
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-5 group-hover:-translate-y-5" />
                 <ArrowUpRight className="w-4 h-4 absolute -translate-x-5 translate-y-5 transition-transform duration-500 ease-out-expo group-hover:translate-x-0 group-hover:translate-y-0" />
               </span>

@@ -14,6 +14,12 @@
   --brand-primary-deeper: color-mix(in srgb, var(--brand-primary) 72%, black);  /* #066F83 */
   --brand-dark-deep:      color-mix(in srgb, var(--brand-dark) 62%, black);     /* #12161C: banners */
 
+  /* Buttons: own colour (Sanity → Button colour; empty = main colour) and corner shape */
+  --brand-button:         var(--brand-primary);
+  --brand-button-deep:    color-mix(in srgb, var(--brand-button) 84%, black);
+  --brand-button-deeper:  color-mix(in srgb, var(--brand-button) 72%, black);
+  --btn-radius:           9999px;   /* pill; Sanity → Button shape: 12px rounded, 4px square */
+
   --background: #ffffff;
   --foreground: var(--brand-dark);
 }
@@ -28,6 +34,12 @@
   --color-tertiary:       var(--brand-tertiary);
   --color-neutral:        var(--brand-dark);
   --color-neutral-deep:   var(--brand-dark-deep);
+  --color-button:         var(--brand-button);
+  --color-button-deep:    var(--brand-button-deep);
+  --color-button-deeper:  var(--brand-button-deeper);
+  --radius-btn:           var(--btn-radius);
+  --radius-btn-wide:      min(var(--btn-radius), 16px);
+  --radius-btn-sm:        min(var(--btn-radius), 12px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 

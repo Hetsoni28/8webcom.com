@@ -47,7 +47,7 @@ export function ServicesGrid({
           className="mb-12 lg:mb-14"
           aside={
             showCta ? (
-              <CtaLink href="/services" variant="outline">
+              <CtaLink href={labels.buttons.viewAllServicesHref} variant="outline">
                 {labels.buttons.viewAllServices}
               </CtaLink>
             ) : undefined

@@ -54,7 +54,7 @@ export function FaqSection({
                 viewport={VIEWPORT}
                 transition={{ duration: 0.9, delay: 0.25, ease: EASE_OUT }}
               >
-                <CtaLink href="/contacts" variant="dark">
+                <CtaLink href={labels.buttons.contactUsHref} variant="dark">
                   {labels.buttons.contactUs}
                 </CtaLink>
               </motion.div>

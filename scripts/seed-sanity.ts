@@ -131,6 +131,7 @@ export async function buildDocuments(): Promise<Doc[]> {
       },
       stats: keyed(S.stats.map((s) => ({ value: s.value, suffix: s.suffix, label: s.label })), 'stat'),
       brandColors: { primary: '#0799B3', secondary: '#F58220', dark: '#1F2429' },
+      buttonShape: 'pill',
       logo: await image(S.logo.url),
       labels: S.labels,
     },

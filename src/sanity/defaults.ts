@@ -77,7 +77,8 @@ export const SITE_DEFAULTS = {
   },
   stats: STATS as Stat[],
   // Empty = the standard colours in globals.css
-  brandColors: { primary: '', secondary: '', dark: '' },
+  brandColors: { primary: '', secondary: '', dark: '', button: '' },
+  buttonShape: 'pill' as 'pill' | 'rounded' | 'square',
   // Sanity → Site Settings → Buttons & messages (empty there = these)
   labels: {
     form: {
@@ -105,9 +106,11 @@ export const SITE_DEFAULTS = {
     },
     buttons: {
       viewAllServices: 'View All Services',
+      viewAllServicesHref: '/services',
       exploreSolution: 'Explore Solution',
       moreCrm: 'More CRM',
       contactUs: 'Contact Us',
+      contactUsHref: '/contacts',
       verifiedClient: 'Verified Client',
     },
     menus: {
@@ -124,6 +127,7 @@ export const SITE_DEFAULTS = {
       questionsTitle: 'Questions on this policy?',
       questionsText: 'Our compliance and client management team in Ahmedabad is ready to assist you directly.',
       contactButton: 'Contact Us Directly',
+      contactButtonHref: '/contacts',
       overview: 'Official Overview',
       support: 'Support Center',
     },
