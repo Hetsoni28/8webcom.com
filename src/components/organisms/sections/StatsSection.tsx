@@ -48,7 +48,7 @@ function StatCircle({ stat, index }: { stat: Stat; index: number }) {
     >
       {/* Ring + travelling dot */}
       <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
-        <circle cx="100" cy="100" r={R} fill="none" stroke="#E5EAEF" strokeWidth="1.25" />
+        <circle cx="100" cy="100" r={R} fill="none" stroke="#DDE3E9" strokeWidth="1.25" />
         <motion.circle
           cx="100"
           cy="100"
@@ -65,7 +65,7 @@ function StatCircle({ stat, index }: { stat: Stat; index: number }) {
       </svg>
 
       {/* Inner disc */}
-      <div className="absolute inset-[8%] rounded-full bg-[#F3F6F9] flex flex-col items-center justify-center text-center px-[10%] transition-[background-color,box-shadow,transform] duration-500 ease-out-expo group-hover:bg-white group-hover:shadow-[0_18px_50px_-18px_rgba(7,153,179,0.35)] group-hover:-translate-y-1">
+      <div className="absolute inset-[8%] rounded-full bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.12)] flex flex-col items-center justify-center text-center px-[10%] transition-[box-shadow,transform] duration-500 ease-out-expo group-hover:shadow-[0_18px_44px_-18px_rgba(15,23,42,0.22)] group-hover:-translate-y-1">
         <p className="flex items-baseline font-extrabold text-[#1F2429] tracking-[-0.03em] leading-none tabular-nums text-[length:clamp(30px,17cqw,60px)]">
           <motion.span>{number}</motion.span>
           <span style={{ color: accent }}>{stat.suffix}</span>
@@ -84,7 +84,7 @@ export function StatsSection({ stats }: StatsSectionProps) {
   if (!stats || stats.length === 0) return null;
 
   return (
-    <section className="py-20 lg:py-28 bg-white" id="counters-sec" aria-label="Company milestones">
+    <section className="py-20 lg:py-28 bg-[#F6F8F9] border-y border-gray-200/60" id="counters-sec" aria-label="Company milestones">
       <div className="container-site">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-x-10 lg:gap-x-12">
           {stats.map((stat, idx) => (
