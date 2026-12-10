@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
-import { motion, animate, useMotionValue, useReducedMotion, PanInfo } from 'framer-motion';
+import { motion, animate, useInView, useMotionValue, useReducedMotion, PanInfo } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { EASE_OUT } from '@/lib/animations';
@@ -34,26 +34,34 @@ export function WorkShowcaseSection({
   const total = items.length;
   const prefersReducedMotion = useReducedMotion();
 
+  const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLLIElement>(null);
   const x = useMotionValue(0);
   const isDragging = useRef(false);
+  // Autoplay only while the section is on screen, so it doesn't run ahead unseen
+  const inView = useInView(sectionRef, { amount: 0.3 });
 
   const [index, setIndex] = useState(0);
+  const indexRef = useRef(0);
   const [step, setStep] = useState(0);
-  const [maxIndex, setMaxIndex] = useState(0);
+  const [visible, setVisible] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Measure card width + how many fit, so the track never over-scrolls
+  // Endless loop: the cards are rendered twice, and when the track reaches the copy
+  // it jumps back to the same-looking spot in the first set. Only worth it when there
+  // are more cards than fit on screen.
+  const loop = total > visible;
+
+  // Measure card width + how many fit
   useEffect(() => {
     const measure = () => {
       const vp = viewportRef.current;
       const card = cardRef.current;
       if (!vp || !card) return;
       const s = card.offsetWidth + GAP;
-      const visible = Math.max(1, Math.floor((vp.offsetWidth + GAP) / s));
       setStep(s);
-      setMaxIndex(Math.max(0, total - visible));
+      setVisible(Math.max(1, Math.floor((vp.offsetWidth + GAP) / s)));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -61,38 +69,69 @@ export function WorkShowcaseSection({
     return () => ro.disconnect();
   }, [total]);
 
+  const setIdx = useCallback((i: number) => {
+    indexRef.current = i;
+    setIndex(i);
+  }, []);
+
   const goTo = useCallback(
     (i: number) => {
-      const clamped = Math.min(Math.max(i, 0), maxIndex);
-      setIndex(clamped);
-      animate(x, -clamped * step, SPRING);
+      if (!loop) i = 0;
+      setIdx(i);
+      animate(x, -i * step, {
+        ...SPRING,
+        // Landed on the copy → jump to the identical position in the first set
+        onComplete: () => {
+          if (indexRef.current >= total) {
+            setIdx(indexRef.current - total);
+            x.set(-indexRef.current * step);
+          }
+        },
+      });
     },
-    [maxIndex, step, x]
+    [loop, step, total, x, setIdx]
   );
-
-  // Index can exceed maxIndex after a resize; clamp it on read
-  const current = Math.min(index, maxIndex);
 
   // Keep the track position correct after resize
   useEffect(() => {
-    x.set(-current * step);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, maxIndex]);
+    x.set(-indexRef.current * step);
+  }, [step, x]);
 
-  const next = useCallback(() => goTo(current >= maxIndex ? 0 : current + 1), [goTo, current, maxIndex]);
-  const prev = useCallback(() => goTo(current <= 0 ? maxIndex : current - 1), [goTo, current, maxIndex]);
+  const next = useCallback(() => {
+    let i = indexRef.current;
+    if (i >= total) {
+      i -= total;
+      x.set(x.get() + total * step);
+    }
+    goTo(i + 1);
+  }, [goTo, step, total, x]);
+
+  const prev = useCallback(() => {
+    let i = indexRef.current;
+    if (i <= 0) {
+      i += total;
+      x.set(x.get() - total * step);
+    }
+    goTo(i - 1);
+  }, [goTo, step, total, x]);
 
   // Autoplay
   useEffect(() => {
-    if (isPaused || prefersReducedMotion || maxIndex === 0) return;
+    if (!loop || !inView || isPaused || prefersReducedMotion) return;
     const t = setTimeout(next, AUTOPLAY_MS);
     return () => clearTimeout(t);
-  }, [isPaused, prefersReducedMotion, maxIndex, next]);
+  }, [loop, inView, isPaused, prefersReducedMotion, next, index]);
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     if (!step) return;
     const projected = -x.get() - info.velocity.x * 0.2;
-    goTo(Math.round(projected / step));
+    let i = Math.round(projected / step);
+    if (i < 0) {
+      // Dragged past the first card: continue from the copy's end
+      i += total;
+      x.set(x.get() - total * step);
+    }
+    goTo(Math.min(i, total));
     // Let the click that ends a drag be ignored
     setTimeout(() => {
       isDragging.current = false;
@@ -101,18 +140,23 @@ export function WorkShowcaseSection({
 
   if (total === 0) return null;
 
-  const progress = maxIndex > 0 ? (current + 1) / (maxIndex + 1) : 1;
+  const current = ((index % total) + total) % total;
+  const progress = (current + 1) / total;
+  const cards = loop ? [...items, ...items] : items;
 
   return (
     <section
       role="region"
       aria-roledescription="carousel"
       aria-label="Case Studies Carousel"
+      ref={sectionRef}
       className="py-24 lg:py-32 scroll-mt-28 bg-white overflow-hidden"
       id="case-studies-sec"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
+      // Pause only while using the keyboard here; a mouse click leaves focus on the
+      // arrow button, which used to stop autoplay for good
+      onFocus={(e) => {
+        if ((e.target as HTMLElement).matches(':focus-visible')) setIsPaused(true);
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsPaused(false);
       }}
@@ -135,17 +179,17 @@ export function WorkShowcaseSection({
               <div className="font-semibold tabular-nums text-sm text-gray-400" aria-hidden="true">
                 <span className="text-[#1F2429] text-base">{String(current + 1).padStart(2, '0')}</span>
                 {' / '}
-                {String(maxIndex + 1).padStart(2, '0')}
+                {String(total).padStart(2, '0')}
               </div>
               <div className="flex items-center gap-2.5">
-                {[
-                  { label: 'Previous case study', onClick: prev, Icon: ArrowLeft },
-                  { label: 'Next case study', onClick: next, Icon: ArrowRight },
-                ].map(({ label, onClick, Icon }) => (
+                {([
+                  ['prev', 'Previous case study', ArrowLeft],
+                  ['next', 'Next case study', ArrowRight],
+                ] as const).map(([dir, label, Icon]) => (
                   <button
                     key={label}
                     type="button"
-                    onClick={onClick}
+                    onClick={() => (dir === 'prev' ? prev() : next())}
                     aria-label={label}
                     className="w-12 h-12 rounded-full border border-gray-200 bg-white text-[#1F2429] flex items-center justify-center cursor-pointer transition-colors duration-300 hover:bg-[#1F2429] hover:border-[#1F2429] hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] focus-visible:ring-offset-2"
                   >
@@ -169,8 +213,10 @@ export function WorkShowcaseSection({
           <motion.ul
             className="flex cursor-grab active:cursor-grabbing touch-pan-y"
             style={{ x, gap: GAP }}
-            drag="x"
-            dragConstraints={{ left: -maxIndex * step, right: 0 }}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            drag={loop ? "x" : false}
+            dragConstraints={{ left: -(cards.length - visible) * step, right: step }}
             dragElastic={0.12}
             dragMomentum={false}
             onDragStart={() => {
@@ -178,14 +224,17 @@ export function WorkShowcaseSection({
             }}
             onDragEnd={handleDragEnd}
           >
-            {items.map((item, i) => (
+            {cards.map((item, i) => (
               <li
-                key={item.id}
+                key={`${item.id}-${i}`}
                 ref={i === 0 ? cardRef : undefined}
                 className="shrink-0 w-[78vw] sm:w-90 lg:w-98"
+                // The looping copy is for looks only
+                aria-hidden={i >= total || undefined}
               >
                 <a
                   href={item.url}
+                  tabIndex={i >= total ? -1 : undefined}
                   target="_blank"
                   rel="noopener noreferrer"
                   draggable={false}
