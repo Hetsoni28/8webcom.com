@@ -91,8 +91,10 @@ export function ServicesGrid({
                       </span>
                       <h3
                         className={cn(
-                          'flex-1 text-[40px] xl:text-[52px] font-extrabold tracking-[-0.035em] leading-none transition-[color,transform] duration-700 ease-out-expo',
-                          isActive ? 'text-[#1F2429] translate-x-2' : 'text-gray-400 group-focus-visible:text-[#1F2429]'
+                          // The slide uses padding, not a transform: a transformed heading is drawn as a
+                          // bitmap layer in Chrome and its edges go soft and jagged
+                          'flex-1 text-[40px] xl:text-[52px] font-extrabold tracking-[-0.035em] leading-none transition-[color,padding] duration-700 ease-out-expo',
+                          isActive ? 'text-[#1F2429] pl-2' : 'pl-0 text-gray-400 group-focus-visible:text-[#1F2429]'
                         )}
                       >
                         {service.title}
