@@ -1,55 +1,77 @@
 'use client';
 
-import React, { useRef, useEffect } from 'react';
-import { motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useRef, useEffect } from 'react';
+import { motion, animate, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
 import { Stat } from '@/types';
 import { EASE_OUT } from '@/lib/animations';
 
 const ACCENTS = ['#0799B3', '#F58220'];
+// How far round each ring draws (decorative), so the dots land at different points
+const RING_FILL = [0.8, 0.62, 0.86, 0.7];
 
-function StatItem({ stat, index }: { stat: Stat; index: number }) {
+const R = 96; // ring radius in the 200 × 200 viewBox
+const DURATION = 2.2;
+
+function StatCircle({ stat, index }: { stat: Stat; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-60px' });
-  const motionVal = useMotionValue(0);
-  const springVal = useSpring(motionVal, { stiffness: 40, damping: 22, mass: 1 });
-  const displayVal = useTransform(springVal, (current) => Math.round(current).toLocaleString());
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
+  const reduce = useReducedMotion();
+
+  // One value drives the ring, the dot and the number, so they finish together
+  const progress = useMotionValue(0);
+  const fill = RING_FILL[index % RING_FILL.length];
+  const accent = ACCENTS[index % ACCENTS.length];
+
+  const arc = useTransform(progress, (p) => p * fill);
+  const dotX = useTransform(progress, (p) => 100 + R * Math.sin(2 * Math.PI * p * fill));
+  const dotY = useTransform(progress, (p) => 100 - R * Math.cos(2 * Math.PI * p * fill));
+  const number = useTransform(progress, (p) => Math.round(p * stat.value).toLocaleString('en-IN'));
 
   useEffect(() => {
-    if (isInView) motionVal.set(stat.value);
-  }, [isInView, motionVal, stat.value]);
-
-  const accent = ACCENTS[index % ACCENTS.length];
+    if (!isInView) return;
+    if (reduce) {
+      progress.set(1);
+      return;
+    }
+    const controls = animate(progress, 1, { duration: DURATION, delay: index * 0.15, ease: EASE_OUT });
+    return () => controls.stop();
+  }, [isInView, reduce, progress, index]);
 
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
+      viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 1, delay: index * 0.1, ease: EASE_OUT }}
-      className="relative py-8 sm:py-1 border-white/10 border-t first:border-t-0 sm:border-t-0 sm:pl-8 sm:odd:pl-0 sm:even:border-l lg:pl-10 lg:odd:pl-10 lg:first:pl-0 lg:border-l lg:first:border-l-0"
+      className="group relative mx-auto w-full max-w-72 aspect-square @container"
     >
-      {/* Rule that draws in above each metric */}
-      <motion.span
-        aria-hidden="true"
-        className="block h-0.5 w-10 mb-8 origin-left"
-        style={{ backgroundColor: accent }}
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1, delay: 0.2 + index * 0.1, ease: EASE_OUT }}
-      />
+      {/* Ring + travelling dot */}
+      <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
+        <circle cx="100" cy="100" r={R} fill="none" stroke="#E5EAEF" strokeWidth="1.25" />
+        <motion.circle
+          cx="100"
+          cy="100"
+          r={R}
+          fill="none"
+          stroke={accent}
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          transform="rotate(-90 100 100)"
+          style={{ pathLength: arc }}
+        />
+        <motion.circle cx={dotX} cy={dotY} r="9" fill={accent} fillOpacity="0.22" />
+        <motion.circle cx={dotX} cy={dotY} r="4.5" fill={accent} />
+      </svg>
 
-      <div className="flex items-baseline gap-1 mb-3">
-        <span className="text-5xl lg:text-[64px] font-extrabold text-white tracking-[-0.03em] leading-none tabular-nums">
-          <motion.span>{displayVal}</motion.span>
-        </span>
-        <span className="text-4xl lg:text-5xl font-bold leading-none" style={{ color: accent }}>
-          {stat.suffix}
-        </span>
+      {/* Inner disc */}
+      <div className="absolute inset-[8%] rounded-full bg-[#F3F6F9] flex flex-col items-center justify-center text-center px-[10%] transition-[background-color,box-shadow,transform] duration-500 ease-out-expo group-hover:bg-white group-hover:shadow-[0_18px_50px_-18px_rgba(7,153,179,0.35)] group-hover:-translate-y-1">
+        <p className="flex items-baseline font-extrabold text-[#1F2429] tracking-[-0.03em] leading-none tabular-nums text-[length:clamp(30px,17cqw,60px)]">
+          <motion.span>{number}</motion.span>
+          <span style={{ color: accent }}>{stat.suffix}</span>
+        </p>
+        <p className="mt-3 font-semibold text-gray-600 leading-snug text-[length:clamp(13px,6cqw,18px)]">{stat.label}</p>
       </div>
-
-      <p className="text-[15px] font-medium text-gray-400">{stat.label}</p>
     </motion.div>
   );
 }
@@ -62,11 +84,11 @@ export function StatsSection({ stats }: StatsSectionProps) {
   if (!stats || stats.length === 0) return null;
 
   return (
-    <section className="py-20 lg:py-28 bg-[#1F2429]" id="counters-sec" aria-label="Company milestones">
+    <section className="py-20 lg:py-28 bg-white" id="counters-sec" aria-label="Company milestones">
       <div className="container-site">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 sm:gap-y-14">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-x-10 lg:gap-x-12">
           {stats.map((stat, idx) => (
-            <StatItem key={stat.label || idx} stat={stat} index={idx} />
+            <StatCircle key={stat.label || idx} stat={stat} index={idx} />
           ))}
         </div>
       </div>

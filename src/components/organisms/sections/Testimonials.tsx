@@ -16,17 +16,11 @@ export interface TestimonialsProps {
   testimonials?: Testimonial[];
 }
 
-const TRUST_POINTS = [
-  { text: '2,000+ Businesses Served Since 2011', color: 'text-[#0799B3]' },
-  { text: '100% Real & Verified Client Quotes', color: 'text-emerald-600' },
-  { text: '10+ Countries Global Clientele', color: 'text-[#F58220]' },
-];
-
 export function Testimonials({
   heading = 'Loved by Founders. Trusted by Industry Leaders.',
   subTitle = 'Client Feedback',
   testimonials = [],
-  description = 'Real feedback from verified businesses, founders, and healthcare leaders across India and worldwide.',
+  description,
 }: TestimonialsProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -87,7 +81,7 @@ export function Testimonials({
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-          {/* ── Left: scorecard + client list ── */}
+          {/* ── Left: every reviewer ── */}
           <motion.div
             className="lg:col-span-4 flex flex-col gap-5 lg:gap-6"
             initial={{ opacity: 0, y: 32 }}
@@ -95,31 +89,12 @@ export function Testimonials({
             viewport={VIEWPORT}
             transition={{ duration: 1, ease: EASE_OUT }}
           >
-            <div className="rounded-2xl p-7 sm:p-8 bg-[#F6F8F9] border border-gray-200/70">
-              <span className="text-xs font-bold text-gray-500 tracking-[0.16em] uppercase block mb-3">
-                Client Satisfaction
-              </span>
-              <div className="flex items-baseline gap-2 mb-3">
-                <span className="text-5xl font-extrabold text-[#1F2429] tracking-tight">5.0</span>
-                <span className="text-gray-400 font-semibold text-lg">/ 5.0</span>
-              </div>
-              <StarRating rating={5} className="mb-6" />
-              <ul className="space-y-3 pt-6 border-t border-gray-200 text-[14.5px]">
-                {TRUST_POINTS.map((p) => (
-                  <li key={p.text} className="flex items-center gap-2.5 text-gray-700 font-medium">
-                    <CheckCircle2 className={cn('w-4 h-4 shrink-0', p.color)} aria-hidden="true" />
-                    <span>{p.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-2xl p-3 bg-white border border-gray-200/70 flex-1">
+            <div className="rounded-2xl p-3 bg-white border border-gray-200/70">
               <span className="text-xs font-bold text-gray-500 tracking-[0.16em] uppercase block px-3 pt-3 pb-2">
                 Featured Reviews ({total})
               </span>
               <div className="flex flex-col" role="tablist" aria-label="Client review list">
-                {testimonials.slice(0, 4).map((item, idx) => {
+                {testimonials.map((item, idx) => {
                   const isActive = idx === activeIndex;
                   return (
                     <button

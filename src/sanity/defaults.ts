@@ -116,7 +116,6 @@ export const HOME_DEFAULTS = {
   testimonialsSection: {
     subTitle: 'Client Feedback',
     heading: 'Real Feedback from Real Clients',
-    description: 'Real feedback from verified businesses, founders, and healthcare leaders across India and worldwide.',
   } as SectionHead,
   clientsSection: { subTitle: 'Clients Logo', heading: 'Trusted by Leading Companies' } as SectionHead,
   faq: {
