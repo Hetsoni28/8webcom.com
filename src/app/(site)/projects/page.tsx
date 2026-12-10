@@ -1,11 +1,10 @@
 import { getPageModified } from "@/sanity/page-dates";
 import { Metadata } from "next";
 import { PageHero } from "@/components/organisms/sections/PageHero";
-import { ContactCtaSection } from "@/components/organisms/sections/ContactCtaSection";
 import { ProjectsGrid } from "@/components/organisms/sections/ProjectsGrid";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schemas";
-import { buildMetadata, getHomeContent, getProjects, getProjectsPageContent } from "@/sanity/content";
+import { buildMetadata, getProjects, getProjectsPageContent } from "@/sanity/content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getProjectsPageContent();
@@ -20,14 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Content: Sanity → Projects Page, Projects page items (falls back to Work
-// Showcase), Homepage → Contact band.
+// Showcase).
 export default async function ProjectsPage() {
-  const [page, home, projects] = await Promise.all([
-    getProjectsPageContent(),
-    getHomeContent(),
-    getProjects(),
-  ]);
-  const cta = home.contactCta;
+  const [page, projects] = await Promise.all([getProjectsPageContent(), getProjects()]);
 
   return (
     <div className="bg-white selection:bg-primary selection:text-white">
@@ -47,14 +41,6 @@ export default async function ProjectsPage() {
         subTitle={page.section.subTitle}
         heading={page.section.heading}
         description={page.section.description}
-      />
-
-      <ContactCtaSection
-        heading={cta.heading}
-        subTitle={cta.subTitle}
-        description={cta.description}
-        ctaLabel={cta.ctaLabel}
-        ctaHref={cta.ctaHref}
       />
     </div>
   );
