@@ -77,8 +77,6 @@ export default async function Home() {
     <>
       <HeroSlider slides={heroSlides} h1={home.hero.h1} trustMetrics={home.hero.trustMetrics} />
 
-      <ServiceMarquee items={services.map((s) => ({ label: s.title, href: s.href }))} />
-
       <AboutSection
         variant="collage"
         heading={about.heading}
@@ -92,6 +90,8 @@ export default async function Home() {
         ctaHref={about.ctaHref}
         phone={site.contact.phone}
       />
+
+      <ServiceMarquee items={services.map((s) => ({ label: s.title, href: s.href }))} />
 
       <ServicesGrid
         heading={home.servicesSection.heading ?? ''}
