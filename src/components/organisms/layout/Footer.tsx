@@ -15,7 +15,7 @@ function FooterNavLink({ label, href }: { label: string; href: string }) {
       className="group inline-flex items-center gap-3 text-base sm:text-lg text-gray-300 hover:text-white transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] rounded"
     >
       <ChevronRight
-        className="w-4 h-4 text-[#0799B3] shrink-0 transition-transform duration-500 ease-out-expo group-hover:translate-x-0.5"
+        className="w-4 h-4 text-white shrink-0 transition-transform duration-500 ease-out-expo group-hover:translate-x-0.5"
         aria-hidden="true"
       />
       <span className="whitespace-nowrap transition-transform duration-500 ease-out-expo group-hover:translate-x-1">{label}</span>
@@ -83,9 +83,9 @@ export function Footer({ settings }: { settings: ResolvedSiteSettings }) {
             <h2 className="text-2xl font-bold tracking-tight text-white mb-8">{footer.contactTitle}</h2>
             <ul className="space-y-5">
               {contactRows.map(({ Icon, content }, i) => (
-                <li key={i} className="flex items-center gap-5 text-base sm:text-lg text-gray-300 leading-relaxed">
-                  <span className="w-14 h-14 rounded-full bg-white flex items-center justify-center shrink-0">
-                    <Icon className="w-6 h-6 text-[#0799B3]" aria-hidden="true" />
+                <li key={i} className="flex items-center gap-4 text-base sm:text-lg text-gray-300 leading-relaxed">
+                  <span className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0">
+                    <Icon className="w-[18px] h-[18px] text-[#0799B3]" aria-hidden="true" />
                   </span>
                   {content}
                 </li>
