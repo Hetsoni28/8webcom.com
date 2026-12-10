@@ -29,13 +29,13 @@ export function PageHero({ title, highlight, titleSuffix, subTitle, image }: Pag
               loading="eager"
               fetchPriority="high"
               sizes="100vw"
-              className="object-cover opacity-40"
+              className="object-cover"
             />
           </div>
         )}
-        {/* Legibility gradients */}
-        <div className="absolute inset-0 bg-linear-to-r from-[#12161C] via-[#12161C]/80 to-[#12161C]/20" aria-hidden="true" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-[#12161C] to-transparent" aria-hidden="true" />
+        {/* Legibility shading only behind the title (left + bottom); the rest of the photo stays bright */}
+        <div className="absolute inset-0 bg-linear-to-r from-[#12161C]/80 via-[#12161C]/35 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-[#12161C]/75 to-transparent" aria-hidden="true" />
 
         <div className="relative z-10 w-full px-6 sm:px-10 lg:px-14 pt-16 pb-10 sm:pb-14 lg:pb-16">
           {subTitle && (
