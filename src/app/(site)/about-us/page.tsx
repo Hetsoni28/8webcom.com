@@ -3,11 +3,10 @@ import { Metadata } from "next";
 import { PageHero } from "@/components/organisms/sections/PageHero";
 import { AboutSection } from "@/components/organisms/sections/AboutSection";
 import { VisionMissionSection } from "@/components/organisms/sections/VisionMissionSection";
-import { ContactCtaSection } from "@/components/organisms/sections/ContactCtaSection";
 import { StatsSection } from "@/components/organisms/sections/StatsSection";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { breadcrumbSchema, webPageSchema, aboutPageSchema } from "@/lib/schemas";
-import { buildMetadata, getAboutContent, getHomeContent, getSiteSettings } from "@/sanity/content";
+import { buildMetadata, getAboutContent, getSiteSettings } from "@/sanity/content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getAboutContent();
@@ -22,12 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-// All content editable in Sanity → About Page (+ Site Settings for stats,
-// Homepage → Contact band for the bottom section).
+// All content editable in Sanity → About Page (+ Site Settings for stats).
 export default async function AboutUsPage() {
-  const [about, site, home] = await Promise.all([getAboutContent(), getSiteSettings(), getHomeContent()]);
+  const [about, site] = await Promise.all([getAboutContent(), getSiteSettings()]);
   const { hero, story, seo } = about;
-  const cta = home.contactCta;
 
   return (
     <>
@@ -61,14 +58,6 @@ export default async function AboutUsPage() {
       <StatsSection stats={site.stats} />
 
       <VisionMissionSection items={about.visionMission.map((v, i) => ({ ...v, id: `${v.icon}-${i}` }))} />
-
-      <ContactCtaSection
-        heading={cta.heading}
-        subTitle={cta.subTitle}
-        description={cta.description}
-        ctaLabel={cta.ctaLabel}
-        ctaHref={cta.ctaHref}
-      />
     </>
   );
 }
