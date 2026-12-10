@@ -4,6 +4,7 @@ import { PageHero } from "@/components/organisms/sections/PageHero";
 import { TechSlider } from "@/components/organisms/sections/TechSlider";
 import { ContactCtaSection } from "@/components/organisms/sections/ContactCtaSection";
 import { ServiceShowcase } from "@/components/organisms/sections/ServiceShowcase";
+import { TextBlocksSection } from "@/components/organisms/sections/TextBlocksSection";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schemas";
 import {
@@ -54,6 +55,16 @@ export default async function ServicesPage() {
         ]}
       />
       <PageHero title={page.hero.title} highlight={page.hero.highlight} subTitle={page.hero.eyebrow} image={page.hero.image} />
+
+      {/* Intro (Sanity → Services Pages → Intro section); the first service block below
+          is white too, so this drops its bottom padding to keep one gap */}
+      <TextBlocksSection
+        subTitle={page.intro.eyebrow}
+        heading={page.intro.heading}
+        description={page.intro.intro}
+        items={page.intro.items}
+        className="pb-0 lg:pb-0"
+      />
 
       <div className="flex flex-col">
         {services.map((service, idx) => (

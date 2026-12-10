@@ -67,18 +67,163 @@ export const SERVICE_DETAIL = {
   },
 } as const;
 
+// ─── Service write-ups (text from the original 8webcom.com pages) ──
+// Blank lines start a new paragraph.
+
+export const SERVICE_SECTIONS: Record<
+  string,
+  { eyebrow: string; heading: string; intro?: string; items: { title: string; description: string }[] }
+> = {
+  "web-development": {
+    eyebrow: "What We Offer",
+    heading: "Website Design, CMS & Content",
+    items: [
+      {
+        title: "Website Designing with UX Research",
+        description:
+          "Get your website completely designed by a professional and experienced designer. Our designer will understand your business, product and services, target audience and will carry out UX research before commencing the website designing.\n\nYou will get a responsive website design in your preferred format like PSD, HTML, Figma or XD file.",
+      },
+      {
+        title: "Web Design CMS Theme",
+        description:
+          "Once your website design is ready, the next move would be to create a CMS (Content Management Theme) theme we offer to build a CMS for your design on the WordPress platform.\n\nOnce your Website is CMS ready you will be able to create blog pages and update text and photographs on your website at your end easily.",
+      },
+      {
+        title: "Quick Eco Website",
+        description:
+          "If you are looking for a quick website to test your product or service or as an online presence with low costs, we offer a quick website starting from as low as 250 USD including first year hosting. We will find the most relevant and latest design to suit your business or brand image.\n\nKeep your logo and content ready and we will make your website live as fast as in a couple of days.",
+      },
+      {
+        title: "Content Writing",
+        description:
+          "We offer content writing in English, Gujarati and Hindi.\n\nMost busy business owners and professionals find it difficult to grab time for writing content for their website about themselves, products and services.\n\nIt’s even more difficult to write it professionally keeping in mind the target audience and what would engage them, conversion, SEO etc. No worries! We will take care of writing the finest content that will outwit your competitors.",
+      },
+      {
+        title: "Photography & Videography",
+        description:
+          "“A picture is worth a thousand words”, and we all know this. So why not give the right importance to photography. We offer onsite photography, videography and processing as a part of our value added services.\n\nAdditionally we also take care of product photography for ecommerce websites.",
+      },
+    ],
+  },
+  "web-portal": {
+    eyebrow: "Web Portals",
+    heading: "Our Processes",
+    intro:
+      "Call it a Web Portal, Online App, Consumer App, Enterprise App or even an application for an innovative startup idea, we deliver a complete application with our team of experienced experts in Research, Design, Development, Project Management, Analytics and Technical Support.",
+    items: [
+      {
+        title: "Consulting",
+        description:
+          "Start with your requirements document or listen to your ideas, understand the market, users, sector, business model, processes, any problem you are trying to solve, feasibility and all such initial and essential factors to consider.\n\nOnce feasibility and budget is concluded we start our journey to building the application and achieve the goals.",
+      },
+      {
+        title: "Research",
+        description:
+          "Research is creating new knowledge. – Neil Armstrong\n\nAny project shall start with research and one of the best research for any digital product is to talk to people or learn about them. We focus on UX research, create user personas and interaction flow to start with. We also suggest best technology platforms and preferred programming languages depending upon the technical requirements as required.\n\nIf you have already done this exercise, we study your research papers thoroughly and prepare for the next.",
+      },
+      {
+        title: "Design",
+        description:
+          "One of the most important factors in the success of any product is the Design and it is not about how it looks. Yes we pay attention to Usability along with Usefulness. A good functional design with minimal navigation and intuitive layout carries a substantial importance of your project.\n\nPost UX research, our designers will take care of colors, typography, icons, elements and their placements, navigation or interaction flow, style and persona of the entire app, wireframes and design layouts. You will experience your dream even before it is built from the prototype.",
+      },
+      {
+        title: "Architecture",
+        description:
+          "Mapping a product’s features with functions in the most efficient and scalable way is very important in the success of a digital product. Our experienced Technical Architect will design schematic diagrams for each feature and function as well as for the entire application to illustrate the flow of app, database, security and every essential part to support proper product development process avoiding unnecessary elements.",
+      },
+      {
+        title: "Development",
+        description:
+          "Software Development is the core of any digital product. Your product development will be taken care of by qualified and experienced developers following the agile development method. Our developers and team leaders ensure a quality of code, reusability, unit test and deployment.\n\nAll development is tested by our QA team to minimize errors and bugs.",
+      },
+      {
+        title: "Project Management",
+        description:
+          "Our team consists of well knowledged technical and functional project managers, business analysts and product managers. We work closely with you and all other stakeholders for requirement analysis, defining scope of work, business requirement documentation, coordinating with stakeholders and delivery.",
+      },
+    ],
+  },
+  "digital-marketing": {
+    eyebrow: "What We Offer",
+    heading: "SEO, Social Media & Ad Campaigns",
+    intro:
+      "We provide Search Engine Optimization, Social Media Management, Ad Campaigns and everything that’s needed to boost your business.",
+    items: [
+      {
+        title: "SEO Services",
+        description:
+          "Starting from auditing your website content and trending keywords in your business segment, we plan all activities that are required to get visibility and relevant traffic to your website that can convert a visitor into a customer. From tracking the latest changes in popular search engine algorithms to keywords, meta and description management, optimize images, optimize URLs, page speed, monitor backlinks, tracking competitor ranking and keywords, core keywords for each pages importantly for landing pages, fix crawl errors, research audience demographics and even guiding techniques for increasing engagement, we do a lot to push your website to relevant eyeballs.",
+      },
+      {
+        title: "Social Media Management",
+        description:
+          "We put Strategy and Creative Media together to manage your social image. With our consumer centric approach we boost all your social channels as needed.\n\nWe design video and graphic content, schedule social calendar, build community engagement.",
+      },
+      {
+        title: "Digital Ad Campaigns",
+        description:
+          "Share your immediate and long term goals with us and we will design a perfect digital ad campaign strategy for you. Be it sales conversion, lead generation, brand awareness or increase followers, we strategize and run Ad Campaigns targeting your most relevant audience to achieve business goals. Call or message to get started!",
+      },
+    ],
+  },
+  "crm-solutions": {
+    eyebrow: "What We Offer",
+    heading: "Complete Enterprise CRM",
+    intro:
+      "At 8webcom we provide a complete Enterprise level CRM with sales, marketing and service automation that saves your and your team’s time, helps increase sales and revenue with decreased costs.\n\nOur CRM comes with unlimited users, no monthly or yearly subscription, can be hosted on your server or we offer managed CRM services. Get in touch for first free consultation.",
+    items: [
+      {
+        title: "Managed CRM",
+        description:
+          "You may have to hire an experienced CRM manager or employ someone and train them. We offer professionally managed low cost complete CRM along with our solution.\n\nWe will take care of configurations, automation, user management, reporting and backup. We also deliver customization on demand.",
+      },
+      {
+        title: "CRM Consulting",
+        description:
+          "We understand your business, help you discover areas that CRM and automation will help, prepare a roadmap for implementing CRM and deliver a complete CRM that will suit your company’s requirements.",
+      },
+      {
+        title: "CRM Implementation",
+        description:
+          "This is the most important part of the entire CRM journey. We become your technology and consulting partner to help you step by step implementation of CRM across all the departments phase wise, starting from the most prioritized one. Most companies fail here due to lack of effective implementation process. Connect with us today to get started.",
+      },
+      {
+        title: "CRM Migration",
+        description:
+          "Most CRMs are offered on a subscription model with monthly and yearly payment options. With the growing number of users in the company, subscription surfaces as an increasing cost. We can help you migrate to our CRM Solution with one up cost for unlimited users including your current CRM’s data, automation and workflows. Sounds interesting? Get in touch with us today.",
+      },
+    ],
+  },
+};
+
+// /services intro (original 8webcom.com text)
+export const SERVICES_INTRO = {
+  eyebrow: "Our Services",
+  heading: "Dealing in all professional IT services",
+  intro:
+    "IT solutions refer to a broad range of services and technologies designed to address specific business needs, streamline operations, and drive growth.",
+  items: [
+    { title: "Professional Website Design", description: "Get your website fully designed by experienced designers." },
+    { title: "Web Portal Development", description: "Complete services including design, development, project management, analytics, and support." },
+    { title: "SEO Services", description: "Improve visibility and attract relevant traffic to convert visitors into customers." },
+    { title: "Enterprise CRM Solutions", description: "Automate sales, marketing, and service to boost efficiency and revenue." },
+  ],
+};
+
+// About page → CEO (original 8webcom.com text)
+export const ABOUT_CEO = {
+  eyebrow: "Our CEO",
+  name: "Bhavin Shah",
+  text:
+    "Bhavin Shah is the visionary CEO of 8webcom, leading the company with innovation, dedication, and a strong commitment to excellence. With over a decade of experience in the IT and digital solutions industry, he has played a key role in transforming 8webcom into a trusted global service provider. His strategic thinking and passion for technology have helped deliver impactful solutions to businesses across various industries.\n\nUnder his leadership, 8webcom has successfully served more than 2000 clients worldwide, offering end-to-end solutions in web development, enterprise software, digital marketing, CRM, and e-commerce. Bhavin Shah believes in building long-term relationships with clients by focusing on quality, transparency, and customer satisfaction, which continues to drive the company’s growth and success.",
+};
+
 // ─── About Page Content ───────────────────────────────────────
 
 export const ABOUT_PAGE = {
   // About-page story (distinct from the homepage blurb to avoid duplicate content)
   story:
     "Welcome to 8webcom.com. We started our journey in 2011 delivering business websites and related services. Since then, we have grown into a full-service digital agency delivering end-to-end business solutions across the globe, expanding into Web Portals, Enterprise Software, Digital Marketing, CRM, E-Commerce, and consulting. With more than 2000 businesses — locally and internationally — trusting us for over a decade, we are proud to be Ahmedabad's most reliable digital partner.",
-  values: [
-    { title: "Integrity", description: "We are transparent, honest, and accountable in everything we do." },
-    { title: "Innovation", description: "We constantly evolve, adopting the latest technologies to deliver better outcomes." },
-    { title: "Excellence", description: "We hold ourselves to the highest standards of quality and delivery." },
-    { title: "Client First", description: "Your success is our success. We are deeply invested in your growth." },
-  ],
 } as const;
 
 

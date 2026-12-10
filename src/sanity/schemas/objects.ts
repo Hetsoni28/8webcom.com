@@ -106,7 +106,7 @@ export const titledText = defineType({
   type: 'object',
   fields: [
     defineField({ name: 'title', title: 'Title', type: 'string', validation: (R) => R.required() }),
-    defineField({ name: 'description', title: 'Text', type: 'text', rows: 3 }),
+    defineField({ name: 'description', title: 'Text', type: 'text', rows: 5 }),
   ],
   preview: { select: { title: 'title', subtitle: 'description' } },
 });

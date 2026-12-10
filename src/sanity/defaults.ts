@@ -14,7 +14,7 @@ import {
   CLIENT_LOGOS,
   HOME_FAQS,
 } from '@/lib/data';
-import { ABOUT_PAGE, SERVICE_DETAIL, DISCLAIMER_POLICY, REFUND_POLICY, PRIVACY_POLICY } from '@/lib/page-data';
+import { ABOUT_PAGE, ABOUT_CEO, SERVICES_INTRO, SERVICE_SECTIONS, SERVICE_DETAIL, DISCLAIMER_POLICY, REFUND_POLICY, PRIVACY_POLICY } from '@/lib/page-data';
 import { CONTACT, NAV_LINKS, FOOTER_USEFUL_LINKS, FOOTER_SERVICE_LINKS, FOOTER_LEGAL_LINKS, CONTACT_FORM_SERVICES } from '@/lib/constants';
 import { SEO as SEO_TEXT } from '@/lib/seo';
 import { SERVICE_SCHEMAS } from '@/lib/schemas';
@@ -155,6 +155,7 @@ export const ABOUT_DEFAULTS = {
     ctaLabel: 'Contact Us',
     ctaHref: '/contacts',
   },
+  ceo: { ...ABOUT_CEO },
   visionMission: [
     {
       icon: 'vision' as const,
@@ -175,11 +176,6 @@ export const ABOUT_DEFAULTS = {
         'We deliver effective, high-quality solutions and services that meet project requirements and consistently achieve excellence, guided by our globally aligned quality management standards.',
     },
   ],
-  values: {
-    subTitle: 'Our Values',
-    heading: 'The Principles Behind Our Work',
-    items: ABOUT_PAGE.values.map((v) => ({ title: v.title, description: v.description })),
-  },
 };
 export type AboutContent = typeof ABOUT_DEFAULTS;
 
@@ -191,6 +187,7 @@ export const SERVICES_PAGE_DEFAULTS = {
     title: 'Our Services',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80',
   } as Hero,
+  intro: { ...SERVICES_INTRO, items: [...SERVICES_INTRO.items] },
   listingButtonLabel: 'Explore Service',
   detail: {
     heroEyebrow: 'Our Expertise',
@@ -239,6 +236,8 @@ export type ServiceDetail = {
   intro: string;
   features: { title: string; description?: string }[];
   technologies: string[];
+  /** Longer write-up below the overview: heading, intro and titled text cards */
+  sections: { eyebrow: string; heading: string; intro: string; items: { title: string; description?: string }[] };
   keywords: string[];
   seo: Seo;
 };
@@ -255,6 +254,12 @@ export const SERVICE_DEFAULTS: ServiceDetail[] = SERVICES.map((s) => {
     intro: detail?.intro ?? s.description,
     features: detail ? detail.features.map((f) => ({ title: f.title, description: f.description })) : [],
     technologies: detail ? [...detail.technologies] : [],
+    sections: {
+      eyebrow: SERVICE_SECTIONS[slug]?.eyebrow ?? '',
+      heading: SERVICE_SECTIONS[slug]?.heading ?? '',
+      intro: SERVICE_SECTIONS[slug]?.intro ?? '',
+      items: SERVICE_SECTIONS[slug]?.items.map((i) => ({ ...i })) ?? [],
+    },
     keywords: SERVICE_SCHEMAS[slug]?.keywords ?? [],
     seo: SERVICE_SEO[slug] ? seo(SERVICE_SEO[slug]) : {},
   };
@@ -330,7 +335,7 @@ export const CONTACT_DEFAULTS = {
     heading: "Let's Build Something",
     highlight: 'Great Together',
     description:
-      'Have an ambitious web project, need a tailored enterprise portal, or looking to scale your business with performance marketing? Reach out to our expert team in Ahmedabad for a direct consultation.',
+      'Thank you for your interest in 8webcom.com. We are excited to discuss how we can help grow your business. Have an ambitious web project, need a tailored enterprise portal, or looking to scale your business with performance marketing? Reach out to our expert team in Ahmedabad for a direct consultation.',
     highlights: [
       { title: 'Guaranteed Fast Response', description: 'We review all client inquiries within 24 business hours with dedicated technical consultation.' },
       { title: 'Confidential & Secure', description: 'All project briefs, client requirements, and NDAs are handled with strict enterprise confidentiality.' },

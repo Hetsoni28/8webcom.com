@@ -58,7 +58,7 @@ export const SEO = {
   // ── Per-page metadata ──────────────────────────────────────
   pages: {
     home: {
-      title: 'Web Development Company in Ahmedabad | 8webcom.com',
+      title: 'Web Development Company in Ahmedabad | SEO & CRM | 8webcom',
       description:
         'Web development, web portal, digital marketing & CRM company in Ahmedabad. 15+ years, 1,500+ projects and 2,000+ clients worldwide. Get a free quote.',
     },
@@ -78,7 +78,7 @@ export const SEO = {
         'Projects delivered by 8webcom.com: custom websites, web portals, e-commerce stores and digital marketing campaigns for clients across many industries.',
     },
     careers: {
-      title: 'Careers — Join Our Web Development Team | 8webcom.com',
+      title: 'Careers — Web Development & Marketing Jobs Ahmedabad | 8webcom',
       description:
         'Explore job openings at 8webcom.com in Ahmedabad. We hire web developers, digital marketers, UI/UX designers and project managers. Apply today.',
     },
@@ -99,7 +99,7 @@ export const SEO = {
         'Custom web portal development: B2B and B2C portals, employee self-service, vendor management and admin dashboards with role-based access and live data.',
     },
     digitalMarketing: {
-      title: 'Digital Marketing Services in Ahmedabad | 8webcom.com',
+      title: 'Digital Marketing & SEO Services in Ahmedabad | 8webcom.com',
       description:
         'Result-driven digital marketing services in Ahmedabad — SEO, PPC (Google & Meta Ads), social media marketing, content marketing, email campaigns and analytics.',
     },

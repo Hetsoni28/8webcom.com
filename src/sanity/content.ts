@@ -91,7 +91,7 @@ export async function getServiceDetail(slug: string): Promise<ServiceDetail | nu
     tags: [SANITY_TAG, 'service'],
   });
   if (!doc && !fallback) return null;
-  const empty: ServiceDetail = { title: '', slug, image: '', description: '', headline: '', intro: '', features: [], technologies: [], keywords: [], seo: {} };
+  const empty: ServiceDetail = { title: '', slug, image: '', description: '', headline: '', intro: '', features: [], technologies: [], sections: { eyebrow: '', heading: '', intro: '', items: [] }, keywords: [], seo: {} };
   return mergeContent(fallback ?? empty, doc);
 }
 

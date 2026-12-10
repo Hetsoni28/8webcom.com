@@ -10,8 +10,9 @@ import { breadcrumbSchema, webPageSchema } from '@/lib/schemas';
 // Shared by the three policy routes. Content: Sanity → Policy Pages (one per slug).
 
 export async function policyMetadata(slug: PolicySlug): Promise<Metadata> {
-  const { seo } = await getPolicyContent(slug);
-  return buildMetadata(seo, `/${slug}`);
+  const { seo, heading } = await getPolicyContent(slug);
+  // Own short list: the sitewide list (web development, React, SEO …) doesn't describe a policy page
+  return buildMetadata(seo, `/${slug}`, { keywords: [`8webcom ${heading.toLowerCase()}`, heading, '8webcom.com'] });
 }
 
 export async function PolicyPageTemplate({ slug }: { slug: PolicySlug }) {

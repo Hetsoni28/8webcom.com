@@ -5,7 +5,7 @@ import { AboutSection } from "@/components/organisms/sections/AboutSection";
 import { VisionMissionSection } from "@/components/organisms/sections/VisionMissionSection";
 import { ContactCtaSection } from "@/components/organisms/sections/ContactCtaSection";
 import { StatsSection } from "@/components/organisms/sections/StatsSection";
-import { ValuesSection } from "@/components/organisms/sections/ValuesSection";
+import { TextBlocksSection } from "@/components/organisms/sections/TextBlocksSection";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { breadcrumbSchema, webPageSchema, aboutPageSchema } from "@/lib/schemas";
 import { buildMetadata, getAboutContent, getHomeContent, getSiteSettings } from "@/sanity/content";
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "web development agency Ahmedabad",
       "IT company Ahmedabad since 2011",
       "digital marketing agency India",
-      "website design company Ahmedabad",
+      "web portal and CRM company Ahmedabad",
       "8webcom about",
     ],
   });
@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // Homepage → Contact band for the bottom section).
 export default async function AboutUsPage() {
   const [about, site, home] = await Promise.all([getAboutContent(), getSiteSettings(), getHomeContent()]);
-  const { hero, story, values, seo } = about;
+  const { hero, story, seo } = about;
   const cta = home.contactCta;
 
   return (
@@ -46,6 +46,7 @@ export default async function AboutUsPage() {
       <PageHero title={hero.title} highlight={hero.highlight} subTitle={hero.eyebrow} image={hero.image} />
 
       <AboutSection
+        variant="collage"
         heading={story.heading}
         subTitle={story.subTitle}
         description={story.text}
@@ -58,11 +59,12 @@ export default async function AboutUsPage() {
         phone={site.contact.phone}
       />
 
+      {/* CEO (Sanity → About Page → CEO): light band like "Our Proven Process", centred text */}
+      <TextBlocksSection subTitle={about.ceo.eyebrow} heading={about.ceo.name} description={about.ceo.text} align="center" className="py-20 lg:py-28 bg-[#F6F8F9]" />
+
       <StatsSection stats={site.stats} />
 
       <VisionMissionSection items={about.visionMission.map((v, i) => ({ ...v, id: `${v.icon}-${i}` }))} />
-
-      <ValuesSection subTitle={values.subTitle} heading={values.heading} values={values.items} />
 
       <ContactCtaSection
         heading={cta.heading}

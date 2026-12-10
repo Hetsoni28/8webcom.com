@@ -33,8 +33,8 @@ export const aboutPageQuery = `
     ${SEO},
     ${HERO},
     story { subTitle, heading, text, experienceYears, experienceText, ${IMAGES}, ${FEATURES}, ctaLabel, ctaHref },
-    visionMission[] { icon, title, description },
-    values { subTitle, heading, items[] { title, description } }
+    ceo { eyebrow, name, text },
+    visionMission[] { icon, title, description }
   }
 `;
 
@@ -42,6 +42,7 @@ export const servicesPageQuery = `
   *[_id == "servicesPageSettings"][0] {
     ${SEO},
     ${HERO},
+    intro { eyebrow, heading, intro, items[] { title, description } },
     listingButtonLabel,
     detail,
     process { subTitle, heading, description, steps[] { title, description } },
@@ -101,6 +102,7 @@ export const serviceBySlugQuery = `
     intro,
     features[] { title, description },
     technologies,
+    sections { eyebrow, heading, intro, items[] { title, description } },
     keywords,
     ${SEO}
   }

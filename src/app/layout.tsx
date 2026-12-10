@@ -242,7 +242,8 @@ function buildSiteGraph({ contact, socialLinks }: ResolvedSiteSettings) {
           },
         })),
       },
-      sameAs: socialLinks.map((s) => s.url.split('?')[0]),
+      // Profiles only: a wa.me chat link is not a profile page
+      sameAs: socialLinks.filter((s) => !/wa\.me|whatsapp/i.test(s.url)).map((s) => s.url.split('?')[0]),
     },
     {
       '@type': 'WebSite',

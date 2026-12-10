@@ -14,6 +14,18 @@ export const servicesPageSettings = defineType({
     defineField({ name: 'seo', title: 'SEO (/services)', type: 'seo', group: 'listing' }),
     defineField({ name: 'hero', title: 'Banner (/services)', type: 'pageHero', group: 'listing' }),
     defineField({
+      name: 'intro',
+      title: 'Intro section (/services)',
+      type: 'object',
+      group: 'listing',
+      fields: [
+        defineField({ name: 'eyebrow', title: 'Small label', type: 'string' }),
+        defineField({ name: 'heading', title: 'Heading', type: 'string' }),
+        defineField({ name: 'intro', title: 'Intro text', type: 'text', rows: 3 }),
+        defineField({ name: 'items', title: 'Points', type: 'array', of: [defineArrayMember({ type: 'titledText' })] }),
+      ],
+    }),
+    defineField({
       name: 'listingButtonLabel',
       title: 'Button label on each service block',
       type: 'string',

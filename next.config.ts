@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
       { source: '/home', destination: '/', permanent: true },
       { source: '/index.php', destination: '/', permanent: true },
       { source: '/blog', destination: '/', permanent: true },
+      // The old site's three short blog posts: each points to the service page on the same topic
+      { source: '/blog/web-designing', destination: '/services/web-development/', permanent: true },
+      { source: '/blog/web-services', destination: '/services/', permanent: true },
+      { source: '/blog/digital-advertising', destination: '/services/digital-marketing/', permanent: true },
     ];
   },
   experimental: {

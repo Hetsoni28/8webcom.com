@@ -7,8 +7,8 @@ export default defineType({
   groups: [
     { name: 'hero', title: 'Banner', default: true },
     { name: 'story', title: 'Our story' },
+    { name: 'ceo', title: 'CEO' },
     { name: 'vision', title: 'Vision / Mission' },
-    { name: 'values', title: 'Values' },
     { name: 'seo', title: 'SEO' },
   ],
   fields: [
@@ -80,14 +80,14 @@ export default defineType({
     }),
 
     defineField({
-      name: 'values',
-      title: 'Values section',
+      name: 'ceo',
+      title: 'CEO section',
       type: 'object',
-      group: 'values',
+      group: 'ceo',
       fields: [
-        defineField({ name: 'subTitle', title: 'Small label', type: 'string' }),
-        defineField({ name: 'heading', title: 'Heading', type: 'string' }),
-        defineField({ name: 'items', title: 'Values', type: 'array', of: [defineArrayMember({ type: 'titledText' })] }),
+        defineField({ name: 'eyebrow', title: 'Small label', type: 'string' }),
+        defineField({ name: 'name', title: 'Name', type: 'string' }),
+        defineField({ name: 'text', title: 'Text', type: 'text', rows: 8, description: 'Leave a blank line between paragraphs.' }),
       ],
     }),
   ],

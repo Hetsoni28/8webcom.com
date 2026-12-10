@@ -5,6 +5,7 @@ import Image from "next/image";
 import { PageHero } from "@/components/organisms/sections/PageHero";
 import { ContactCtaSection } from "@/components/organisms/sections/ContactCtaSection";
 import { ServiceProcess } from "@/components/organisms/sections/ServiceProcess";
+import { TextBlocksSection } from "@/components/organisms/sections/TextBlocksSection";
 import { SectionTitle } from "@/components/molecules/SectionTitle";
 import { Reveal } from "@/components/atoms/Reveal";
 import { fadeUp, fadeLeft, fadeRight, staggerContainer, staggerItem } from "@/lib/animations";
@@ -156,6 +157,16 @@ export default async function ServiceInnerPage({ params }: { params: Promise<{ s
           </div>
         </div>
       </section>
+
+      {/* More about this service (Sanity → Services → "More about this service");
+          white like the overview above, so it drops its top padding to keep one gap */}
+      <TextBlocksSection
+        subTitle={service.sections.eyebrow}
+        heading={service.sections.heading}
+        description={service.sections.intro}
+        items={service.sections.items}
+        className="pt-0 lg:pt-0"
+      />
 
       <ServiceProcess subTitle={process.subTitle} heading={process.heading} description={process.description} steps={process.steps} />
 

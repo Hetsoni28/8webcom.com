@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: [
       "contact web development company Ahmedabad",
       "8webcom contact",
-      "website design quote Ahmedabad",
+      "website design consultation Ahmedabad",
       "digital marketing consultation India",
     ],
   });

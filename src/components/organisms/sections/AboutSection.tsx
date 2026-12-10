@@ -117,6 +117,8 @@ export interface AboutSectionProps {
   ctaLabel?: string;
   ctaHref?: string;
   phone?: string;
+  /** 'collage': overlapping images left, text + feature list right (About page) */
+  variant?: 'default' | 'collage';
 }
 
 const FALLBACK_DESCRIPTION =
@@ -133,6 +135,7 @@ export function AboutSection({
   ctaLabel = 'Discover Our Story',
   ctaHref = '/about-us',
   phone = '+91 97277 00459',
+  variant = 'default',
 }: AboutSectionProps) {
   const img1 = images[0]?.src ?? '/assets/img/about/ab_12_1.webp';
   const img1Alt = images[0]?.alt ?? 'About 8webcom - Digital Strategy';
@@ -140,6 +143,25 @@ export function AboutSection({
   const img2Alt = images[1]?.alt ?? 'About 8webcom - Tech Innovation';
   const img3 = images[2]?.src ?? '/assets/img/about/ab_12_3.webp';
   const img3Alt = images[2]?.alt ?? 'About 8webcom - Business Growth';
+
+  if (variant === 'collage') {
+    return (
+      <AboutCollage
+        heading={heading}
+        subTitle={subTitle}
+        description={description || FALLBACK_DESCRIPTION}
+        images={[
+          { src: img1, alt: img1Alt },
+          { src: img2, alt: img2Alt },
+          { src: img3, alt: img3Alt },
+        ]}
+        features={features}
+        ctaLabel={ctaLabel}
+        ctaHref={ctaHref}
+        phone={phone}
+      />
+    );
+  }
 
   return (
     <section
@@ -311,6 +333,120 @@ export function AboutSection({
             ))}
           </ul>
         )}
+      </div>
+    </section>
+  );
+}
+
+// ─── Collage layout (About page) ──────────────────────────────────────────────
+// Three overlapping images on the left; heading, story and the feature list with
+// round icons on the right. Same images, text and features as the default layout.
+function AboutCollage({
+  heading,
+  subTitle,
+  description,
+  images,
+  features,
+  ctaLabel,
+  ctaHref,
+  phone,
+}: Required<Omit<AboutSectionProps, 'variant' | 'images' | 'experienceYears' | 'experienceText'>> & { images: { src: string; alt: string }[] }) {
+  const [img1, img2, img3] = images;
+  return (
+    <section className="relative bg-white py-16 sm:py-20 lg:py-28" id="about-sec" aria-label="About 8webcom.com">
+      <div className="container-site">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 xl:gap-16 items-start">
+          {/* ── Left: image collage ── */}
+          {/* Collage placed like the original 8webcom.com About page; sticky because the
+              text column is taller, so the images stay in view beside it */}
+          <div className="lg:col-span-7 lg:sticky lg:top-32">
+            <div className="relative w-full aspect-[1.28]">
+              {/* tall image, lower left */}
+              <RevealImage
+                src={img2.src}
+                alt={img2.alt}
+                sizes="(max-width: 1024px) 55vw, 32vw"
+                className="absolute left-0 top-[21.5%] w-[51.5%] h-[67%] rounded-3xl"
+                parallax={16}
+              />
+              {/* wide image, top, overlapping the tall one */}
+              <RevealImage
+                src={img1.src}
+                alt={img1.alt}
+                sizes="(max-width: 1024px) 60vw, 36vw"
+                className="absolute left-[22.8%] top-0 w-[57.7%] h-[46%] z-10 rounded-3xl"
+                delay={0.12}
+                parallax={16}
+              />
+              {/* lower right */}
+              <RevealImage
+                src={img3.src}
+                alt={img3.alt}
+                sizes="(max-width: 1024px) 50vw, 29vw"
+                className="absolute left-[53.9%] top-[50%] w-[46.1%] h-[50%] rounded-3xl"
+                delay={0.24}
+                parallax={16}
+              />
+            </div>
+          </div>
+
+          {/* ── Right: heading, story, features ── */}
+          <div className="lg:col-span-5 @container">
+            <Eyebrow label={subTitle} />
+            <h2 className="mt-4 sm:mt-5 font-extrabold text-[#1F2429] tracking-[-0.04em] leading-[0.95] text-[length:clamp(28px,11cqw,72px)] whitespace-nowrap">
+              <MaskedWords text={heading} />
+            </h2>
+            <motion.p
+              className="mt-6 text-gray-600 text-base sm:text-[17px] leading-[1.75]"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.9, ease: EASE_OUT }}
+            >
+              {description}
+            </motion.p>
+
+            {features.length > 0 && (
+              <ul className="mt-10 space-y-7">
+                {features.map((f, i) => (
+                  <motion.li
+                    key={f.title}
+                    className="group flex items-start gap-5"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT}
+                    transition={{ duration: 0.9, delay: i * 0.1, ease: EASE_OUT }}
+                  >
+                    <span
+                      className="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center transition-transform duration-500 ease-out-expo group-hover:-translate-y-1"
+                      style={{ background: ICON_BG[i % ICON_BG.length] }}
+                    >
+                      <Image src={f.icon} alt="" width={28} height={28} className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-bold text-[#1F2429] tracking-tight leading-snug mb-1.5">{f.title}</h3>
+                      <p className="text-gray-600 text-[15px] leading-relaxed">{f.description}</p>
+                    </div>
+                  </motion.li>
+                ))}
+              </ul>
+            )}
+
+            <div className="mt-10 flex flex-col xs:flex-row flex-wrap items-start xs:items-center gap-4 xs:gap-x-8">
+              <CtaLink href={ctaHref}>{ctaLabel}</CtaLink>
+              <a
+                href={`tel:${phone.replace(/\s+/g, '')}`}
+                className="group inline-flex items-center gap-3 text-[#1F2429] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0799B3] rounded-full"
+                aria-label={`Call us at ${phone}`}
+              >
+                <span className="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center text-[#0799B3] transition-colors duration-300 group-hover:bg-[#0799B3] group-hover:border-[#0799B3] group-hover:text-white shrink-0">
+                  <Phone className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <span className="font-semibold text-[15px] transition-colors duration-300 group-hover:text-[#0799B3]">{phone}</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

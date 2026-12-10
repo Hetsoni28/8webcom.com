@@ -47,6 +47,19 @@ export default defineType({
       of: [defineArrayMember({ type: 'string' })],
       options: { layout: 'tags' },
     }),
+    defineField({
+      name: 'sections',
+      title: 'More about this service',
+      type: 'object',
+      group: 'page',
+      description: 'Shown below the overview. Leave a blank line between paragraphs.',
+      fields: [
+        defineField({ name: 'eyebrow', title: 'Small label', type: 'string' }),
+        defineField({ name: 'heading', title: 'Heading', type: 'string' }),
+        defineField({ name: 'intro', title: 'Intro text', type: 'text', rows: 4 }),
+        defineField({ name: 'items', title: 'Sections', type: 'array', of: [defineArrayMember({ type: 'titledText' })] }),
+      ],
+    }),
 
     defineField({
       name: 'seo',

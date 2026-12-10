@@ -13,9 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata(seo, "/projects", {
     keywords: [
       "web development portfolio Ahmedabad",
-      "website design projects India",
+      "web development projects India",
       "8webcom projects",
-      "web portal case studies",
+      "web portal projects",
     ],
   });
 }

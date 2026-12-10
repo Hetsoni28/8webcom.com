@@ -12,9 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: [
       "web developer jobs Ahmedabad",
       "digital marketing jobs Ahmedabad",
-      "IT jobs Satellite Ahmedabad",
+      "jobs in Satellite Ahmedabad",
       "careers 8webcom",
-      "software developer jobs Gujarat",
+      "full stack developer jobs Gujarat",
     ],
   });
 }
