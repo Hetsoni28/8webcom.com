@@ -80,6 +80,7 @@ export default async function Home() {
       <ServiceMarquee items={services.map((s) => ({ label: s.title, href: s.href }))} />
 
       <AboutSection
+        variant="collage"
         heading={about.heading}
         subTitle={about.subTitle}
         description={about.description}
