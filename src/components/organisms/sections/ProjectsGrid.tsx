@@ -118,15 +118,6 @@ export function ProjectsGrid({ projects, subTitle, heading = '', description }: 
                       {project.description && (
                         <p className="mt-2.5 text-[15px] text-gray-600 leading-relaxed line-clamp-2">{project.description}</p>
                       )}
-                      {project.tags?.length > 0 && (
-                        <ul className="mt-3 flex flex-wrap gap-1.5">
-                          {project.tags.map((tag) => (
-                            <li key={tag} className="text-[11.5px] font-semibold text-gray-600 bg-[#F6F8F9] border border-gray-200/70 rounded-full px-2.5 py-1">
-                              {tag}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
                     </div>
                   </Wrapper>
                 </motion.li>

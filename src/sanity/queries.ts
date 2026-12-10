@@ -126,7 +126,7 @@ export const allTestimonialsQuery = `
 
 export const projectsQuery = `
   *[_type == "project"] | order(order asc) {
-    "id": _id, title, category, client, description, "image": image.asset->url, url, "tags": coalesce(tags, [])
+    "id": _id, title, category, client, description, "image": image.asset->url, url
   }
 `;
 

@@ -121,7 +121,6 @@ export async function getProjects() {
     description: '',
     image: c.image,
     url: c.url,
-    tags: [] as string[],
   }));
   return getList(Q.projectsQuery, fallback, 'project');
 }

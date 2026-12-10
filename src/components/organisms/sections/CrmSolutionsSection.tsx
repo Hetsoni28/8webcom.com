@@ -25,12 +25,6 @@ export interface CrmSolutionsSectionProps {
   cards?: CrmCardItem[];
 }
 
-const CRM_TAGS: Record<string, string[]> = {
-  'CRM Solutions': ['Custom Pipelines', 'Lead Management', 'Real-Time Sync'],
-  'Managed CRM': ['Admin Partner', 'Workflow Support', 'Stress-Free Scaling'],
-  'CRM Consulting': ['Audit & Roadmap', 'Process Automation', 'ROI Optimization'],
-};
-
 const STICKY_TOP = 120; // px — clears the compact header
 
 const DESKTOP_QUERY = '(min-width: 1024px)';
@@ -61,7 +55,6 @@ function StackCard({
   stack: boolean;
 }) {
   const { labels } = useSiteSettings();
-  const tags = CRM_TAGS[item.title] || ['Fast Deployment', 'Secure Cloud', '24/7 Support'];
   // Earlier cards shrink + dim slightly as later ones slide over them
   const targetScale = 1 - (total - 1 - index) * 0.05;
   const scale = useTransform(progress, [index / total, 1], [1, targetScale]);
@@ -101,18 +94,7 @@ function StackCard({
             {item.title}
           </h3>
 
-          <p className="text-gray-600 text-[15px] leading-relaxed mb-6">{item.description}</p>
-
-          <ul className="flex flex-wrap gap-1.5 mb-8" aria-label={`${item.title} highlights`}>
-            {tags.map((tag) => (
-              <li
-                key={tag}
-                className="text-[11.5px] font-semibold text-gray-600 bg-[#F6F8F9] border border-gray-200/70 rounded-full px-2.5 py-1"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
+          <p className="text-gray-600 text-[15px] leading-relaxed mb-8">{item.description}</p>
 
           <Link
             href={item.href}

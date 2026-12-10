@@ -45,12 +45,6 @@ export default defineType({
       type: 'url',
     }),
     defineField({
-      name: 'tags',
-      title: 'Tech Tags (e.g. Next.js, Tailwind)',
-      type: 'array',
-      of: [{ type: 'string' }],
-    }),
-    defineField({
       name: 'featured',
       title: 'Show on Homepage Showcase',
       type: 'boolean',
